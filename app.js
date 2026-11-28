@@ -182,6 +182,26 @@
     return frag;
   }
   const mdEl = (tag, markup, attrs = {}) => { const el = h(tag, attrs); el.append(md(markup)); return el; };
+  // w treści zadania z wieloma przykładami pokazujemy tylko ten, który jest teraz rozwiązywany
+  function oneSub(st, label) {
+    const out = { html: st, subs: [], labels: [], total: 0, hidden: false };
+    const re = /<span class="lsi"><b>([^<]*?)\.<\/b> ([\s\S]*?)<\/span>(?=<span class="lsi">|<\/div>)/g;
+    const all = [...String(st || '').matchAll(re)]; out.total = all.length;
+    if (all.length < 2 || !label) return out;
+    const nums = String(label).match(/\d+\.\d+/g) || [], want = new Set(nums);
+    const rg = /(\d+)\.(\d+)\s*[–-]\s*(\d+)\.(\d+)/.exec(label);
+    if (rg && rg[1] === rg[3]) for (let k = +rg[2]; k <= +rg[4]; k++) want.add(rg[1] + '.' + k);
+    const keep = all.filter(m => want.has(m[1]));
+    if (!keep.length) return out;
+    let html = st;
+    for (const m of all) if (!want.has(m[1])) html = html.replace(m[0], '');
+    out.html = html.replace(/<div class="lsg(?: one)?">/g, '<div class="lsg one">');
+    out.subs = keep.map(m => m[2]); out.labels = keep.map(m => m[1]); out.hidden = true;
+    return out;
+  }
+  // oryginalna lista zadań w PDF (przycisk na górze listy i zadania)
+  const PDFS = { l1: 'pdf/AL-lista1.pdf', l2: 'pdf/AL-lista2.pdf', l3: 'pdf/AL-lista3.pdf', l4: 'pdf/AL-lista4.pdf', p1: 'pdf/PS-lista1.pdf', p2: 'pdf/PS-lista2.pdf', e1: 'pdf/ETL-lista1.pdf', e2: 'pdf/ETL-lista2.pdf', e3: 'pdf/ETL-lista3.pdf', e4: 'pdf/ETL-lista4.pdf' };
+  const pdfBtn = L => { const u = L && (L.pdf || PDFS[L.id]); return u ? h('a', { class: 'pdfbtn', href: u, target: '_blank', rel: 'noopener', title: 'Oryginalna lista zadań (PDF)', 'aria-label': 'Oryginalna lista zadań w PDF', onclick: () => SFX.click() }, 'PDF') : ''; };
 
   /* ---------------- dane pomocnicze ---------------- */
   const LISTS = A.lists;
@@ -258,6 +278,10 @@
     { id: 'l2', name: 'Zespolony umysł', desc: 'Algebra: wszystkie zadania z Listy 2', ok: () => listDone('l2') },
     { id: 'l3', name: 'Pan pierwiastków', desc: 'Algebra: wszystkie zadania z Listy 3', ok: () => listDone('l3') },
     { id: 'l4', name: 'Geometra zespolony', desc: 'Algebra: wszystkie zadania z Listy 4', ok: () => listDone('l4') },
+    { id: 'l8', name: 'Macierzysta', desc: 'Algebra: wszystkie zadania z Listy 8', ok: () => listDone('l8') },
+    { id: 'l7', name: 'Cramer', desc: 'Algebra: wszystkie zadania z Listy 7', ok: () => listDone('l7') },
+    { id: 'l6', name: 'Pan wyznaczników', desc: 'Algebra: wszystkie zadania z Listy 6', ok: () => listDone('l6') },
+    { id: 'l5', name: 'Gaussowiec', desc: 'Algebra: wszystkie zadania z Listy 5', ok: () => listDone('l5') },
     { id: 'pl1', name: 'Mistrz przekształceń', desc: 'Proseminarium: wszystkie zadania z Listy 1', ok: () => listDone('p1') },
     { id: 'pl2', name: 'Wielomianowy wymiatacz', desc: 'Proseminarium: wszystkie zadania z Listy 2', ok: () => listDone('p2') },
     { id: 'pl3', name: 'Trygonometra', desc: 'Proseminarium: wszystkie zadania z Listy 3', ok: () => listDone('p3') },
@@ -1031,7 +1055,7 @@
     const L = LISTS[V.list]; const p = listProgress(L);
     const wrap = h('section', { class: 'h-' + L.hue });
     const hero = h('div', { class: 'hero' },
-      h('div', {}, h('div', { class: 'crumb' }, h('button', { class: 'iconbtn', 'aria-label': 'Wszystkie przedmioty', html: IC.back, onclick: () => goHome() }), h('button', { class: 'eyebrow link', onclick: () => goHome() }, (SUBJ.find(x => x.id === L.subject) || SUBJ[0]).name)), h('h1', {}, L.title + ' · ', h('span', {}, L.name)), mdEl('p', L.blurb)),
+      h('div', {}, h('div', { class: 'crumb' }, h('button', { class: 'iconbtn', 'aria-label': 'Wszystkie przedmioty', html: IC.back, onclick: () => goHome() }), h('button', { class: 'eyebrow link', onclick: () => goHome() }, (SUBJ.find(x => x.id === L.subject) || SUBJ[0]).name), pdfBtn(L)), h('h1', {}, L.title + ' · ', h('span', {}, L.name)), mdEl('p', L.blurb)),
       h('div', { class: 'acts' },
         h('button', { class: 'btn primary', onclick: () => { const ti = L.tasks.findIndex(t => taskProgress(t).solved < t.items.length); startTask(V.list, ti < 0 ? 0 : ti); } }, h('span', { html: IC.next }), p.solved ? 'Kontynuuj' : 'Zacznij'),
         h('button', { class: 'btn', onclick: () => startQuick(V.list), title: '10 losowych przykładów' }, h('span', { html: IC.bolt }), 'Szybka runda')));
@@ -1068,7 +1092,7 @@
     const quick = T.mode === 'quick';
     const head = h('div', { class: 'taskhead' },
       h('button', { class: 'iconbtn', 'aria-label': 'Wróć do mapy', html: IC.back, onclick: () => { SFX.click(); const li = T.li; T = null; V = { view: 'list', list: li }; setHash(lhash(li)); render(); } }),
-      quick ? h('h2', {}, 'Szybka runda · ', h('span', {}, L.title)) : mdEl('h2', `<span>${tid(task)}</span> ` + task.name),
+      quick ? h('h2', {}, 'Szybka runda · ', h('span', {}, L.title)) : mdEl('h2', `<span>${tid(task)}</span> ` + task.name), quick ? '' : pdfBtn(L),
       h('div', { class: 'spacer' }),
       quick ? h('span', { class: 'chip' }, h('span', { html: IC.bolt }), String(T.quick.score)) : (() => {
         const tp = taskProgress(task), f = tp.solved / tp.total, burst = !!T.justDone; T.justDone = false;
@@ -1091,14 +1115,19 @@
       });
       sec.append(dots);
     }
-    sec.append(h('div', { class: 'statement' }, h('div', { class: 'slabel' }, 'Zadanie ' + tid(task) + ' · treść z listy'), mdEl('div', task.statement, { class: 'stx' })));
+    const one = oneSub(task.statement, (task.items[T.idx] || {}).label);
+    sec.append(h('div', { class: 'statement' }, h('div', { class: 'slabel' }, 'Zadanie ' + tid(task) + (one.hidden ? ' · przykład ' + one.labels.join(', ') + ' z ' + one.total : '')), mdEl('div', one.html, { class: 'stx' })));
+    T.subShown = one.subs;
     // karta
     const card = h('article', { class: 'card', id: 'card' });
     const kick = h('div', { class: 'kicker' });
     if (quick) kick.append(h('span', { class: 'badge q' }, 'Zad. ' + tid(task)), mdEl('span', task.name));
     else if (T.mode === 'var') kick.append(h('span', { class: 'badge var' }, 'Podobny przykład'), md('do ' + (task.items[T.idx].label || tid(task))), pdots());
     else { const showLab = it.label && String(it.label).replace(/[()$]/g, '') !== tid(task); kick.append(h('span', { class: 'badge' }, tid(task) + (showLab ? ' · ' : '')), showLab ? md(it.label) : '', S.items[T.origKey] ? h('span', { class: 'badge', style: 'background:var(--ok-bg);color:var(--ok)' }, 'zaliczone') : '', !['order', 'guided'].includes(it.type || 'fields') && hasVar() ? pdots() : ''); }
-    card.append(kick); if (it.q !== task.statement) card.append(mdEl('div', it.q, { class: 'question' }));
+    // treść podpunktu bez powtórzenia przykładu, który już stoi w treści zadania
+    let qq = it.q && it.q !== task.statement ? String(it.q) : '';
+    if (qq && T.mode === 'orig' && (T.subShown || []).length) { if (T.subShown.some(x => qq.trim().startsWith(x.trim()))) qq = qq.trim().slice(T.subShown.find(x => qq.trim().startsWith(x.trim())).trim().length); else qq = qq.replace(/^\s*\$\$?[\s\S]*?\$\$?\s*/, ''); if (/^[\s.,;:]*$/.test(qq)) qq = ''; }
+    card.append(kick); if (qq) card.append(mdEl('div', qq, { class: 'question' }));
     const type = it.type || 'fields';
     if (type === 'fields') card.append(mcUI(it));
     else if (type === 'choice') card.append(choiceUI(it));
@@ -1257,6 +1286,7 @@
   });
   function placeholderFor(f) {
     if (f.kind === 'set') return 'np. 1+2i; -1-2i';
+    if (f.kind === 'mat') return 'wiersze przez ; elementy przez , np. 1, 2; 3, 4';
     if (f.kind === 'mod') return 'liczba 0…' + (f.mod - 1);
     if (f.kind === 'angle') return 'np. 5π/12';
     if (f.allowBrak) return 'wartość albo „brak”';
@@ -1271,7 +1301,8 @@
     const keysWanted = new Set(it.keys || []);
     const fields = it.fields.filter(f => f.kind !== 'yesno');
     const onlyMod = fields.every(f => f.kind === 'mod');
-    if (fields.some(f => f.kind === 'set')) keysWanted.add(';');
+    if (fields.some(f => f.kind === 'set' || f.kind === 'mat')) keysWanted.add(';');
+    if (fields.some(f => f.kind === 'mat')) keysWanted.add(',');
     if (fields.some(f => f.allowBrak)) keysWanted.add('brak');
     fields.forEach(f => (f.vars || []).forEach(v => keysWanted.add(v)));
     if (fields.some(f => f.kind === 'angle')) keysWanted.add('pi');
@@ -1288,8 +1319,10 @@
     if (!onlyMod) { add('xⁿ', '^', 'fn', 0, 'potęga'); add('x²', '^2', 'fn'); }
     add('0', '0', 'num'); add('.', '.', 'num');
     if (!onlyMod) { add('a⁄b', '()/()', 'fn', -4, 'ułamek'); add('ⁿ√', 'root(,)', 'fn', -2, 'pierwiastek n-tego stopnia: root(n, x)'); }
-    if (keysWanted.has(';')) add(';', '; ', 'fn', 0, 'następne rozwiązanie');
-    if (keysWanted.has('alpha')) add('α', 'α', 'fn'); if (keysWanted.has('beta')) add('β', 'β', 'fn');
+    if (keysWanted.has(',')) add(',', ', ', 'fn', 0, 'następny element wiersza');
+    if (keysWanted.has(';')) add(';', '; ', 'fn', 0, keysWanted.has(',') ? 'następny wiersz' : 'następne rozwiązanie');
+    if (keysWanted.has('alpha')) add('α', 'α', 'fn'); if (keysWanted.has('beta')) add('β', 'β', 'fn'); if (keysWanted.has('gamma')) add('γ', 'γ', 'fn');
+    [...keysWanted].filter(v => /^x\d$/.test(v)).sort().forEach(v => add('x' + String.fromCharCode(8320 + +v[1]), v, 'fn'));
     for (const v of ['n', 'm', 't', 'a', 'b']) if (keysWanted.has(v)) add(v, v, 'fn');
     for (const fn of ['sin', 'cos', 'tg', 'ctg']) if (keysWanted.has(fn)) add(fn, fn + '()', 'fn', -1);
     if (keysWanted.has('brak')) add('brak', '§brak', 'fn wide', 0, 'brak (nie istnieje)');

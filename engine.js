@@ -51,7 +51,7 @@
   /* ---------- tokenizer ---------- */
   const FUNCS = ['sqrt', 'cbrt', 'root', 'sin', 'cos', 'tg', 'tan', 'ctg', 'cot', 'abs', 'conj', 'Re', 'Im', 'exp'];
   const CONSTS = ['pi', 'i', 'e'];
-  const GREEK = { 'π': 'pi', 'α': 'alpha', 'β': 'beta', 'φ': 'phi', 'ω': 'omega' };
+  const GREEK = { 'π': 'pi', 'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'φ': 'phi', 'ω': 'omega' };
   function tokenize(src, vars) {
     let s = src.replace(/°/g, '*π/180').replace(/[·×∙⋅]/g, '*').replace(/[÷:]/g, '/').replace(/[−–]/g, '-').replace(/\s+/g, ' ');
     s = s.replace(/²/g, '^2').replace(/³/g, '^3');
@@ -235,7 +235,7 @@
     switch (n.t) {
       case 'num': return n.s ?? String(n.v);
       case 'const': return n.v === 'pi' ? '\\pi' : n.v === 'e' ? 'e' : 'i';
-      case 'var': return VARTEX[n.v] || n.v;
+      case 'var': return VARTEX[n.v] || n.v.replace(/^([a-z])(\d+)$/, '$1_{$2}');
       case 'par': return '\\left(' + toTex(n.a) + '\\right)';
       case 'neg': return '-' + toTex(n.a);
       case 'bin': {
@@ -243,7 +243,7 @@
         if (n.op === '*') {
           const L = toTex(n.a), R = toTex(n.b);
           const needDot = /[0-9.]$/.test(L) && /^[0-9.\-]/.test(R) || (n.b.t === 'neg');
-          return L + (needDot ? ' \\cdot ' : (n.imp ? '' : ' \\cdot ')) + R;
+          return L + (needDot ? ' \\cdot ' : (n.imp || n.b.t === 'var' ? '' : ' \\cdot ')) + R;
         }
         return toTex(n.a) + ' ' + n.op + ' ' + toTex(n.b);
       }
@@ -272,6 +272,23 @@
   AQ.parse = parse; AQ.evaluate = evaluate; AQ.toTex = n => toTex(strip(n)).replace(/(\d*)(\\sqrt\{\d+\})i(?![a-z])/g, '$1i$2'); // 1+i\sqrt{3} — zapis jak na listach
 
   /* dzieli tekst na wartości po średnikach (na najwyższym poziomie) */
+  /* macierz: wiersze oddzielone „;”, elementy w wierszu „,” (albo „|”) */
+  function matRows(src) {
+    return splitTop(src).map(row => { const out = []; let d = 0, cur = ''; for (const ch of row) { if ('(['.includes(ch)) d++; if (')]'.includes(ch)) d--; if ((ch === ',' || ch === '|') && d <= 0) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out.map(x => x.trim()).filter(x => x.length); });
+  }
+  function checkMat(field, src) {
+    try {
+      const want = typeof field.ans === 'function' ? field.ans({}) : field.ans, got = matRows(src);
+      if (got.length !== want.length || got.some(r => r.length !== want[0].length)) return { status: 'invalid', msg: 'Macierz ma mieć wymiar ' + want.length + '×' + want[0].length + ': wiersze oddzielaj „;”, elementy w wierszu „,”' };
+      for (let i = 0; i < want.length; i++) for (let j = 0; j < want[0].length; j++) {
+        const v = evaluate(parse(normalizeParts(got[i][j], 'expr')[0], field.vars || []), {}, {}), w = want[i][j];
+        const ok = field.mod ? ((Math.round(v.re) - Math.round(w.re)) % field.mod + field.mod) % field.mod === 0 && Math.abs(v.re - Math.round(v.re)) < 1e-9 : close(v, w);
+        if (!ok) return { status: 'wrong' };
+      }
+      return { status: 'ok' };
+    } catch (e) { return { status: 'invalid', msg: e.message }; }
+  }
+  AQ.matRows = matRows;
   function splitTop(s) {
     const out = []; let d = 0, cur = '';
     for (const ch of s) {
@@ -311,6 +328,7 @@
     const vars = field.vars || [];
     if (field.kind === 'yesno') return '';
     if (BRAK.test(src)) return '\\text{brak}';
+    if (field.kind === 'mat') return '\\begin{bmatrix}' + matRows(src).map(r => r.map(x => toTex(parse(normalizeParts(x, 'expr')[0], vars))).join('&')).join('\\\\') + '\\end{bmatrix}';
     if (field.kind !== 'set' && field.kind !== 'pm' && /[±∓]/.test(src)) throw new Error('Znak ± tylko w polach z kilkoma rozwiązaniami');
     const parts = normalizeParts(src, field.kind);
     return parts.map(p => toTex(parse(p, vars))).join(';\\quad ');
@@ -359,7 +377,7 @@
 
   /* zwraca {status:'ok'|'wrong'|'invalid', msg} */
   AQ.checkField = function (field, raw) {
-    const src = (raw ?? '').trim();
+    const src = (raw ?? '').trim().replace(/([a-z])_\{?(\d+)\}?/g, '$1$2').replace(/[₀-₉]/g, c => String(c.charCodeAt(0) - 8320)); // x_3, x₃ → x3
     const kind = field.kind || 'expr';
     if (kind === 'yesno') {
       if (src !== 'tak' && src !== 'nie') return { status: 'invalid', msg: 'Wybierz Tak albo Nie' };
@@ -370,6 +388,7 @@
     if (field.ans === 'brak') return { status: isBrak ? 'ok' : 'wrong' };
     if (isBrak) return field.allowBrak ? { status: 'wrong' } : { status: 'invalid', msg: '„brak” nie pasuje do tego pola' };
     const restrict = field.restrict || [];
+    if (kind === 'mat') return checkMat(field, src);
     if (kind === 'mod' || restrict.includes('int')) {
       if (!/^-?\d+$/.test(src)) return { status: 'invalid', msg: 'Wpisz pojedynczą liczbę całkowitą' };
     }
@@ -655,6 +674,7 @@
   AQ.ansTex = function (field) {
     if (field.show) return field.show;
     const kind = field.kind || 'expr';
+    if (kind === 'mat' && field.ans !== 'brak') { const M = typeof field.ans === 'function' ? field.ans({}) : field.ans; return '\\begin{bmatrix}' + M.map(r => r.map(v => (field.mod ? String(((Math.round(v.re) % field.mod) + field.mod) % field.mod) : AQ.niceC(v))).join('&')).join('\\\\') + '\\end{bmatrix}'; }
     if (kind === 'yesno') return field.ans ? '\\text{Tak}' : '\\text{Nie}';
     if (field.ans === 'brak') return '\\text{brak}';
     const vars = field.vars || [];
