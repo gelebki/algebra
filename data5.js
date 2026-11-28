@@ -95,7 +95,7 @@
       [poly([[c * d + b, 'x^{n-1}', ''], [-c, 'x^{n-2}', '']]).tex, T`$-${b}x^{n-1}$ ma minus.`],
       [poly([[-c * d - b, 'x^{n-1}', ''], [-c, 'x^{n-2}', '']]).tex, T`$-${c}\cdot(-${d}x^{n-1})=+${c * d}x^{n-1}$.`]] });
     const v = A1 * x ** (n - 1) + A2 * x ** (n - 2);
-    return mk({ gk: 'val', q: T`Oblicz wartość wyrażenia $$${exprT}$$ dla $x=${x}$ oraz $n=${n}$.`, ans: String(v), tex: big(v),
+    return mk({ gk: 'val', q: T`Oblicz wartość wyrażenia: $$${exprT}$$ dla $x=${x}$ oraz $n=${n}$.`, ans: String(v), tex: big(v),
       steps: [...base, T`Dla $n=${n}$, $x=${x}$: $${A1}\cdot ${x}^{${n - 1}}${A2 < 0 ? '-' : '+'}${Math.abs(A2)}\cdot ${x}^{${n - 2}}=${big(A1 * x ** (n - 1))}${A2 < 0 ? '-' : '+'}${big(Math.abs(A2) * x ** (n - 2))}=${big(v)}$.`], wrong: [
         [big((c * d + b) * x ** (n - 1) - c * x ** (n - 2)), T`Zły znak przy $${b}x^{n-1}$.`], [big(A1 * x ** (n - 1) + c * x ** (n - 2)), T`$-${c}x^{n-2}$ ma minus.`], [big(A1 * x ** (n - 2) + A2 * x ** (n - 1)), T`Pomylone wykładniki: $x^{n-1}=x^{${n - 1}}$, $x^{n-2}=x^{${n - 2}}$.`], [big(v - 2 * a * x ** (n - 2)), T`$-(-${a}x^{n-2})$ znosi się z $-${a}x^{n-2}$.`]] });
   }
@@ -104,7 +104,7 @@
   /* ---------- 2.4 ---------- */
   function e24(p, q, r) {
     const steps = [T`Przenosimy wszystko na lewą stronę: $${p}x^2y+(a+${r})xy^2+(${q}+d)xy-bx^cy=0$.`, T`$x^2y$ musi się zredukować z $bx^cy$: więc $c=2$ i $b=${p}$.`, T`Przy $xy^2$: $a+${r}=0\Rightarrow a=${-r}$. Przy $xy$: $${q}+d=0\Rightarrow d=${-q}$.`];
-    return multi({ gk: 'id', q: T`Dla wszystkich $x,y$ zachodzi $$\begin{wrap}&x^3+${p}x^2y+axy^2+${q}xy-bx^cy\\&+${r}xy^2+dxy+y^2=x^3+y^2.\end{wrap}$$ Wyznacz $a,b,c,d$.`, steps, parts: [
+    return multi({ gk: 'id', q: T`Dana jest równość wielomianów dla dowolnych liczb rzeczywistych $x$ i $y$: $$\begin{wrap}&x^3+${p}x^2y+axy^2+${q}xy-bx^cy\\&+${r}xy^2+dxy+y^2=x^3+y^2\end{wrap}$$ Wyznacz wartości parametrów $a,b,c,d$.`, steps, parts: [
       part('a', -r, String(-r), [[String(r), T`$a+${r}=0$, więc $a=-${r}$.`], [String(-r + 1), 'Pomyłka o 1.'], ['0', T`Wyraz $${r}xy^2$ też trzeba zredukować.`]]),
       part('b', p, String(p), [[String(-p), T`Przed $bx^cy$ jest minus: $${p}x^2y-bx^2y=0\Rightarrow b=${p}$.`], ['0', T`Wyrazu $${p}x^2y$ nie ma po prawej, więc musi się zredukować.`], [String(p + 1), 'Pomyłka o 1.']]),
       part('c', 2, '2', [['1', T`Redukujemy $x^2y$, więc potęga $x$ musi być $2$.`], ['3', T`$x^3$ jest po obu stronach — nie trzeba go redukować.`], ['0', T`Dla $c=0$ powstałby wyraz $by$, którego nie ma w równości.`]]),
@@ -134,7 +134,7 @@
     const res = P(-e1, e2, -e3, e4);
     const fac = rs.map(r => (r > 0 ? T`(x-${r})` : T`(x+${-r})`)).join('');
     const p12 = poly([[1, 'x^2', ''], [-(rs[0] + rs[1]), 'x', ''], [rs[0] * rs[1], '', '']]).tex, p34 = poly([[1, 'x^2', ''], [-(rs[2] + rs[3]), 'x', ''], [rs[2] * rs[3], '', '']]).tex;
-    return mk({ q: T`Rozwiń do postaci wielomianu: $$${fac}$$`, vars: ['x'], ans: res.str, tex: res.tex,
+    return mk({ q: T`Rozwiń wyrażenie do postaci wielomianu: $$${fac}$$`, vars: ['x'], ans: res.str, tex: res.tex,
       steps: [T`Mnożymy parami: $${fac.slice(0, fac.indexOf(')') + 1)}${fac.slice(fac.indexOf(')') + 1, fac.indexOf(')', fac.indexOf(')') + 1) + 1)}=${p12}$ oraz drugą parę: $${p34}$.`, T`Teraz $(${p12})(${p34})$ — każdy wyraz z każdym, potem redukcja wyrazów podobnych.`, T`Kontrola (wzory Viète'a): przy $x^3$ stoi $-(${rs.join('+').replace(/\+-/g, '-')})=${-e1}$, wyraz wolny to iloczyn $${e4}$.`, T`Wynik: $${res.tex}$.`],
       wrong: [[P(e1, e2, e3, e4).tex, T`Znaki: $(x-r)$ daje ujemne współczynniki przy nieparzystych potęgach (dla dodatnich $r$).`], [P(-e1, e2, -e3, -e4).tex, T`Wyraz wolny to iloczyn $(-r_1)(-r_2)(-r_3)(-r_4)=r_1r_2r_3r_4$ — parzysta liczba minusów.`], [P(-e1, e2 - rs[0] * rs[3], -e3, e4).tex, 'Przy $x^2$ brakuje jednego iloczynu par — par jest sześć.'], [P(-e1, -e2, -e3, e4).tex, T`Współczynnik przy $x^2$ to suma iloczynów par, ze znakiem $+$.`]] });
   }
@@ -145,7 +145,7 @@
     const res = poly([[-b * b, 'x^4', 'x^4'], [a * a + b * c, 'x^2y^2', 'x^2*y^2'], [[-c * c, 4], 'y^4', 'y^4']]);
     const half = qt(Q(c, 2)), half2 = qt(Q(c * c, 4));
     const B = T`${b === 1 ? '' : b}x^2-${half}y^2`;
-    return mk({ q: T`Rozwiń do postaci wielomianu: $$\left(${a}xy-${b === 1 ? '' : b}x^2+${half}y^2\right)\left(${a}xy+${b === 1 ? '' : b}x^2-${half}y^2\right)$$`, vars: ['x', 'y'], ans: res.str, tex: res.tex,
+    return mk({ q: T`Rozwiń wyrażenie do postaci wielomianu: $$\left(${a}xy-${b === 1 ? '' : b}x^2+${half}y^2\right)\left(${a}xy+${b === 1 ? '' : b}x^2-${half}y^2\right)$$`, vars: ['x', 'y'], ans: res.str, tex: res.tex,
       steps: [T`To $(A-B)(A+B)$ z $A=${a}xy$ i $B=${B}$.`, T`$A^2=${a * a}x^2y^2$, $\ B^2=${b * b}x^4-${b * c}x^2y^2+${half2}y^4$ (wzór $(p-q)^2$).`, T`$A^2-B^2=${a * a}x^2y^2-${b * b}x^4+${b * c}x^2y^2-${half2}y^4=${res.tex}$.`],
       wrong: [[poly([[-b * b, 'x^4', ''], [a * a, 'x^2y^2', ''], [[-c * c, 4], 'y^4', '']]).tex, T`Zgubiony wyraz $2pq$ z $B^2=(${B})^2$.`], [poly([[-b * b, 'x^4', ''], [a * a - b * c, 'x^2y^2', ''], [[-c * c, 4], 'y^4', '']]).tex, T`$-B^2$: wyraz $-${b * c}x^2y^2$ z $B^2$ zmienia znak na $+$.`], [poly([[b * b, 'x^4', ''], [a * a + b * c, 'x^2y^2', ''], [[c * c, 4], 'y^4', '']]).tex, 'To $A^2+B^2$ — a ma być $A^2-B^2$.'], [poly([[-b * b, 'x^4', ''], [a * a + b * c, 'x^2y^2', ''], [[-c * c, 2], 'y^4', '']]).tex, T`$\left(${half}y^2\right)^2=${half2}y^4$.`]] });
   }
@@ -167,7 +167,7 @@
   const MONO = [[T`\frac x5`, 1], [T`-0{,}5\left(1+\frac1x\right)`, 0], [T`\frac3{x^2}`, 0], [T`7x^3y`, 1], [T`\sqrt2\,x^2`, 1], [T`\sqrt x`, 0], [T`x^{-1}`, 0], [T`2^x`, 0], [T`-\frac34`, 1], [T`x+y`, 0], [T`0{,}2x^2y^5`, 1], [T`(2x)^3`, 1], [T`\frac{x^2}{y}`, 0], [T`\pi x`, 1]];
   function e210(sel) {
     const opts = sel.map(i => '$\\displaystyle ' + MONO[i][0] + '$'), correct = sel.map((i, k) => (MONO[i][1] ? -1 : k)).filter(k => k >= 0);
-    return { gk: 'mono', type: 'choice', q: 'Które z poniższych wyrażeń <b>nie są</b> jednomianami?', choice: { multi: true, opts, correct },
+    return { gk: 'mono', type: 'choice', q: 'Wskazane poniżej wyrażenia przeanalizuj pod kątem definicji jednomianu: które z nich nie są jednomianami?', choice: { multi: true, opts, correct },
       sol: [T`Jednomian to liczba razy zmienne w potęgach naturalnych (współczynnik może być dowolną liczbą rzeczywistą).`, ...sel.map(i => T`$${MONO[i][0]}$: ${MONO[i][1] ? 'jednomian' : '<b>nie</b> jest jednomianem'}${{ 1: ' ($\\frac15x$)', 2: ' (suma — po wymnożeniu $-0{,}5-\\frac{0{,}5}{x}$, zmienna w mianowniku)', 3: ' ($3x^{-2}$ — wykładnik ujemny)', 5: ' (wykładnik $\\frac12$)', 6: ' (wykładnik ujemny)', 7: ' (zmienna w wykładniku)', 8: ' (stała to też jednomian)', 9: ' (suma dwóch jednomianów)', 11: ' ($8x^3$)', 12: ' ($y$ w mianowniku)' }[i] || ''}.`)] };
   }
   const gen210 = () => { for (;;) { const sel = R.shuffle(MONO.map((_, i) => i)).slice(0, 4); const k = sel.filter(i => MONO[i][1]).length; if (k >= 1 && k <= 3) { const it = e210(sel); it.steps = it.sol; return it; } } };
@@ -178,7 +178,7 @@
     if (op === '·') return mk({ gk: 'deg', field: txtField(), q: T`Jaki może być stopień iloczynu wielomianu stopnia $${m}$ i wielomianu stopnia $${n}$?`, tex: T`\text{dokładnie }${m + n}`,
       steps: [T`Najwyższe wyrazy $ax^{${m}}$ i $bx^{${n}}$ mnożą się do $abx^{${m + n}}$, a $ab\neq0$.`, T`Więc stopień iloczynu to zawsze $${m}+${n}=${m + n}$.`],
       wrong: [[T`\text{nie większy niż }${m + n}`, 'Przy mnożeniu najwyższy wyraz nie może się zredukować — iloczyn niezerowych liczb jest niezerowy.'], [T`\text{dokładnie }${m * n}`, T`Wykładniki się dodają: $x^{${m}}\cdot x^{${n}}=x^{${m + n}}$.`], [T`\text{dokładnie }${Math.max(m, n)}`, 'To dotyczy sumy (różnych stopni), nie iloczynu.'], [T`\text{mniej niż }${m + n}`, 'Najwyższe wyrazy się mnożą i nie mogą zniknąć.']] });
-    return mk({ gk: 'deg', field: txtField(), q: T`Jaki może być stopień sumy dwóch wielomianów stopni $${m}$ i $${n}$?`, tex: same ? T`\text{nie większy niż }${m}` : T`\text{dokładnie }${Math.max(m, n)}`,
+    return mk({ gk: 'deg', field: txtField(), q: m === n ? T`Jaki może być stopień sumy dwóch wielomianów, z których każdy jest stopnia ${m}?` : T`Jaki może być stopień sumy dwóch wielomianów stopni $${m}$ i $${n}$?`, tex: same ? T`\text{nie większy niż }${m}` : T`\text{dokładnie }${Math.max(m, n)}`,
       steps: same ? [T`Najwyższe wyrazy $ax^{${m}}$ i $bx^{${m}}$ dają $(a+b)x^{${m}}$.`, T`Gdy $a+b\neq0$ — stopień $${m}$; gdy $a=-b$ — wyraz znika i stopień jest mniejszy (np. $(x^{${m}}+x)+(-x^{${m}}+1)=x+1$).`, T`Ogólnie: stopień $\leq ${m}$ — „nie większy niż $${m}$”.`]
         : [T`Wyraz $x^{${Math.max(m, n)}}$ występuje tylko w jednym wielomianie, więc nic go nie zredukuje.`, T`Stopień sumy to dokładnie $${Math.max(m, n)}$.`],
       wrong: same ? [[T`${2 * m}`, 'Stopnie się nie dodają przy dodawaniu — to dzieje się przy mnożeniu.'], [T`\text{dokładnie }${m}`, T`Najwyższe wyrazy mogą się znieść, np. $x^{${m}}+(-x^{${m}})$.`], [T`\text{mniej niż }${m}`, T`Nie zawsze: $x^{${m}}+x^{${m}}=2x^{${m}}$ ma stopień $${m}$.`]]
@@ -188,7 +188,7 @@
   function e214(k, p, qd) {
     const deg = k + p, low = k - 1 - qd;
     const third = [1, ...Array.from({ length: qd }, (_, j) => T`\frac{${j + 2}}{x${j ? '^' + (j + 1) : ''}}`)].join('+');
-    return mk({ gk: 'deg', field: txtField(), q: T`Wyrażenia $x^{${k}}$, $x${p > 1 ? '^' + p : ''}+\frac1x$ oraz $${third}$ pomnożono przez siebie. Jaki jest stopień otrzymanego wielomianu?`, tex: String(deg),
+    return mk({ gk: 'deg', field: txtField(), q: T`Wyrażenia $x^{${k}}$, $x${p > 1 ? '^' + p : ''}+\frac1x$ oraz $${third}$ zostały pomnożone przez siebie. Określ stopień powstałego w ten sposób wielomianu:`, tex: String(deg),
       steps: [T`Najwyższa potęga: $x^{${k}}\cdot x^{${p}}\cdot1=x^{${deg}}$.`, T`Najniższa: $x^{${k}}\cdot\frac1x\cdot\frac{${qd + 1}}{x^{${qd}}}=${qd + 1}x^{${low}}$ — wykładnik $\geq0$, więc to naprawdę wielomian.`, T`Stopień: $${deg}$.`],
       wrong: [[String(k + p + qd), T`Wyraz z $\frac1{x^{${qd}}}$ obniża potęgę, a nie podwyższa.`], [String(k + p + 1), T`Z trzeciego nawiasu najwyższy wyraz to $1=x^0$.`], [String(k), 'Pozostałe nawiasy też zmieniają stopień.'], [String(deg - 1), T`$x^{${k}}\cdot x^{${p}}=x^{${deg}}$.`]] });
   }
@@ -198,7 +198,7 @@
   function e212(B, Rr) { // B = dodawany wielomian, Rr = otrzymany (zły) wynik A-B
     const P = c => poly([[c[0], 'x^2', 'x^2'], [c[1], 'x', 'x'], [c[2], '', '']]);
     const good = Rr.map((r, i) => r + 2 * B[i]);
-    return mk({ vars: ['x'], q: T`Podczas dodawania dwóch wielomianów Adam pomylił się i zamiast dodać wielomian $${P(B).tex}$, odjął go, otrzymując $${P(Rr).tex}$. Wyznacz poprawny wynik.`, ans: P(good).str, tex: P(good).tex,
+    return mk({ vars: ['x'], q: T`Podczas dodawania dwóch wielomianów Adam pomylił się i zamiast dodać wielomian $${P(B).tex}$, odjął go, w wyniku czego otrzymał $${P(Rr).tex}$. Wyznacz poprawny wynik tego działania.`, ans: P(good).str, tex: P(good).tex,
       steps: [T`Adam policzył $A-B=${P(Rr).tex}$, gdzie $B=${P(B).tex}$.`, T`Pierwszy składnik: $A=(A-B)+B$; a poprawny wynik to $A+B=(A-B)+2B$.`, T`$${P(Rr).tex}+2(${P(B).tex})=${P(good).tex}$.`],
       wrong: [[P(Rr.map((r, i) => r + B[i])).tex, 'To tylko $A$ — trzeba jeszcze dodać $B$.'], [P(Rr.map((r, i) => r - 2 * B[i])).tex, 'Trzeba dodać $2B$, nie odjąć.'], [P(Rr.map((r, i) => -r + 2 * B[i])).tex, 'Zły znak przy wyniku Adama.'], [P(Rr.map((r, i) => r + 3 * B[i])).tex, T`Trzeba dodać $2B$, a nie $3B$: $A=(A-B)+B$, potem jeszcze $+B$.`], [P(Rr.map((r, i) => 2 * r + 2 * B[i])).tex, T`Wynik Adama liczymy raz: $(A-B)+2B$.`]] });
   }
@@ -210,7 +210,7 @@
     const m = 2 * u + w, n = m - u, a = Q(Math.round((p + q) * 100), Math.round(r * 100)), abc = qmul(a, Q(n * m));
     const dec = x => String(x).replace('.', '{,}');
     const steps = [T`Wyrazy podobne: $b=m-${u}$, $c=2n${wf}$. Ich suma $${dec(p + q)}x^by^c$ ma być równa $${dec(r)}ax^ny^m$.`, T`Porównujemy potęgi: $b=n$ i $c=m$. Wtedy $n=m-${u}$ i $m=2n${wf}=2m-${2 * u + w}$, więc $m=${m}$, $n=${n}$.`, T`Stąd $b=${n}$, $c=${m}$, a współczynniki: $${dec(p + q)}=${dec(r)}a$, czyli $a=${qt(a)}$.`, T`$abc=${qt(a)}\cdot ${n}\cdot ${m}=${qt(abc)}$.`];
-    return multi({ gk: 'abc', q: T`Jednomiany $${dec(p)}x^by^c$ oraz $${dec(q)}x^{m-${u}}y^{2n${wf}}$ są wyrazami podobnymi, a ich suma wynosi $${dec(r)}ax^ny^m$. Oblicz $abc$.`, steps, parts: [
+    return multi({ gk: 'abc', q: T`Jednomiany $${dec(p)}x^by^c$ oraz $${dec(q)}x^{m-${u}}y^{2n${wf}}$ są wyrazami podobnymi, a ich suma wynosi $${dec(r)}ax^ny^m$. Oblicz wartość iloczynu $abc$.`, steps, parts: [
       part('n', n, String(n), [[String(m), 'Pomylone $n$ i $m$.'], [String(n + 1), 'Pomyłka o 1.'], [String(u), T`$n=m-${u}$, a nie $${u}$.`]]),
       part('m', m, String(m), [[String(n), 'Pomylone $n$ i $m$.'], [String(2 * n), T`$m=2n${wf}$.`], [String(m - 1), 'Pomyłka o 1.']]),
       part('a', qs(a), qt(a), [[qt(Q(Math.round(r * 100), Math.round((p + q) * 100))), 'Odwrócony iloraz.'], [qt(Q(Math.round(p * 100), Math.round(r * 100))), 'Współczynnik sumy to suma obu współczynników.'], [qt(Q(Math.round((p - q) * 100), Math.round(r * 100))), 'Współczynniki się dodaje, nie odejmuje.']]),
@@ -234,7 +234,7 @@
   function e216(a, b, c, al, be, K) { // P = (al x + be)(a x^2 + b x - c) + K
     const c3 = al * a, c2 = al * b + be * a, c1 = -al * c + be * b, c0 = -be * c + K;
     const P = poly([[c3, 'x^3', ''], [c2, 'x^2', ''], [c1, 'x', ''], [c0, '', '']]).tex, G = poly([[a, 'x^2', ''], [b, 'x', '']]).tex;
-    return mk({ q: T`Wiedząc, że $${G}=${c}$, oblicz wartość wyrażenia $$${P}$$`, ans: String(K), tex: String(K),
+    return mk({ q: T`Wiedząc, że $${G}=${c}$, oblicz wartość wyrażenia: $$${P}$$`, ans: String(K), tex: String(K),
       steps: [T`Szukamy w wyrażeniu kombinacji $${G}$. Dzielimy: $${P}=(${poly([[al, 'x', ''], [be, '', '']]).tex})(${G}-${c})+${K}$.`, T`Sprawdź wymnażając: $(${poly([[al, 'x', ''], [be, '', '']]).tex})(${G}-${c})=${poly([[c3, 'x^3', ''], [c2, 'x^2', ''], [c1, 'x', ''], [-be * c, '', '']]).tex}$.`, T`Z założenia $${G}-${c}=0$, więc zostaje $${K}$.`],
       wrong: [[String(c0), 'To wyraz wolny wyrażenia — reszta wyrazów nie znika sama.'], [String(K + c), T`Nawias $${G}-${c}$ jest zerem — nie dodajemy $${c}$.`], [String(K - be * c), 'Błąd przy wymnażaniu wyrazu wolnego.']] });
   }
@@ -244,7 +244,7 @@
   function e217(k) {
     const vs = ['a', 'b', 'c', 'd', 'e'].slice(0, k), fr = vs.map(v => T`\frac{${v}}{${vs.filter(u => u !== v).join('+')}}`).join('=');
     const half = qt(Q(1, k - 1));
-    return mk({ gk: 'ratio', field: txtField(), q: T`Jeśli $x=${fr}$, to $x$ wynosi:`, tex: T`${half}\text{ lub }-1`,
+    return mk({ gk: 'ratio', field: txtField(), q: T`Jeśli $x=${fr}$, to wartość $x$ wynosi:`, tex: T`${half}\text{ lub }-1`,
       steps: [T`Każdy licznik to $x$ razy mianownik. Dodajemy wszystkie ${k} równości: $${vs.join('+')}=x\cdot ${k - 1}(${vs.join('+')})$.`, T`Jeśli $${vs.join('+')}\neq0$: dzielimy i $x=${half}$.`, T`Jeśli $${vs.join('+')}=0$: mianownik $${vs.slice(1).join('+')}=-a$, więc $x=\frac a{-a}=-1$.`, T`Oba przypadki są możliwe (np. ${k === 3 ? '$a=b=c=1$ oraz $a=1,b=1,c=-2$' : 'wszystkie równe albo suma zero'}), więc $x=${half}$ lub $x=-1$.`],
       wrong: [[half, T`Przy dzieleniu przez $${vs.join('+')}$ trzeba osobno rozpatrzyć przypadek, gdy ta suma jest zerem.`], ['-1', T`To tylko przypadek sumy zerowej — gdy liczby są równe, wychodzi $${half}$.`], [qt(Q(k, k - 1)), 'Błąd przy dodawaniu mianowników.']] });
   }
@@ -253,7 +253,7 @@
   /* ---------- 2.18 ---------- */
   function e218(t, p, q, r) {
     const v = Q(-p * t + q, -t - r);
-    return mk({ q: T`Wiedząc, że $\frac1x-\frac1y=${t}$, oblicz wartość ułamka $$\frac{${p}x+${q}xy-${p}y}{x-y-${r}xy}$$`, ans: qs(v), tex: qt(v),
+    return mk({ q: T`Wiedząc, że $\frac1x-\frac1y=${t}$, oblicz wartość ułamka: $$\frac{${p}x+${q}xy-${p}y}{x-y-${r}xy}$$`, ans: qs(v), tex: qt(v),
       steps: [T`$\frac1x-\frac1y=\frac{y-x}{xy}=${t}$, więc $x-y=-${t}xy$.`, T`Licznik: $${p}(x-y)+${q}xy=-${p * t}xy+${q}xy=${q - p * t}xy$.`, T`Mianownik: $(x-y)-${r}xy=-${t}xy-${r}xy=${-t - r}xy$.`, T`Ułamek: $\frac{${q - p * t}xy}{${-t - r}xy}=${qt(v)}$.`],
       wrong: [[qt(Q(p * t + q, t - r)), T`$\frac1x-\frac1y=\frac{y-x}{xy}$ — więc $x-y=-${t}xy$, z minusem.`], [qt(Q(-t - r, -p * t + q)), 'Odwrócony ułamek.'], [qt(Q(-p * t, -t)), T`Zgubione wyrazy z $xy$.`]] });
   }
@@ -262,14 +262,14 @@
   /* ---------- 2.20 ---------- */
   function e220(k, d, v) {
     const res = 2 * d - v;
-    return mk({ q: T`Niech $P(x)=ax^7+bx^3+cx${d < 0 ? d : '+' + d}$, gdzie $a,b,c$ są stałymi. Wiedząc, że $P(-${k})=${v}$, oblicz $P(${k})$.`, ans: String(res), tex: String(res),
+    return mk({ q: T`Niech $P(x)=ax^7+bx^3+cx${d < 0 ? d : '+' + d}$, gdzie $a,b,c$ są stałymi. Wiedząc, że $P(-${k})=${v}$, oblicz wartość $P(${k})$.`, ans: String(res), tex: String(res),
       steps: [T`Oznacz $Q(x)=ax^7+bx^3+cx$ — same nieparzyste potęgi, więc $Q(-x)=-Q(x)$.`, T`$P(-${k})=Q(-${k})${d < 0 ? d : '+' + d}=${v}$, więc $Q(-${k})=${v - d}$ i $Q(${k})=${d - v}$.`, T`$P(${k})=Q(${k})${d < 0 ? d : '+' + d}=${d - v}${d < 0 ? d : '+' + d}=${res}$.`],
       wrong: [[String(-v), T`Wyraz wolny $${d}$ nie zmienia znaku — tylko $Q$ jest nieparzyste.`], [String(v), 'Nieparzyste potęgi zmieniają znak.'], [String(-v - d), T`$P(${k})=-Q(-${k})+(${d})$ — dodaj wyraz wolny raz.`]] });
   }
   const gen220 = () => e220(R.int(2, 9), R.nz(-9, 9), R.int(-15, 15));
 
   /* ---------- 2.22 ---------- */
-  const e222gen = () => mk({ gk: 'gen', vars: ['a', 'b', 'c'], q: T`Dany jest układ $xy=a$, $xz=b$, $yz=c$, przy czym $abc\neq0$. Wyznacz $x^2+y^2+z^2$.`, ans: 'a*b/c+a*c/b+b*c/a', tex: T`\frac{ab}c+\frac{ac}b+\frac{bc}a`,
+  const e222gen = () => mk({ gk: 'gen', vars: ['a', 'b', 'c'], q: T`Dany jest układ równań $xy=a$, $xz=b$, $yz=c$, przy czym $abc\neq0$. Wyznacz wartość sumy $x^2+y^2+z^2$ w zależności od parametrów $a,b,c$.`, ans: 'a*b/c+a*c/b+b*c/a', tex: T`\frac{ab}c+\frac{ac}b+\frac{bc}a`,
     steps: [T`$x^2=\frac{(xy)(xz)}{yz}=\frac{ab}c$.`, T`Analogicznie $y^2=\frac{(xy)(yz)}{xz}=\frac{ac}b$, $\ z^2=\frac{(xz)(yz)}{xy}=\frac{bc}a$.`, T`Suma: $\frac{ab}c+\frac{ac}b+\frac{bc}a=\frac{a^2b^2+a^2c^2+b^2c^2}{abc}$.`],
     wrong: [[T`\frac{bc}a+\frac{ab}c+\frac{ac}{b}+abc`, 'Dopisany zbędny wyraz.'], [T`\frac{a}{bc}+\frac{b}{ac}+\frac{c}{ab}`, T`Odwrócone ułamki: $x^2=\frac{ab}{c}$.`], [T`a^2+b^2+c^2`, T`$a=xy$, więc $a^2=x^2y^2$, a nie $x^2$.`]] });
   function e222(x, y, z) {
@@ -285,14 +285,14 @@
     const r = es.map(e => e % 5), v = r.filter(x => x === 0).length + 1 + (new Set(r.filter(x => x)).size === 4 ? -1 : 0);
     const nz = r.filter(x => x), allFour = new Set(nz).size === 4 && nz.length === 4;
     const val = allFour ? 0 : r.every(x => x === 0) ? es.length + 1 : null;
-    return mk({ q: T`Wiedząc, że $a^4+a^3+a^2+a+1=0$, oblicz $$${es.map(e => 'a^{' + e + '}').join('+')}+1$$`, ans: String(val), tex: String(val),
+    return mk({ q: T`Wiedząc, że $a^4+a^3+a^2+a+1=0$, oblicz wartość wyrażenia: $$${es.map(e => 'a^{' + e + '}').join('+')}+1$$`, ans: String(val), tex: String(val),
       steps: [T`Mnożymy równanie przez $(a-1)$: $a^5-1=0$, więc $a^5=1$ (i $a\neq1$).`, T`Potęgi powtarzają się co $5$: ${es.map((e, i) => T`$a^{${e}}=a^{${r[i]}}$`).join(', ')}.`, allFour ? T`Zostaje $a^4+a^3+a^2+a+1=0$ (w innej kolejności).` : T`Każdy składnik to $1$: suma $=${val}$.`],
       wrong: [[String(allFour ? 5 : 0), allFour ? 'Reszty z dzielenia przez 5 są różne — to nie same jedynki.' : 'Wykładniki są wielokrotnościami 5, więc każda potęga to 1.'], [String(allFour ? 1 : val - 1), 'Nie zapomnij o $+1$ na końcu.'], ['-1', T`$a^5=1$, a nie $-1$.`]] });
   }
   const gen223 = () => (Math.random() < 0.5 ? e223([5 * R.int(100, 500), 5 * R.int(100, 500)]) : e223(R.shuffle([1, 2, 3, 4]).map(r => 5 * R.int(50, 400) + r)));
 
   /* ---------- 2.24 ---------- */
-  const e224gen = () => mk({ gk: 'gen', field: txtField(), q: T`Dany jest wielomian $(x^2-x-1)^n=a_{2n}x^{2n}+\ldots+a_1x+a_0$. Wyznacz $a_0+a_2+a_4+\ldots+a_{2n}$.`, tex: T`\frac{1+(-1)^n}{2}`,
+  const e224gen = () => mk({ gk: 'gen', field: txtField(), q: T`Dany jest wielomian określony tożsamością: $$(x^2-x-1)^n=a_{2n}x^{2n}+a_{2n-1}x^{2n-1}+\ldots+a_2x^2+a_1x+a_0$$ Wyznacz sumę jego współczynników przy parzystych potęgach: $a_0+a_2+a_4+\ldots+a_{2n}$.`, tex: T`\frac{1+(-1)^n}{2}`,
     steps: [T`$W(1)=(1-1-1)^n=(-1)^n$ — suma wszystkich współczynników.`, T`$W(-1)=(1+1-1)^n=1$ — współczynniki parzyste z plusem, nieparzyste z minusem.`, T`$W(1)+W(-1)=2(a_0+a_2+\ldots)$, więc szukana suma $=\frac{(-1)^n+1}2$: $1$ dla $n$ parzystego, $0$ dla nieparzystego.`],
     wrong: [[T`(-1)^n`, T`To suma <i>wszystkich</i> współczynników $W(1)$.`], [T`\frac{(-1)^n-1}{2}`, T`Parzyste współczynniki to $\frac{W(1)+W(-1)}2$ — z plusem.`], ['1', T`Dla nieparzystego $n$ wychodzi $0$.`]] });
   function e224(p, q0, n) {
@@ -306,16 +306,16 @@
   const gen224 = () => { for (;;) { const p = R.int(-2, 2), q0 = R.int(-2, 2), n = R.int(2, 6); if (q0 !== 0 && Math.abs(1 + p + q0) <= 3 && Math.abs(1 - p + q0) <= 3 && (1 + p + q0 + 1 - p + q0) !== 0) return e224(p, q0, n); } };
 
   /* ---------- 2.6, 2.19, 2.21 — zadania bez losowania ---------- */
-  const it26 = mk({ field: txtField(), q: T`Dane są $P(x)=nx^{n+4}+3x^{4-n}-2x^3+4x-5$ oraz $Q(x)=3x^{n+4}-x^4+x^3+2nx^2+x-2$. Dla jakiej liczby całkowitej $n$ różnica $P-Q$ jest wielomianem stopnia $5$ o dokładnie sześciu wyrazach?`, tex: 'n=-1',
+  const it26 = mk({ field: txtField(), q: T`Dane są wielomiany $P(x)=nx^{n+4}+3x^{4-n}-2x^3+4x-5$ oraz $Q(x)=3x^{n+4}-x^4+x^3+2nx^2+x-2$. Rozstrzygnij, czy istnieje taka liczba całkowita $n$, dla której różnica $P-Q$ jest wielomianem stopnia 5 składającym się z dokładnie sześciu wyrazów.`, tex: 'n=-1',
     steps: [T`Żeby $P,Q$ były wielomianami: $n+4\geq0$ i $4-n\geq0$, czyli $n\in\{-4,\ldots,4\}$.`, T`$P-Q=(n-3)x^{n+4}+3x^{4-n}+x^4-3x^3-2nx^2+3x-3$.`, T`Stopień $5$: albo $n+4=5$ ($n=1$), albo $4-n=5$ ($n=-1$).`, T`$n=1$: $-2x^5+x^4+3x^3-3x^3-2x^2+3x-3=-2x^5+x^4-2x^2+3x-3$ — tylko 5 wyrazów ($x^3$ się redukuje).`, T`$n=-1$: $-4x^3+3x^5+x^4-3x^3+2x^2+3x-3=3x^5+x^4-7x^3+2x^2+3x-3$ — 6 wyrazów, stopień 5 ✓.`, T`Odpowiedź: tak, $n=-1$.`],
     wrong: [['n=1', T`Dla $n=1$ wyrazy $3x^3$ i $-3x^3$ się znoszą — zostaje tylko 5 wyrazów.`], ['n=3', T`Dla $n=3$ współczynnik $n-3$ jest zerem, a $x^1$ i $x^4$… stopień nie wynosi 5.`], [T`\text{takie }n\text{ nie istnieje}`, T`Sprawdź $n=-1$: wtedy $3x^{4-n}=3x^5$.`]] });
   const fig219 = '<svg viewBox="0 0 330 345" width="200" style="display:block;margin:10px auto;max-width:60%" aria-label="Prostokąt podzielony na 9 kwadratów"><g fill="none" stroke="currentColor" stroke-width="2.5">' +
     [[0, 0, 14, 'D'], [14, 0, 18, 'I'], [0, 14, 10, 'C'], [10, 14, 4, 'E'], [10, 18, 7, 'F'], [9, 24, 1, ''], [0, 24, 9, 'B'], [9, 25, 8, 'G'], [17, 18, 15, 'H']].map(([x, y, s, l]) => `<rect x="${x * 10 + 1}" y="${y * 10 + 1}" width="${s * 10}" height="${s * 10}"/>` + (l ? `<text x="${x * 10 + 1 + s * 5}" y="${y * 10 + 1 + s * 5 + 6}" text-anchor="middle" font-size="${s > 5 ? 22 : 14}" font-style="italic" fill="currentColor" stroke="none">${l}</text>` : '')).join('') + '</g></svg>';
-  const it219 = multi({ q: T`Prostokąt podzielono na dziewięć kwadratów ($B,C,D,E,F,G,H,I$ i jeden najmniejszy, bez litery). Najmniejszy kwadrat ma bok $1$. Wyznacz bok drugiego najmniejszego kwadratu oraz pole prostokąta.${fig219}`,
+  const it219 = multi({ q: T`Prostokąt podzielono na dziewięć kwadratów ($B,C,D,E,F,G,H,I$ oraz jeden najmniejszy nieoznaczony literą). Najmniejszy kwadrat ma bok o długości 1. Wyznacz długość boku drugiego najmniejszego kwadratu oraz oblicz pole całego prostokąta.${fig219}`,
     steps: [T`Oznacz boki literami kwadratów: $c$ — bok $C$, $e$ — bok $E$ itd. Idziemy wzdłuż wspólnych krawędzi.`, T`Górny brzeg $C$ i $E$ to dolny brzeg $D$: $d=c+e$. Prawy brzeg $E$ to lewy brzeg $I$, dolny brzeg $E$ to dolny brzeg $I$: $i=d+e=c+2e$.`, T`Kwadrat $1\times1$ leży pod prawym końcem $C$: $b=c-1$. Pod nim $G$, a $G$ kończy się tam, gdzie $F$: $g=f+1$; górny brzeg $G$ to dolny brzeg $F$: $c+1=e+f$.`, T`Dolne brzegi $B$ i $G$ są równe: $c+b=c+1+g$, czyli $c-1=f+2$, więc $f=c-3$. Z $c+1=e+f$: $\boxed{e=4}$.`, T`$H$: od dolnego brzegu $I$ do dołu, $h=(d+c+b)-(d+e)=2c-5$. Szerokość dwiema drogami: $d+i=c+f+h$, czyli $2c+12=4c-8$, $c=10$.`, T`Boki: $1,4,7,8,9,10,14,15,18$. Prostokąt: $32\times33$, pole $1056$.`],
     parts: [part('bok drugiego najmniejszego', 4, '4', [['2', 'Sprawdź równanie z dolnych brzegów $B$ i $G$.'], ['7', 'To bok $F$ — trzeci najmniejszy.'], ['3', T`Z $c-1=f+2$ i $c+1=e+f$ wychodzi $e=4$.`]]), part('pole prostokąta', 1056, '1056', [['1024', T`Prostokąt nie jest kwadratem: $32\times33$.`], ['1089', 'To $33^2$ — boki są różne.'], ['1012', 'Sprawdź szerokość: $14+18=32$, wysokość: $14+10+9=33$.']])] });
   const S = (goal, q, a, line, why, ...w) => ({ goal, q, a, line, why, w });
-  const it221 = { label: '2.21', type: 'guided', gk: 'proof', q: T`Wykaż, że jeśli niezerowe liczby $a,b,c$ spełniają $\frac1a+\frac1b+\frac1c=\frac1{a+b+c}$, to wśród nich są dwie liczby przeciwne.`,
+  const it221 = { label: '2.21', type: 'guided', gk: 'proof', q: T`Wykaż, że jeśli niezerowe liczby rzeczywiste $a,b,c$ spełniają równość: $$\frac{1}{a}+\frac{1}{b}+\frac{1}{c}=\frac{1}{a+b+c}$$ to wśród liczb $a,b,c$ muszą istnieć dwie liczby przeciwne.`,
     idea: T`„Dwie liczby przeciwne” to $a+b=0$ albo $b+c=0$ albo $c+a=0$ — czyli iloczyn $(a+b)(b+c)(c+a)$ jest zerem. Wystarczy przekształcić założenie do tej postaci: pozbyć się ułamków i rozpoznać rozkład na czynniki.`,
     steps: [
       S('Bez ułamków', T`Jak pozbyć się ułamków w założeniu?`, T`Pomnożyć obie strony przez $abc(a+b+c)$`, T`Mnożymy przez $abc(a+b+c)\neq0$: $(ab+bc+ca)(a+b+c)=abc$.`, T`Lewa strona po sprowadzeniu do wspólnego mianownika to $\frac{ab+bc+ca}{abc}$. Mianownik $a+b+c\neq0$, bo prawa strona ma sens.`,
@@ -332,30 +332,30 @@
     num: 12, id: 'p2', subject: 'pro', title: 'Lista 2', name: 'Jednomiany i wielomiany', hue: 'p2',
     blurb: 'Opuszczanie nawiasów, wyrazy podobne, równość wielomianów, wymnażanie, stopień, sprytne podstawienia.',
     tasks: [
-      L('P2.1', 'Nawiasy w nawiasach', T`Uprość wyrażenie $3a+\{-4b-[4a-7b-(-4a-b)]+5a\}$.`, ['brackets', 'like'], gen21, [Object.assign(e21([3, -4, 4, -7, -4, -1, 5]), { label: '2.1' })]),
-      L('P2.2', 'Nawiasy z mnożeniem', T`Uprość wyrażenie $4\{(3x-2)-[3(3x-2)+3]\}-(4-6x)$.`, ['brackets', 'distr', 'like'], gen22, [Object.assign(e22(4, 3, 2, 3, 3, 4, 6), { label: '2.2' })]),
-      L('P2.3', 'Potęgi z $n$ w wykładniku', T`Oblicz wartość wyrażenia $-9x^{n-2}-8x^{n-1}-(-9x^{n-2})-8(x^{n-2}-2x^{n-1})$ dla $x=9$ oraz $n=3$.`, ['brackets', 'like', 'pows'], gen23, [Object.assign(e23(9, 8, 8, 2, 9, 3, 'simp'), { label: 'uprość' }), Object.assign(e23(9, 8, 8, 2, 9, 3, 'val'), { label: 'wartość' })]),
-      L('P2.4', 'Równość wielomianów', T`Dla dowolnych $x,y$: $x^3+4x^2y+axy^2+3xy-bx^cy+7xy^2+dxy+y^2=x^3+y^2$. Wyznacz $a,b,c,d$.`, ['identity', 'like'], gen24, [Object.assign(e24(4, 3, 7), { label: '2.4' })]),
-      L('P2.5', 'Warunki i wyrazy podobne', T`Liczby $m,x,y$ spełniają: $\frac23(x-5)^2+5m^2=0$ oraz $-2a^2b^{y+1}$ i $3a^2b^3$ są wyrazami podobnymi. Oblicz $\frac38x^2y+5m^2$ $-\left\{-\frac7{16}x^2y+\left[-\frac14xy^2-\frac3{16}x^2y-3{,}475xy^2\right]-6{,}275xy^2\right\}$.`, ['sqzero', 'like', 'brackets'], gen25, [Object.assign(e25(5, 2, 1, 5), { label: '2.5' })]),
-      L('P2.6', 'Różnica $P-Q$ stopnia 5', T`Dane są $P(x)=nx^{n+4}+3x^{4-n}-2x^3+4x-5$ oraz $Q(x)=3x^{n+4}-x^4+x^3+2nx^2+x-2$. Czy istnieje liczba całkowita $n$, dla której $P-Q$ jest wielomianem stopnia $5$ o dokładnie sześciu wyrazach?`, ['degree', 'like'], null, [Object.assign(it26, { label: '2.6' })]),
-      L('P2.7', 'Wymnażanie czterech nawiasów', T`Rozwiń do postaci wielomianu: $(x-1)(x-2)(x-3)(x-4)$.`, ['expand'], gen27, [Object.assign(e27([1, 2, 3, 4]), { label: '2.7' })]),
-      L('P2.8', 'Różnica kwadratów wyrażeń', T`Rozwiń: $\left(5xy-3x^2+\frac12y^2\right)\left(5xy+3x^2-\frac12y^2\right)$.`, ['dsq', 'sqsum'], gen28, [Object.assign(e28(5, 3, 1), { label: '2.8' })]),
-      L('P2.9', 'Redukcja z $x^2=x+1$', T`Wiedząc, że $x^2-x-1=0$, sprowadź $\frac{x^3+x+1}{x^5}$ do postaci wielomianu.`, ['reduce'], gen29, [Object.assign(e29(), { label: '2.9' })]),
-      L('P2.10', 'Co jest jednomianem?', T`Które z wyrażeń $\frac x5$, $-0{,}5\left(1+\frac1x\right)$, $\frac3{x^2}$ nie są jednomianami?`, ['monomial'], gen210, [Object.assign(e210([0, 1, 2]), { label: '2.10' })]),
-      L('P2.11', 'Stopień sumy', T`Jaki może być stopień sumy dwóch wielomianów stopnia $4$? (1) $8$, (2) $4$, (3) mniej niż $4$, (4) nie większy niż $4$.`, ['degree'], gen211, [Object.assign(e211(4, 4, '+'), { label: '2.11' })]),
-      L('P2.12', 'Pomyłka Adama', T`Adam zamiast dodać wielomian $2x^2+x+1$, odjął go i otrzymał $5x^2-2x+4$. Wyznacz poprawny wynik.`, ['brackets', 'like'], gen212, [Object.assign(e212([2, 1, 1], [5, -2, 4]), { label: '2.12' })]),
-      L('P2.13', 'Jednomiany podobne', T`Jednomiany $0{,}75x^by^c$ oraz $-0{,}5x^{m-1}y^{2n-1}$ są podobne, a ich suma wynosi $1{,}25ax^ny^m$. Oblicz $abc$.`, ['like'], gen213, [Object.assign(e213(1, 1, 0.75, -0.5, 1.25), { label: '2.13' })]),
-      L('P2.14', 'Stopień iloczynu', T`Wyrażenia $x^5$, $x+\frac1x$ oraz $1+\frac2x+\frac3{x^2}$ pomnożono przez siebie. Określ stopień otrzymanego wielomianu.`, ['degree', 'monomial'], gen214, [Object.assign(e214(5, 1, 2), { label: '2.14' })]),
-      L('P2.15', 'Kwadrat z potęg dwójki', T`Znajdź liczbę naturalną $n$ taką, że $2^8+2^{10}+2^n$ jest kwadratem liczby całkowitej.`, ['perfsq', 'sqsum'], gen215, [Object.assign(e215(8, 10), { label: '2.15' })]),
-      L('P2.16', 'Wykorzystaj $3x^2+x=1$', T`Wiedząc, że $3x^2+x=1$, oblicz $6x^3-x^2-3x+2010$.`, ['usegiven'], gen216, [Object.assign(e216(3, 1, 1, 2, -1, 2009), { label: '2.16' })]),
-      L('P2.17', 'Równe ilorazy', T`Jeśli $x=\frac a{b+c}=\frac b{a+c}=\frac c{a+b}$, to $x$ wynosi: (1) $\frac12$, (2) $-1$, (3) $\frac12$ lub $-1$, (4) $\frac32$.`, ['ratio'], gen217, [Object.assign(e217(3), { label: '2.17' })]),
-      L('P2.18', 'Podstawienie z $\\frac1x-\\frac1y$', T`Wiedząc, że $\frac1x-\frac1y=4$, oblicz $\frac{2x+4xy-2y}{x-y-2xy}$.`, ['sub'], gen218, [Object.assign(e218(4, 2, 4, 2), { label: '2.18' })]),
-      L('P2.19', 'Prostokąt z kwadratów', T`Prostokąt podzielono na dziewięć kwadratów. Najmniejszy ma bok $1$. Wyznacz bok drugiego najmniejszego kwadratu i pole prostokąta.`, ['squares'], null, [Object.assign(it219, { label: '2.19' })]),
-      L('P2.20', 'Nieparzyste potęgi', T`Niech $P(x)=ax^7+bx^3+cx-5$. Wiedząc, że $P(-7)=7$, oblicz $P(7)$.`, ['oddf'], gen220, [Object.assign(e220(7, -5, 7), { label: '2.20' })]),
-      L('P2.21', 'Dwie liczby przeciwne', T`Wykaż, że jeśli niezerowe $a,b,c$ spełniają $\frac1a+\frac1b+\frac1c=\frac1{a+b+c}$, to wśród nich są dwie liczby przeciwne.`, ['fracsum'], null, [it221]),
-      L('P2.22', 'Układ $xy=a$, $xz=b$, $yz=c$', T`Dany jest układ $xy=a$, $xz=b$, $yz=c$, $abc\neq0$. Wyznacz $x^2+y^2+z^2$ w zależności od $a,b,c$.`, ['sys3'], gen222, [Object.assign(e222gen(), { label: '2.22' })]),
-      L('P2.23', 'Pierwiastek z jedynki', T`Wiedząc, że $a^4+a^3+a^2+a+1=0$, oblicz $a^{2000}+a^{2010}+1$.`, ['unity5'], gen223, [Object.assign(e223([2000, 2010]), { label: '2.23' })]),
-      L('P2.24', 'Suma parzystych współczynników', T`Dla $(x^2-x-1)^n=a_{2n}x^{2n}+\ldots+a_1x+a_0$ wyznacz $a_0+a_2+\ldots+a_{2n}$.`, ['coefsum'], gen224, [Object.assign(e224gen(), { label: '2.24' })]),
+      L('P2.1', 'Nawiasy w nawiasach', T`Uprość wyrażenie: $$3a+\{-4b-[4a-7b-(-4a-b)]+5a\}$$`, ['brackets', 'like'], gen21, [Object.assign(e21([3, -4, 4, -7, -4, -1, 5]), { label: '2.1' })]),
+      L('P2.2', 'Nawiasy z mnożeniem', T`Uprość wyrażenie: $$4\{(3x-2)-[3(3x-2)+3]\}-(4-6x)$$`, ['brackets', 'distr', 'like'], gen22, [Object.assign(e22(4, 3, 2, 3, 3, 4, 6), { label: '2.2' })]),
+      L('P2.3', 'Potęgi z $n$ w wykładniku', T`Oblicz wartość wyrażenia: $$-9x^{n-2}-8x^{n-1}-(-9x^{n-2})-8(x^{n-2}-2x^{n-1})$$ dla $x=9$ oraz $n=3$.`, ['brackets', 'like', 'pows'], gen23, [Object.assign(e23(9, 8, 8, 2, 9, 3, 'simp'), { label: 'uprość' }), Object.assign(e23(9, 8, 8, 2, 9, 3, 'val'), { label: 'wartość' })]),
+      L('P2.4', 'Równość wielomianów', T`Dana jest równość wielomianów dla dowolnych liczb rzeczywistych $x$ i $y$: $$\begin{wrap}&x^3+4x^2y+axy^2+3xy-bx^cy\\&+7xy^2+dxy+y^2=x^3+y^2\end{wrap}$$ Wyznacz wartości parametrów $a,b,c,d$.`, ['identity', 'like'], gen24, [Object.assign(e24(4, 3, 7), { label: '2.4' })]),
+      L('P2.5', 'Warunki i wyrazy podobne', T`Biorąc pod uwagę, że liczby $m,x,y$ spełniają warunki:<div class="lsg one"><span class="lsi"><b>1.</b> $\frac{2}{3}(x-5)^2+5m^2=0$,</span><span class="lsi"><b>2.</b> $-2a^2b^{y+1}$ oraz $3a^2b^3$ są wyrazami podobnymi,</span></div><div class="ltail">oblicz wartość wyrażenia: $$\begin{wrap}&\frac{3}{8}x^2y+5m^2-\Big\{-\frac{7}{16}x^2y\\&+\left[-\frac{1}{4}xy^2-\frac{3}{16}x^2y-3{,}475xy^2\right]-6{,}275xy^2\Big\}\end{wrap}$$</div>`, ['sqzero', 'like', 'brackets'], gen25, [Object.assign(e25(5, 2, 1, 5), { label: '2.5' })]),
+      L('P2.6', 'Różnica $P-Q$ stopnia 5', T`Dane są wielomiany $P(x)=nx^{n+4}+3x^{4-n}-2x^3+4x-5$ oraz $Q(x)=3x^{n+4}-x^4+x^3+2nx^2+x-2$. Rozstrzygnij, czy istnieje taka liczba całkowita $n$, dla której różnica $P-Q$ jest wielomianem stopnia 5 składającym się z dokładnie sześciu wyrazów.`, ['degree', 'like'], null, [Object.assign(it26, { label: '2.6' })]),
+      L('P2.7', 'Wymnażanie czterech nawiasów', T`Rozwiń wyrażenie do postaci wielomianu: $$(x-1)(x-2)(x-3)(x-4)$$`, ['expand'], gen27, [Object.assign(e27([1, 2, 3, 4]), { label: '2.7' })]),
+      L('P2.8', 'Różnica kwadratów wyrażeń', T`Rozwiń wyrażenie do postaci wielomianu: $$\left(5xy-3x^2+\frac{1}{2}y^2\right)\left(5xy+3x^2-\frac{1}{2}y^2\right)$$`, ['dsq', 'sqsum'], gen28, [Object.assign(e28(5, 3, 1), { label: '2.8' })]),
+      L('P2.9', 'Redukcja z $x^2=x+1$', T`Wiedząc, że $x^2-x-1=0$, sprowadź wyrażenie $\frac{x^3+x+1}{x^5}$ do postaci wielomianu.`, ['reduce'], gen29, [Object.assign(e29(), { label: '2.9' })]),
+      L('P2.10', 'Co jest jednomianem?', T`Wskazane poniżej wyrażenia przeanalizuj pod kątem definicji jednomianu: które z nich nie są jednomianami?<div class="lsg one"><span class="lsi"><b>1.</b> $\frac{x}{5}$</span><span class="lsi"><b>2.</b> $-0{,}5\left(1+\frac{1}{x}\right)$</span><span class="lsi"><b>3.</b> $\frac{3}{x^2}$</span></div>`, ['monomial'], gen210, [Object.assign(e210([0, 1, 2]), { label: '2.10' })]),
+      L('P2.11', 'Stopień sumy', T`Jaki może być stopień sumy dwóch wielomianów, z których każdy jest stopnia 4?<div class="lsg one"><span class="lsi"><b>1.</b> 8</span><span class="lsi"><b>2.</b> 4</span><span class="lsi"><b>3.</b> mniej niż 4</span><span class="lsi"><b>4.</b> nie większy niż 4</span></div>`, ['degree'], gen211, [Object.assign(e211(4, 4, '+'), { label: '2.11' })]),
+      L('P2.12', 'Pomyłka Adama', T`Podczas dodawania dwóch wielomianów Adam pomylił się i zamiast dodać wielomian $2x^2+x+1$, odjął go, w wyniku czego otrzymał $5x^2-2x+4$. Wyznacz poprawny wynik tego działania.`, ['brackets', 'like'], gen212, [Object.assign(e212([2, 1, 1], [5, -2, 4]), { label: '2.12' })]),
+      L('P2.13', 'Jednomiany podobne', T`Jednomiany $0{,}75x^by^c$ oraz $-0{,}5x^{m-1}y^{2n-1}$ są wyrazami podobnymi, a ich suma wynosi $1{,}25ax^ny^m$. Oblicz wartość iloczynu $abc$.`, ['like'], gen213, [Object.assign(e213(1, 1, 0.75, -0.5, 1.25), { label: '2.13' })]),
+      L('P2.14', 'Stopień iloczynu', T`Wyrażenia $x^5$, $x+\frac{1}{x}$ oraz $1+\frac{2}{x}+\frac{3}{x^2}$ zostały pomnożone przez siebie. Określ stopień powstałego w ten sposób wielomianu:<div class="lsg one"><span class="lsi"><b>1.</b> 4</span><span class="lsi"><b>2.</b> 5</span><span class="lsi"><b>3.</b> 6</span><span class="lsi"><b>4.</b> 7</span><span class="lsi"><b>5.</b> 8</span></div>`, ['degree', 'monomial'], gen214, [Object.assign(e214(5, 1, 2), { label: '2.14' })]),
+      L('P2.15', 'Kwadrat z potęg dwójki', T`Znajdź liczbę naturalną $n$ taką, że liczba $2^8+2^{10}+2^n$ jest kwadratem liczby całkowitej.`, ['perfsq', 'sqsum'], gen215, [Object.assign(e215(8, 10), { label: '2.15' })]),
+      L('P2.16', 'Wykorzystaj $3x^2+x=1$', T`Wiedząc, że $3x^2+x=1$, oblicz wartość wyrażenia: $$6x^3-x^2-3x+2010$$`, ['usegiven'], gen216, [Object.assign(e216(3, 1, 1, 2, -1, 2009), { label: '2.16' })]),
+      L('P2.17', 'Równe ilorazy', T`Jeśli $x=\frac{a}{b+c}=\frac{b}{a+c}=\frac{c}{a+b}$, to wartość $x$ wynosi:<div class="lsg one"><span class="lsi"><b>1.</b> $\frac{1}{2}$</span><span class="lsi"><b>2.</b> $-1$</span><span class="lsi"><b>3.</b> $\frac{1}{2}$ lub $-1$</span><span class="lsi"><b>4.</b> $\frac{3}{2}$</span></div>`, ['ratio'], gen217, [Object.assign(e217(3), { label: '2.17' })]),
+      L('P2.18', 'Podstawienie z $\\frac1x-\\frac1y$', T`Wiedząc, że $\frac{1}{x}-\frac{1}{y}=4$, oblicz wartość ułamka: $$\frac{2x+4xy-2y}{x-y-2xy}$$`, ['sub'], gen218, [Object.assign(e218(4, 2, 4, 2), { label: '2.18' })]),
+      L('P2.19', 'Prostokąt z kwadratów', T`Prostokąt podzielono na dziewięć kwadratów ($B,C,D,E,F,G,H,I$ oraz jeden najmniejszy nieoznaczony literą). Najmniejszy kwadrat ma bok o długości 1. Wyznacz długość boku drugiego najmniejszego kwadratu oraz oblicz pole całego prostokąta.${fig219}`, ['squares'], null, [Object.assign(it219, { label: '2.19' })]),
+      L('P2.20', 'Nieparzyste potęgi', T`Niech $P(x)=ax^7+bx^3+cx-5$, gdzie $a,b,c$ są stałymi. Wiedząc, że $P(-7)=7$, oblicz wartość $P(7)$.`, ['oddf'], gen220, [Object.assign(e220(7, -5, 7), { label: '2.20' })]),
+      L('P2.21', 'Dwie liczby przeciwne', T`Wykaż, że jeśli niezerowe liczby rzeczywiste $a,b,c$ spełniają równość: $$\frac{1}{a}+\frac{1}{b}+\frac{1}{c}=\frac{1}{a+b+c}$$ to wśród liczb $a,b,c$ muszą istnieć dwie liczby przeciwne.`, ['fracsum'], null, [it221]),
+      L('P2.22', 'Układ $xy=a$, $xz=b$, $yz=c$', T`Dany jest układ równań $xy=a$, $xz=b$, $yz=c$, przy czym $abc\neq0$. Wyznacz wartość sumy $x^2+y^2+z^2$ w zależności od parametrów $a,b,c$.`, ['sys3'], gen222, [Object.assign(e222gen(), { label: '2.22' })]),
+      L('P2.23', 'Pierwiastek z jedynki', T`Wiedząc, że $a^4+a^3+a^2+a+1=0$, oblicz wartość wyrażenia: $$a^{2000}+a^{2010}+1$$`, ['unity5'], gen223, [Object.assign(e223([2000, 2010]), { label: '2.23' })]),
+      L('P2.24', 'Suma parzystych współczynników', T`Dany jest wielomian określony tożsamością: $$(x^2-x-1)^n=a_{2n}x^{2n}+a_{2n-1}x^{2n-1}+\ldots+a_2x^2+a_1x+a_0$$ Wyznacz sumę jego współczynników przy parzystych potęgach: $a_0+a_2+a_4+\ldots+a_{2n}$.`, ['coefsum'], gen224, [Object.assign(e224gen(), { label: '2.24' })]),
     ],
   });
   for (const t of A.lists.find(l => l.id === 'p2').tasks) { t.wzLib = Object.assign({}, A.PRO.F1 || {}, F); if (!t.gen) delete t.gen; }

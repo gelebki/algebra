@@ -118,7 +118,7 @@
   /* ===== 2. ta sama liczba, dane reszty ===== */
   function sameRem(a, r1, b, r2) {
     const x = a - r1, y = b - r2, g = gcd(x, y), mx = Math.max(r1, r2), sol = divs(g).filter(d => d > mx);
-    return mk({ gk: 'rem', ans: sol[0], tex: String(sol[0]), flabel: 'dzielnik', q: T`Liczby $${a}$ oraz $${b}$ podzielono przez tę samą liczbę naturalną i otrzymano odpowiednio reszty $${r1}$ i $${r2}$. Znajdź tę liczbę.`,
+    return mk({ gk: 'rem', ans: sol[0], tex: String(sol[0]), flabel: 'dzielnik', q: T`Liczby ${a} oraz ${b} podzielono przez tę samą liczbę naturalną i otrzymano odpowiednio reszty ${r1} i ${r2}. Znajdź tę liczbę.`,
       steps: [T`Z definicji reszty: $${a}=d\cdot q_1+${r1}$ i $${b}=d\cdot q_2+${r2}$. Zatem $d\cdot q_1=${a}-${r1}=${x}$ i $d\cdot q_2=${b}-${r2}=${y}$, czyli $d$ dzieli obie liczby, a więc dzieli ich NWD: $d\mid(${x},${y})$.`, 'Algorytm Euklidesa: ' + rowsT(euclidRows(Math.max(x, y), Math.min(x, y))) + T`, więc $(${x},${y})=${g}$.`, T`Reszta jest mniejsza od dzielnika, więc $d>${mx}$. Dzielniki $${g}$ większe od $${mx}$: $${sol.join(',')}$. Odpowiedź: $d=${sol.join(',')}$.`],
       wrong: [[String(gcd(a, b)), 'Najpierw trzeba odjąć reszty — dzielnik dzieli $' + a + '-' + r1 + '$, a nie $' + a + '$.'], [String(divs(g).filter(d => d <= mx).pop() || g * 3), T`Reszta musi być mniejsza od dzielnika, a tu $${mx}$ by nie pasowało.`], [String(gcd(a - r2, b - r1)), 'Reszty zamienione miejscami.']] });
   }
@@ -176,7 +176,7 @@
     // a = (s·U − q·V)/D, b = (−r·U + p·V)/D
     const aC = [s / D, -q / D], bC = [-r / D, p / D];
     const combU = (c, w) => linV(c, ['(' + u + ')', '(' + v + ')']);
-    const qq = T`Wykaż, że dla dowolnych liczb całkowitych $a,b$ (nie obu równych zeru) zachodzi $(${u},${v})=(a,b)$.`;
+    const qq = T`Wykazać, że dla dowolnych liczb całkowitych $a$ i $b$ takich, że $a\neq0$ lub $b\neq0$, zachodzi równość: $(${u},${v})=(a,b)$.`;
     const seq = vecEuclid([p, q], [r, s], false);
     return proof('', 'gcomb', qq, [
       M('Wzajemna podzielność', 'Pokaż, że $d=(a,b)$ i $e=(' + u + ',' + v + ')$ dzielą się nawzajem.', T`$d$ dzieli obie kombinacje, a $a$ i $b$ dają się wyrazić przez $${u}$ i $${v}$: $a=${combU(aC)}$, $b=${combU(bC)}$.`,
@@ -198,7 +198,7 @@
   /* ===== 7a. ułamek (an+b)/(cn+d) nieskracalny ===== */
   function fracIrr(a, b, c, d) {
     const D = a * d - b * c, num = linV([a, b], ['n', '']), den = linV([c, d], ['n', '']);
-    const q = T`Udowodnij, że dla każdego $n\in\mathbb N$ ułamek $\dfrac{${num}}{${den}}$ jest nieskracalny.`;
+    const q = T`Niech $n$ będzie liczbą naturalną. Udowodnij, że ułamek $\frac{${num}}{${den}}$ jest nieskracalny.`;
     // c·(an+b) − a·(cn+d) = bc − ad = −D
     const seq = vecEuclid([a, b], [c, d], true);
     const last = seq[seq.length - 1];
@@ -237,7 +237,7 @@
   const genFracCheck = () => { for (;;) { const a = R.int(1, 9), b = R.int(-4, 9), c = R.int(2, 19), d = R.int(1, 20); const D = Math.abs(a * d - b * c); if (!b || D === 0 || (D !== 1 && !isP(D)) || D > 40 || gcd(a, b) !== 1 || gcd(c, d) !== 1 || gcd(a, D) !== 1) continue; return fracCheck(a, b, c, d); } };
 
   /* ===== 8–11: dowody z NWD ===== */
-  const it8 = proof('3.8', 'adbc', T`Udowodnij, że jeżeli $ad-bc=1$, to ułamek $\dfrac{a+b}{c+d}$ jest nieskracalny.`, [
+  const it8 = proof('3.8', 'adbc', T`Udowodnij, że jeżeli $ad-bc=1$, to ułamek $\frac{a+b}{c+d}$ jest nieskracalny.`, [
     M('Kombinacja liniowa', 'Znajdź kombinację $a+b$ i $c+d$ równą $ad-bc$.', T`$d(a+b)-b(c+d)=ad-bc=1$, więc wspólny dzielnik $a+b$ i $c+d$ dzieli 1.`,
       [S('Wspólny dzielnik', 'Od czego zacząć?', '$g\\mid a+b$ i $g\\mid c+d$', T`Niech $g$ będzie wspólnym dzielnikiem $a+b$ i $c+d$ (dodatnim).`, 'Pokażemy, że $g=1$.', ['$g\\mid a$', 'Nie wiemy tego.'], ['$g=ad-bc$', 'To nie jest definicja $g$.']),
        S('Kombinacja', 'Jaka kombinacja daje $ad-bc$?', '$d(a+b)-b(c+d)$', T`$d(a+b)-b(c+d)=ad+bd-bc-bd=ad-bc=1$.`, 'Wyrazy $bd$ się skracają.', ['$a(a+b)-b(c+d)$', 'Wychodzi $a^2+ab-bc-bd$ — wyrazy się nie skracają.'], ['$(a+b)-(c+d)$', 'Nie daje $ad-bc$.']),
@@ -251,7 +251,7 @@
       [[T`Przypuśćmy, że $p$ pierwsza dzieli $a+b$ i $c+d$.`, 'założenie nie wprost'], [T`$a\equiv-b$, $c\equiv-d\Rightarrow ad-bc\equiv0\pmod p$.`, 'rachunek modulo $p$'], [T`$p\mid1$ — sprzeczność. $\blacksquare$`, 'sprzeczność']],
       ['Brak zdania „przypuśćmy, że…”.'])]);
 
-  const it9 = proof('3.9', 'frac2', T`Udowodnij, że jeśli $n\in\mathbb N$, to ułamek $\dfrac{2n^2+8n+4}{2n^2+6n+3}$ jest nieskracalny.`, [
+  const it9 = proof('3.9', 'frac2', T`Udowodnij, ze jeśli $n\in\mathbb{N}$ to ułamek $\frac{2n^2+8n+4}{2n^2+6n+3}$ jest nieskracalny.`, [
     M('Algorytm Euklidesa', 'Odejmuj wielokrotności — stopnie wielomianów maleją.', T`$(2n^2+8n+4,\ 2n^2+6n+3)=(2n+1,\ 2n^2+6n+3)=(2n+1,\ n+1)=(n,\ n+1)=1$.`,
       [S('Pierwsze odejmowanie', 'Co odjąć najpierw?', 'Mianownik od licznika: zostaje $2n+1$', T`$(2n^2+8n+4,\ 2n^2+6n+3)=(2n+1,\ 2n^2+6n+3)$, bo różnica licznika i mianownika to $2n+1$.`, '$(x,y)=(x-y,y)$.', ['$(2n^2+8n+4,\\ 2)$', 'Różnica to $2n+1$, nie 2.'], ['Dzielimy przez $2n^2$', 'Nie wolno dzielić.']),
        S('Drugie odejmowanie', T`Jak zredukować $2n^2+6n+3$ modulo $2n+1$?`, T`$2n^2+6n+3-(n+2)(2n+1)=n+1$`, T`$2n^2+6n+3=(n+2)(2n+1)+(n+1)$, więc $(2n+1,\ 2n^2+6n+3)=(2n+1,\ n+1)$.`, 'Dzielenie wielomianów z resztą.', [T`Reszta $n$`, T`$(n+2)(2n+1)=2n^2+5n+2$, więc reszta to $n+1$.`], [T`Reszta $3$`, 'Policz $(n+2)(2n+1)$.']),
@@ -265,7 +265,7 @@
       [[T`$g\mid L-M=2n+1$.`, 'różnica'], [T`$2M-(2n+1)(2n+5)=1$, więc $g\mid1$.`, 'kombinacja ze sprawdzeniem'], [T`$g=1$. $\blacksquare$`, 'wniosek']],
       ['Brak sprawdzenia kombinacji.'])]);
 
-  const it10 = proof('3.10', 'sumdiff', T`Niech $a,b\in\mathbb Z$. Pokaż, że jeżeli $(a,b)=1$, to $(a+b,a-b)$ jest równe $1$ lub $2$.`, [
+  const it10 = proof('3.10', 'sumdiff', T`Niech $a,b\in\mathbb{Z}$. Pokazać, że jeżeli $(a,b)=1$, to $(a+b,a-b)$ jest równe 1 lub 2.`, [
     M('Wspólny dzielnik', 'Dodaj i odejmij oba wyrażenia — dostaniesz $2a$ i $2b$.', T`$d=(a+b,a-b)$ dzieli $2a$ i $2b$, więc $d\mid(2a,2b)=2(a,b)=2$.`,
       [S('Oznaczenie', 'Co oznaczyć?', '$d=(a+b,a-b)$', T`Niech $d=(a+b,a-b)$. Wtedy $d\mid a+b$ i $d\mid a-b$.`, 'Pokażemy, że $d$ dzieli $2$.', ['$d=(a,b)$', 'To już wiemy — równe 1.'], ['$d=a+b$', 'To nie jest NWD.']),
        S('Suma i różnica', 'Co jeszcze dzieli $d$?', '$2a$ i $2b$', T`$d$ dzieli sumę i różnicę tych liczb: $(a+b)+(a-b)=2a$ oraz $(a+b)-(a-b)=2b$. Zatem $d\mid 2a$ i $d\mid 2b$.`, 'Dzielnik dwóch liczb dzieli ich sumę i różnicę.', ['$a$ i $b$', 'Wychodzi $2a$ i $2b$, nie $a$ i $b$.'], ['$ab$', 'Z sumy i różnicy dostajemy $2a$ i $2b$, a nie iloczyn.']),
@@ -279,7 +279,7 @@
       [[T`Wspólny dzielnik $a+b$ i $a-b$ dzieli $2a$ i $2b$.`, 'suma i różnica'], [T`Nieparzysta pierwsza $p\mid a\pm b\Rightarrow p\mid a,b$ — sprzeczność.`, 'nieparzyste dzielniki'], [T`$4\mid a\pm b\Rightarrow 2\mid a,b$ — sprzeczność. Więc NWD $\in\{1,2\}$. $\blacksquare$`, 'wykluczenie 4']],
       ['Pominięcie przypadku $4$.'])]);
 
-  const it11 = proof('3.11', 'cab', T`Niech $a,b\in\mathbb Z$. Udowodnij, że jeżeli $(a,b)=1$ i $c\mid a+b$, to $(c,a)=(c,b)=1$.`, [
+  const it11 = proof('3.11', 'cab', T`Niech $a,b\in\mathbb{Z}$. Udowodnić, że jeżeli $(a,b)=1$ i $c\mid a+b$, to $(c,a)=(c,b)=1$.`, [
     M('Wspólny dzielnik', 'Weź wspólny dzielnik $c$ i $a$ — pokaż, że dzieli też $b$.', T`$d\mid c\mid a+b$ i $d\mid a$, więc $d\mid b$; zatem $d\mid(a,b)=1$.`,
       [S('Dzielnik', 'Co oznaczyć?', '$d=(c,a)$', T`Niech $d=(c,a)$. Wtedy $d\mid c$ i $d\mid a$.`, 'Wystarczy pokazać $d=1$; dla $(c,b)$ rozumowanie jest symetryczne.', ['$d=(a,b)$', 'To już wiemy — równe 1.'], ['$d=c$', 'To nie jest NWD.']),
        S('d | a+b', 'Co wiemy o $d$ i $a+b$?', '$d\\mid a+b$', T`$d\mid c$ i $c\mid a+b$, więc z przechodniości $d\mid a+b$.`, 'Przechodniość: $x\\mid y$ i $y\\mid z$ daje $x\\mid z$.', ['$d\\mid ab$', 'Z założenia $c$ dzieli sumę, nie iloczyn.'], ['Nic', 'Przechodniość podzielności daje $d\\mid a+b$.']),
@@ -294,7 +294,7 @@
       [[T`Przypuśćmy: $p$ pierwsza, $p\mid c$, $p\mid a$.`, 'założenie'], [T`$p\mid a+b$, więc $p\mid b$.`, 'przechodniość i różnica'], [T`$p\mid(a,b)=1$ — sprzeczność. $\blacksquare$`, 'sprzeczność']],
       ['Brak części dla $(c,b)$.'])]);
 
-  const it12 = mk({ gk: 'a2b2', field: txtField(), q: T`Niech $a,b\in\mathbb Z$, $(a,b)=1$. Znajdź wszystkie możliwe wartości $(a^2+b^2,\ a+b)$.`, tex: T`1\text{ lub }2`,
+  const it12 = mk({ gk: 'a2b2', field: txtField(), q: T`Niech $a,b\in\mathbb{Z}$. Znajdź wszystkie możliwe wartości liczby $(a^2+b^2,a+b)$, jeśli $(a,b)=1$.`, tex: T`1\text{ lub }2`,
     steps: [T`Niech $d=(a^2+b^2,a+b)$. $a^2+b^2=(a+b)^2-2ab$, więc $d\mid 2ab$.`, T`Z zad. 3.11: $d\mid a+b$ i $(a,b)=1$ daje $(d,a)=(d,b)=1$. Liczba $d$ nie ma więc wspólnego dzielnika pierwszego ani z $a$, ani z $b$, czyli też z iloczynem $ab$: $(d,ab)=1$.`, T`Skoro $d\mid 2\cdot ab$ i $(d,ab)=1$, to $d\mid 2$ (lemat: $m\mid xy$ i $(m,y)=1$ daje $m\mid x$). Zatem $d\in\{1,2\}$.`, T`Obie wartości występują: $a=2,b=1$: $(5,3)=1$; $a=b=1$: $(2,2)=2$. Odpowiedź: $1$ lub $2$.`],
     wrong: [[T`1`, 'Dla $a=b=1$: $(2,2)=2$ — dwójka też występuje.'], [T`2`, 'Dla $a=2,b=1$: $(5,3)=1$.'], [T`1,\ 2\text{ lub }4`, 'Z $d\\mid2$ — więc 4 jest niemożliwe.']] });
 
@@ -427,7 +427,7 @@
 
   /* ===== 17. podział 111 ===== */
   const sol17 = []; for (let x = 2; x < 111; x += 2) for (let y = 5; x + y < 111; y += 5) { const z = 111 - x - y; if (z % 7 === 0 && z > 0 && 3 * x + 4 * y + 5 * z === 490) sol17.push([x, y, z]); }
-  const it17 = mk({ gk: 'split', field: txtField(), q: T`Podziel liczbę $111$ na trzy części tak, aby pierwsza była podzielna przez $2$, druga przez $5$, trzecia przez $7$, a potrójna pierwsza, poczwórna druga i pięciokrotna trzecia dawały w sumie $490$.`, tex: T`${sol17[0].join(',\\ ')}`,
+  const it17 = mk({ gk: 'split', field: txtField(), q: T`Podzielić liczbę 111 na takie trzy części, aby pierwsza część była podzielna przez 2, druga część była podzielna przez 5, a trzecia część była podzielna przez 7 i aby potrójna pierwsza część, poczwórna druga część i pięciokrotna trzecia część dawały w sumie liczbę 490.`, tex: T`${sol17[0].join(',\\ ')}`,
     steps: [T`Części to $x,y,z$: $\ x+y+z=111$ oraz $3x+4y+5z=490$. Od drugiego równania odejmujemy potrojone pierwsze: $(3x+4y+5z)-3(x+y+z)=490-333$, czyli $y+2z=157$.`, T`$y=157-2z$ ma dzielić się przez $5$: $2z\equiv157\equiv2\pmod5$, więc $z\equiv1\pmod5$. Do tego $7\mid z$.`, T`Wielokrotności $7$: $7,14,21,\ldots$ dają reszty $2,4,1,\ldots$ z dzielenia przez $5$ — pierwsza pasująca to $21$, a następne co $5\cdot7=35$: $z\in\{21,56,91,\ldots\}$.`, T`$z=21$: $y=115>111$ ✗; $z=56$: $y=45$, $x=111-45-56=10$ (parzyste ✓); $z=91$: $y<0$ ✗.`, T`Odpowiedź: $10,\ 45,\ 56$ (sprawdzenie: $30+180+280=490$ ✓).`],
     wrong: [[T`21,\ 35,\ 55`, '$55$ nie dzieli się przez 7.'], [T`10,\ 56,\ 45`, 'Kolejność ma znaczenie: druga część przez 5, trzecia przez 7.'], [T`16,\ 25,\ 70`, 'Sprawdź: $48+100+350=498\\neq490$.']] });
 
@@ -540,34 +540,34 @@
     num: 23, id: 'e3', subject: 'etl', title: 'Lista 3', name: 'NWD i równania diofantyczne', hue: 'e3',
     blurb: 'Algorytm Euklidesa, tożsamość Bézouta, układy z NWD/NWW, ułamki nieskracalne i równania w liczbach całkowitych.',
     tasks: [
-      { id: 'E3.1', name: 'Pociągi wojskowe', statement: T`Przez stację kolejową przejechały trzy pociągi wojskowe. W pierwszym było $462$ żołnierzy, w drugim $546$, a w trzecim $630$. Z ilu wagonów składały się poszczególne pociągi, jeżeli w każdym wagonie była taka sama liczba żołnierzy i liczba ta była największa z możliwych?`, wzIds: ['m_euk', 'nwdw'], gen: genTrains, items: [P('(liczba w wagonie)', t1a), P('(wagony)', t1b)] },
-      { id: 'E3.2', name: 'Dzielnik z resztami', statement: T`Liczby $4373$ oraz $826$ podzielono przez tę samą liczbę naturalną i otrzymano odpowiednio reszty $8$ i $7$. Znajdź tę liczbę.`, wzIds: ['m_euk', 'nwdw'], gen: genRem, items: [P('3.2', sameRem(4373, 8, 826, 7))] },
+      { id: 'E3.1', name: 'Pociągi wojskowe', statement: T`Przez stację kolejową przejechały trzy pociągi wojskowe. W pierwszym było 462 żołnierzy, w drugim 546 żołnierzy, a w trzecim 630 żołnierzy. Z ilu wagonów składały się poszczególne pociągi, jeżeli wiadomo, że w każdym z nich znajdowała się taka sama liczba żołnierzy i liczba ta była największa z możliwych.`, wzIds: ['m_euk', 'nwdw'], gen: genTrains, items: [P('(liczba w wagonie)', t1a), P('(wagony)', t1b)] },
+      { id: 'E3.2', name: 'Dzielnik z resztami', statement: T`Liczby 4373 oraz 826 podzielono przez tę samą liczbę naturalną i otrzymano odpowiednio reszty 8 i 7. Znajdź tę liczbę.`, wzIds: ['m_euk', 'nwdw'], gen: genRem, items: [P('3.2', sameRem(4373, 8, 826, 7))] },
       { id: 'E3.3', name: 'Oblicz NWD', statement: T`Oblicz: $(990,4095)$, $(168,396)$, $(143,91)$, $(252,198)$, $(211,754)$, $(1001,286,312)$, $(420,1115,630)$.`, wzIds: ['m_euk', 'nwdw'], gen: genGcd,
         items: [[990, 4095], [168, 396], [143, 91], [252, 198], [211, 754], [1001, 286, 312], [420, 1115, 630]].map((ns, i) => P('(' + 'abcdefg'[i] + ')', gcdItem(ns))) },
-      { id: 'E3.4', name: 'Tożsamość Bézouta', statement: T`Znajdź liczby całkowite takie, że: (a) $990x+4095y=(990,4095)$, (b) $252x+198y=(252,198)$, (c) $168x+396y=(168,396)$, (d) $221x+754y=(221,754)$, (e) $1001x+286y+312z=(1001,286,312)$, (f) $420x+1115y+630z=(420,1115,630)$.`, wzIds: ['m_ext', 'm_euk'], gen: genBez,
+      { id: 'E3.4', name: 'Tożsamość Bézouta', statement: T`Znajdź parę liczb całkowitych $x,y$ takich, że:<div class="lsg one"><span class="lsi"><b>(a).</b> $990x+4095y=(990,4095)$,</span><span class="lsi"><b>(b).</b> $252x+198y=(252,198)$,</span><span class="lsi"><b>(c).</b> $168x+396y=(168,396)$,</span><span class="lsi"><b>(d).</b> $221x+754y=(221,754)$.</span><span class="lsi"><b>(e).</b> $1001x+286y+312z=(1001,286,312)$</span><span class="lsi"><b>(f).</b> $420x+1115y+630z=(420,1115,630)$</span></div>`, wzIds: ['m_ext', 'm_euk'], gen: genBez,
         items: [[990, 4095], [252, 198], [168, 396], [221, 754], [1001, 286, 312], [420, 1115, 630]].map((ns, i) => P('(' + 'abcdef'[i] + ')', bezout(ns))) },
-      { id: 'E3.5', name: 'Układy z NWD i NWW', statement: T`Rozwiąż w liczbach naturalnych: (a) $x+y=180,\ (x,y)=30$; (b) $7x=11y,\ (x,y)=45$; (c) $xy=720,\ (x,y)=4$; (d) $(x,y)=15,\ [x,y]=420$; (e) $x+y=667,\ [x,y]=120(x,y)$; (f) $[x,2y]=308,\ (3x,5y)=7$.`, wzIds: ['m_nwdnww', 'nwdw'],
+      { id: 'E3.5', name: 'Układy z NWD i NWW', statement: T`Rozwiąż w liczbach naturalnych następujące układy równań:<div class="lsg one"><span class="lsi"><b>(a).</b> $x+y=180$, $(x,y)=30$;</span><span class="lsi"><b>(b).</b> $7x=11y$, $(x,y)=45$;</span><span class="lsi"><b>(c).</b> $xy=720$, $(x,y)=4$.</span><span class="lsi"><b>(d).</b> $(x,y)=15$, $[x,y]=420$;</span><span class="lsi"><b>(e).</b> $x+y=667$, $[x,y]=120\,(x,y)$;</span><span class="lsi"><b>(f).</b> $[x,2y]=308$, $(3x,5y)=7$;</span></div>`, wzIds: ['m_nwdnww', 'nwdw'],
         gen: gk => (['sum', 'prod', 'lcm'].includes(gk) ? genNwdSys(gk) : gk === 'ratio' ? genRatio() : gk === 'lcmsum' ? genLcmSum() : gk === 'lcm2' ? genLcm2() : genNwdSys(R.pick(['sum', 'prod', 'lcm']))),
         items: [P('(a)', nwdSys('sum', 180, 30)), P('(b)', sys5b), P('(c)', nwdSys('prod', 720, 4)), P('(d)', nwdSys('lcm', 420, 15)), P('(e)', sys5e), P('(f)', sys5f)] },
-      { id: 'E3.6', name: '$(7a+4b,9a+5b)=(a,b)$', statement: T`Wykazać, że dla dowolnych liczb całkowitych $a$ i $b$ takich, że $a\neq0$ lub $b\neq0$, zachodzi równość $(7a+4b,\ 9a+5b)=(a,b)$.`, wzIds: ['m_wzaj', 'm_red', 'nwdw'], gen: genGcomb, items: [P('3.6', gcdComb(7, 4, 9, 5))] },
-      { id: 'E3.7', name: 'Ułamki nieskracalne', statement: T`Niech $n\in\mathbb N$. (a) Udowodnij, że ułamek $\frac{2n+1}{9n+4}$ jest nieskracalny. (b) Czy dla każdego $n$ ułamki $\frac{8n+3}{13n+5}$, $\frac{2n-1}{9n+4}$, $\frac{11n+2}{18n+5}$ są nieskracalne?`, wzIds: ['m_komb2', 'm_red'],
+      { id: 'E3.6', name: '$(7a+4b,9a+5b)=(a,b)$', statement: T`Wykazać, że dla dowolnych liczb całkowitych $a$ i $b$ takich, że $a\neq0$ lub $b\neq0$, zachodzi równość: $(7a+4b,9a+5b)=(a,b)$.`, wzIds: ['m_wzaj', 'm_red', 'nwdw'], gen: genGcomb, items: [P('3.6', gcdComb(7, 4, 9, 5))] },
+      { id: 'E3.7', name: 'Ułamki nieskracalne', statement: T`Niech $n$ będzie liczbą naturalną.<div class="lsg one"><span class="lsi"><b>(a).</b> Udowodnij, że ułamek $\frac{2n+1}{9n+4}$ jest nieskracalny.</span><span class="lsi"><b>(b).</b> Czy dla każdej liczby naturalnej $n$ ułamki: $\frac{8n+3}{13n+5}$, $\frac{2n-1}{9n+4}$, $\frac{11n+2}{18n+5}$ są nieskracalne?</span></div>`, wzIds: ['m_komb2', 'm_red'],
         gen: gk => (gk === 'fcheck' ? genFracCheck() : genFracIrr()), items: [P('(a)', fracIrr(2, 1, 9, 4)), P('(b) 1', fracCheck(8, 3, 13, 5)), P('(b) 2', fracCheck(2, -1, 9, 4)), P('(b) 3', fracCheck(11, 2, 18, 5))] },
       { id: 'E3.8', name: '$ad-bc=1$', statement: T`Udowodnij, że jeżeli $ad-bc=1$, to ułamek $\frac{a+b}{c+d}$ jest nieskracalny.`, wzIds: ['m_komb2', 'm_pierw'], items: [it8] },
-      { id: 'E3.9', name: '$\\frac{2n^2+8n+4}{2n^2+6n+3}$', statement: T`Udowodnij, że jeśli $n\in\mathbb N$, to ułamek $\frac{2n^2+8n+4}{2n^2+6n+3}$ jest nieskracalny.`, wzIds: ['m_red', 'm_komb2'], items: [it9] },
-      { id: 'E3.10', name: '$(a+b,a-b)\\in\\{1,2\\}$', statement: T`Niech $a,b\in\mathbb Z$. Pokazać, że jeżeli $(a,b)=1$, to $(a+b,a-b)$ jest równe $1$ lub $2$.`, wzIds: ['nwdw', 'm_pierw'], items: [it10] },
-      { id: 'E3.11', name: '$c\\mid a+b\\Rightarrow(c,a)=1$', statement: T`Niech $a,b\in\mathbb Z$. Udowodnić, że jeżeli $(a,b)=1$ i $c\mid a+b$, to $(c,a)=(c,b)=1$.`, wzIds: ['nwdw', 'm_pierw'], items: [it11] },
-      { id: 'E3.12', name: '$(a^2+b^2,a+b)$', statement: T`Niech $a,b\in\mathbb Z$. Znajdź wszystkie możliwe wartości liczby $(a^2+b^2,a+b)$, jeśli $(a,b)=1$.`, wzIds: ['nwdw', 'm_pierw'], gen: () => sqSum(R.pick([2, 3, 4, 5, 6, 7, 8, 9, 11])), items: [P('3.12', it12)] },
-      { id: 'E3.13', name: 'Równania diofantyczne', statement: T`W liczbach całkowitych rozwiązać: (a) $8x+3y=2$, (b) $75x-39y=14$, (c) $32x+45y=7$, (d) $55x+83y=202$, (e) $50x+111y=89$, (f) $54x-42y=-18$, (g) $2x+3y+5z=11$, (h) $181x+51y+12z=3$.`, wzIds: ['m_dio', 'm_dio3', 'm_ext'],
+      { id: 'E3.9', name: '$\\frac{2n^2+8n+4}{2n^2+6n+3}$', statement: T`Udowodnij, ze jeśli $n\in\mathbb{N}$ to ułamek $\frac{2n^2+8n+4}{2n^2+6n+3}$ jest nieskracalny.`, wzIds: ['m_red', 'm_komb2'], items: [it9] },
+      { id: 'E3.10', name: '$(a+b,a-b)\\in\\{1,2\\}$', statement: T`Niech $a,b\in\mathbb{Z}$. Pokazać, że jeżeli $(a,b)=1$, to $(a+b,a-b)$ jest równe 1 lub 2.`, wzIds: ['nwdw', 'm_pierw'], items: [it10] },
+      { id: 'E3.11', name: '$c\\mid a+b\\Rightarrow(c,a)=1$', statement: T`Niech $a,b\in\mathbb{Z}$. Udowodnić, że jeżeli $(a,b)=1$ i $c\mid a+b$, to $(c,a)=(c,b)=1$.`, wzIds: ['nwdw', 'm_pierw'], items: [it11] },
+      { id: 'E3.12', name: '$(a^2+b^2,a+b)$', statement: T`Niech $a,b\in\mathbb{Z}$. Znajdź wszystkie możliwe wartości liczby $(a^2+b^2,a+b)$, jeśli $(a,b)=1$.`, wzIds: ['nwdw', 'm_pierw'], gen: () => sqSum(R.pick([2, 3, 4, 5, 6, 7, 8, 9, 11])), items: [P('3.12', it12)] },
+      { id: 'E3.13', name: 'Równania diofantyczne', statement: T`W liczbach całkowitych rozwiązać równania<div class="lsg one"><span class="lsi"><b>(a).</b> $8x+3y=2$,</span><span class="lsi"><b>(b).</b> $75x-39y=14$,</span><span class="lsi"><b>(c).</b> $32x+45y=7$,</span><span class="lsi"><b>(d).</b> $55x+83y=202$</span><span class="lsi"><b>(e).</b> $50x+111y=89$,</span><span class="lsi"><b>(f).</b> $54x-42y=-18$</span><span class="lsi"><b>(g).</b> $2x+3y+5z=11$,</span><span class="lsi"><b>(h).</b> $181x+51y+12z=3$.</span></div>`, wzIds: ['m_dio', 'm_dio3', 'm_ext'],
         gen: gk => (gk === 'dio3' ? dio3(R.int(2, 30), R.int(2, 30), R.int(2, 20), R.int(1, 40)) : genDio()),
         items: L13.map((c, i) => P('(' + 'abcdef'[i] + ')', dio2(...c))).concat([P('(g)', dio3(2, 3, 5, 11)), P('(h)', dio3(181, 51, 12, 3))]) },
-      { id: 'E3.14', name: 'Rozwiązania naturalne?', statement: T`Czy istnieją pary liczb naturalnych $x,y$ spełniające równania z poprzedniego zadania?`, wzIds: ['nat', 'm_dio'],
+      { id: 'E3.14', name: 'Rozwiązania naturalne?', statement: T`Czy istnieją pary liczb naturalnych $x,y$ spełniających równania z poprzedniego zadania?`, wzIds: ['nat', 'm_dio'],
         gen: () => { const cs = [R.int(2, 40), R.int(2, 40) * R.pick([1, -1])], e = R.int(-40, 300); return natExist(cs, e, ''); },
         items: L13.map((c, i) => natExist([c[0], c[1]], c[2], '(' + 'abcdef'[i] + ')')).concat([natExist([2, 3, 5], 11, '(g)'), natExist([181, 51, 12], 3, '(h)')]) },
-      { id: 'E3.15', name: 'Układy w liczbach całkowitych', statement: T`W liczbach całkowitych rozwiązać układy: (a) $15x-3y+8z=-36$, $9x+2y-3z=1$; (b) $2x-y+z=5$, $3x+2y+z=7$; (c) $x-2y+3z=6$, $2x+y-2z=9$.`, wzIds: ['m_dio', 'm_dio3'],
+      { id: 'E3.15', name: 'Układy w liczbach całkowitych', statement: T`W liczbach całkowitych rozwiązać układy równań:<div class="lsg one"><span class="lsi"><b>(a).</b> $\begin{cases}15x-3y+8z=-36\\9x+2y-3z=1\end{cases}$</span><span class="lsi"><b>(b).</b> $\begin{cases}2x-y+z=5\\3x+2y+z=7\end{cases}$</span><span class="lsi"><b>(c).</b> $\begin{cases}x-2y+3z=6\\2x+y-2z=9\end{cases}$</span></div>`, wzIds: ['m_dio', 'm_dio3'],
         gen: () => { for (;;) { const nz = (lo, hi) => { for (;;) { const v = R.int(lo, hi); if (v) return v; } }; const r1 = [nz(-5, 9), nz(-5, 9), R.pick([1, -1, 2, 3])], r2 = [nz(-5, 9), nz(-5, 9), nz(-4, 4)]; const xs = [R.int(-6, 9), R.int(-6, 9), R.int(-6, 9)]; const cr = [r1[1] * r2[2] - r1[2] * r2[1], r1[2] * r2[0] - r1[0] * r2[2], r1[0] * r2[1] - r1[1] * r2[0]]; if (cr.every(c => !c) || cr.some(c => Math.abs(c) > 40)) continue; const it = sys3(r1.concat([r1[0] * xs[0] + r1[1] * xs[1] + r1[2] * xs[2]]), r2.concat([r2[0] * xs[0] + r2[1] * xs[1] + r2[2] * xs[2]])); if (/NaN|Infinity|undefined/.test(JSON.stringify(it))) continue; return it; } },
         items: [P('(a)', sys3([15, -3, 8, -36], [9, 2, -3, 1])), P('(b)', sys3([2, -1, 1, 5], [3, 2, 1, 7])), P('(c)', sys3([1, -2, 3, 6], [2, 1, -2, 9]))] },
       { id: 'E3.16', name: '$2m+5n=2001$', statement: T`Ile jest par liczb naturalnych $m,n$ takich, że $2m+5n=2001$?`, wzIds: ['m_dio', 'nat'], gen: genCount, items: [P('3.16', countNat(2, 5, 2001))] },
-      { id: 'E3.17', name: 'Podział liczby 111', statement: T`Podzielić liczbę $111$ na takie trzy części, aby pierwsza część była podzielna przez $2$, druga przez $5$, a trzecia przez $7$ i aby potrójna pierwsza część, poczwórna druga i pięciokrotna trzecia dawały w sumie $490$.`, wzIds: ['m_dio'], gen: genSplit, items: [P('3.17', it17)] },
+      { id: 'E3.17', name: 'Podział liczby 111', statement: T`Podzielić liczbę 111 na takie trzy części, aby pierwsza część była podzielna przez 2, druga część była podzielna przez 5, a trzecia część była podzielna przez 7 i aby potrójna pierwsza część, poczwórna druga część i pięciokrotna trzecia część dawały w sumie liczbę 490.`, wzIds: ['m_dio'], gen: genSplit, items: [P('3.17', it17)] },
     ],
   });
   for (const t of A.lists.find(l => l.id === 'e3').tasks) t.wzLib = F;

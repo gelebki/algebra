@@ -589,7 +589,7 @@
     // \frac{-1+\sqrt3}{2} z minusem przed — czytelniej jako + \frac{1-\sqrt3}{2}
     if (im < 0 && /^\\frac\{-/.test(it)) { const t2 = niceReal(im, tiny); if (!/^-/.test(t2)) return (re === 0 ? '' : niceReal(re, tiny) + ' + ') + t2 + 'i'; }
     const needPar = !it.startsWith('\\frac') && / [+-] /.test(it) && !it.startsWith('\\left(');
-    const sq = /^(\d*)(\\sqrt\{\d+\})$/.exec(it); // zapis jak na listach: 1+i\sqrt{3}, 2i\sqrt{3}
+    const sq = /^(\d*|\d+\^\{\d+\})(\\sqrt\{\d+\})$/.exec(it); // zapis jak na listach: 1+i\sqrt{3}, 2i\sqrt{3}
     const imPart = sq ? sq[1] + 'i' + sq[2] : (it === '1' ? '' : (needPar ? '\\left(' + it + '\\right)' : it)) + 'i';
     if (re === 0) return (im < 0 ? '-' : '') + imPart;
     return niceReal(re, tiny) + (im < 0 ? ' - ' : ' + ') + imPart;

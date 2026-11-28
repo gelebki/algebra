@@ -163,11 +163,12 @@
   const tab56 = `<table class="mtab2"><tr><th></th><th>Błażej</th><th>Fortunat</th><th>Ireneusz</th><th>Kosma</th><th>Mikołajek</th></tr><tr><th>łączna liczba zdobytych p–któw</th><td>21</td><td>26</td><td>28</td><td>34</td><td>30</td></tr></table>`;
   const G56 = [[1, 2, 4, 3], [0, 4, 8, 1], [3, 0, 9, 5], [2, 5, 2, 3], [1, 3, 7, 4]], NAMES = ['Błażej', 'Fortunat', 'Ireneusz', 'Kosma', 'Mikołajek'];
   function bars(G) { // wykres słupkowy jak na liście
-    const W = 320, H = 170, x0 = 26, cols = ['#2d5a5a', '#3f7f7f', '#55a7a7', '#6fd0d0'], bw = 9, gap = (W - x0) / G.length;
+    const W = 330, H = 170, x0 = 36, cols = ['#2d5a5a', '#3f7f7f', '#55a7a7', '#6fd0d0'], bw = 9, gap = (W - x0) / G.length;
     let s = `<svg viewBox="0 0 ${W} ${H + 34}" width="100%" style="max-width:${W}px;display:block;margin:6px auto;color:var(--text)" role="img" aria-label="wykres liczby poprawnych odpowiedzi">`;
     for (let k = 0; k <= 9; k++) { const y = H - k * 17; s += `<line x1="${x0}" x2="${W}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity="${k ? .12 : .6}"/>` + (k ? `<text x="${x0 - 4}" y="${y + 4}" font-size="10" text-anchor="end" fill="currentColor">${k}</text>` : ''); }
     G.forEach((g, i) => { g.forEach((v, j) => { s += `<rect x="${x0 + i * gap + 10 + j * bw}" y="${H - v * 17}" width="${bw - 1}" height="${v * 17}" fill="${cols[j]}"/>`; }); s += `<text x="${x0 + i * gap + 10 + 2 * bw}" y="${H + 14}" font-size="10" text-anchor="middle" fill="currentColor">${NAMES[i]}</text>`; });
-    ['a', 'b', 'c', 'd'].forEach((l, j) => { s += `<rect x="${x0 + j * 72}" y="${H + 22}" width="9" height="9" fill="${cols[j]}"/><text x="${x0 + 12 + j * 72}" y="${H + 30}" font-size="10" fill="currentColor">za ${l} pkt</text>`; });
+    ['a', 'b', 'c', 'd'].forEach((l, j) => { s += `<rect x="${x0 + j * 74}" y="${H + 22}" width="9" height="9" fill="${cols[j]}"/><text x="${x0 + 12 + j * 74}" y="${H + 30}" font-size="9" fill="currentColor">- pytania za ${l} pkt</text>`; });
+    s += `<text transform="translate(10 ${H / 2}) rotate(-90)" font-size="10" text-anchor="middle" fill="currentColor">liczba poprawnie rozwiązanych zadań</text>`;
     return s + '</svg>';
   }
   // schemat ulic z 5.7 (węzły i kierunki jak na rysunku z listy)

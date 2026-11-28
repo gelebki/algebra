@@ -41,7 +41,7 @@
     const c = a + 1, exprT = T`n^{${p}}${a === -1 ? '-n' : a === 1 ? '+n' : sgn(a) + 'n'}`;
     const extra = c === 0 ? '' : (c < 0 ? `${c}n` : `+${c}n`);
     const fac = p === 3 ? T`(n-1)n(n+1)` : T`(n-1)n(n+1)(n^2+1)`;
-    const q = T`Udowodnij, że dla każdego $n\in\mathbb N$: $\ ${k}\mid ${exprT}$.`;
+    const q = T`Niech $n\in\mathbb{N}$. Udowodnij, że $${k}\mid ${exprT}$.`;
     const split = c === 0 ? '' : T` Zapisz: $${exprT}=(n^{${p}}-n)${extra}$, a $${c}n$ dzieli się przez $${k}$, bo $${k}\mid ${c}$.`;
     const vals = [...Array(k).keys()].map(r => [r, md(r ** p + a * r, k)]);
     const tbl = vals.map(([r, v]) => T`n\equiv ${r}&:\ ${r}^{${p}}${a < 0 ? '-' : '+'}${Math.abs(a) === 1 ? '' : Math.abs(a) + '\\cdot '}${r}=${r ** p + a * r}\equiv ${v}`).join(',\\\\ '); const tblA = '\\begin{aligned}[t]' + tbl + '\\end{aligned}';
@@ -95,7 +95,7 @@
   function kontr(m) {
     let ce = 2; while ((ce ** m - ce) % m === 0) ce++;
     const v = ce ** m - ce;
-    return mk({ gk: 'kontr', field: txtField(), q: T`Czy dla każdego $n\in\mathbb N$ zachodzi $${m}\mid n^{${m}}-n$?`, tex: T`\text{Nie, np. }n=${ce}:\ ${m}\nmid ${ce}^{${m}}-${ce}`,
+    return mk({ gk: 'kontr', field: txtField(), q: T`Niech $n\in\mathbb{N}$. Czy zawsze $${m}\mid n^{${m}}-n$?`, tex: T`\text{Nie, np. }n=${ce}:\ ${m}\nmid ${ce}^{${m}}-${ce}`,
       steps: [T`Pytanie „czy zawsze” — żeby odpowiedzieć „nie”, wystarczy <b>jeden konkretny kontrprzykład</b>.`, T`Sprawdzamy małe $n$: $n=1$ daje $0$ (podzielne), $n=${ce}$: $${ce}^{${m}}-${ce}=${big(v)}$, a $${big(v)}=${m}\cdot ${Math.floor(v / m)}+${v % m}$.`, T`Odpowiedź: nie zawsze, np. $n=${ce}$.`],
       wrong: [[T`\text{Nie, np. }n=1:\ ${m}\nmid 1^{${m}}-1`, T`$1^{${m}}-1=0$, a $0$ dzieli się przez każdą liczbę — to nie jest kontrprzykład.`], ...[m, m + 1, 2 * m, 2 * m + 1, ce + 1, ce + 2].filter((x, k, arr) => x !== ce && arr.indexOf(x) === k && (x ** m - x) % m === 0).slice(0, 2).map(x => [T`\text{Nie, np. }n=${x}:\ ${m}\nmid ${x}^{${m}}-${x}`, T`$${big(x ** m - x)}=${m}\cdot ${big((x ** m - x) / m)}$ — dzieli się, więc to nie jest kontrprzykład.`])] });
   }
@@ -104,7 +104,7 @@
   /* ===== 2: podzielność potęg — kongruencje albo indukcja ===== */
   function powProofA(m, a, k, s, t, expT) { // m | a^{kn+s} + t, a^k ≡ 1 (mod m)
     const ak = pw(a, k), base1 = pw(a, k + s) + BigInt(t), q1 = base1 / BigInt(m), tak = BigInt(t) * (ak - 1n);
-    const q = T`Udowodnij, że dla każdego $n\in\mathbb N$: $\ ${m}\mid ${a}^{${expT}}+${t}$.`;
+    const q = T`Udowodnij, że dla każdej liczby naturalnej $n$ zachodzi: $${m}\mid ${a}^{${expT}}+${t}$`;
     const red = md(a, m) === 1 ? T`$${a}\equiv1\pmod{${m}}$, więc każda potęga $${a}$ daje resztę $1$: $${a}^{${expT}}\equiv1^{${expT}}=1$.` : T`$${a}^{${k}}=${ak}\equiv1\pmod{${m}}$, więc $${a}^{${expT}}=${a}^{${s}}\cdot\left(${a}^{${k}}\right)^{n}\equiv ${a}^{${s}}\cdot1^n=${pw(a, s)}\pmod{${m}}$.`;
     const resid = md(a, m) === 1 ? 1 : Number(pw(a, s) % BigInt(m));
     const a1 = md(a, m) === 1, akq = (ak - 1n) / BigInt(m);
@@ -131,7 +131,7 @@
   function powProofB(m, b, s, c, r) { // m | b^{n+s} + c^{2n+r}, c² ≡ b (mod m)
     const c2 = c * c, w = (c2 - b) / m, base1 = pw(b, 1 + s) + pw(c, 2 + r), q1 = base1 / BigInt(m), bs = pw(b, s), cr = pw(c, r);
     const E = T`${b}^{n+${s}}+${c}^{2n+${r}}`.replace(/\^\{n\+0\}/, '^{n}').replace(/\^\{2n\+0\}/, '^{2n}');
-    const q = T`Udowodnij, że dla każdego $n\in\mathbb N$: $\ ${m}\mid ${E}$.`;
+    const q = T`Udowodnij, że dla każdej liczby naturalnej $n$ zachodzi: $${m}\mid ${E}$`;
     const sq = (bs + cr) / BigInt(m), sqT = sq === 1n ? '' : sq + '\\cdot ', wT = w === 1 ? '' : w + '\\cdot ';
     const kong = M('Kongruencje', 'Dwie potęgi — sprowadź je do wspólnej podstawy modulo ' + m + '.', T`$${c}^2=${c2}\equiv ${b}\pmod{${m}}$, więc $${c}^{2n}$ zachowuje się jak $${b}^n$ i obie potęgi mają wspólny czynnik $${b}^n$.`,
       [S('Wspólna podstawa', T`Jaka jest reszta $${c}^2$ modulo $${m}$?`, T`$${c}^2=${c2}\equiv ${b}\pmod{${m}}$`, T`$${c}^2=${c2}=${m}\cdot ${w}+${b}$, więc $${c}^2\equiv ${b}\pmod{${m}}$.`, 'Szukamy związku między podstawami — tu kwadrat jednej daje drugą.', [T`$${c}^2\equiv1$`, T`$${c2}-1$ nie dzieli się przez $${m}$.`], [T`$${c}\equiv ${b}$`, 'Same podstawy są różne modulo ' + m + '.']),
@@ -154,7 +154,7 @@
   function powProofC(qq, c) { // qq² | (1+qq)^n + c n − 1, c ≡ −qq (mod qq²)
     const m = qq * qq, a = 1 + qq, base1 = a + c - 1;
     const E = T`${a}^n+${c}n-1`;
-    const q = T`Udowodnij, że dla każdego $n\in\mathbb N$: $\ ${m}\mid ${E}$.`;
+    const q = T`Udowodnij, że dla każdej liczby naturalnej $n$ zachodzi: $${m}\mid ${E}$`;
     const kong = M('Kongruencje i dwumian', 'Podstawa to $1+' + qq + '$, a moduł $' + qq + '^2$ — rozwiń dwumian i odrzuć wyrazy z $' + qq + '^2$.', T`$${a}^n=(1+${qq})^n=1+${qq}n+\binom n2${qq}^2+\ldots\equiv1+${qq}n\pmod{${m}}$.`,
       [S('Dwumian', T`Jak rozpisać $${a}^n$?`, T`$(1+${qq})^n=1+${qq}n+\binom n2${qq}^2+\binom n3${qq}^3+\ldots$`, T`$${a}=1+${qq}$, więc z dwumianu Newtona: $${a}^n=(1+${qq})^n=1+\binom n1${qq}+\binom n2${qq}^2+\binom n3${qq}^3+\ldots+${qq}^n$.`, 'Zapisanie podstawy jako $1+' + qq + '$ to cały pomysł — moduł to $' + qq + '^2$.', [T`$(1+${qq})^n=1+${qq}^n$`, 'Brakuje wyrazów środkowych dwumianu.'], [T`$(1+${qq})^n=1+${qq}n$`, 'To dopiero po redukcji modulo ' + m + ' — w równości są jeszcze dalsze wyrazy.']),
        S('Co znika modulo $' + m + '$', T`Jaka jest więc reszta $${a}^n$ modulo $${m}$?`, T`$${a}^n\equiv1+${qq}n\pmod{${m}}$`, T`Każdy wyraz od $\binom n2${qq}^2$ dalej ma czynnik $${qq}^2=${m}$, więc znika modulo $${m}$: $${a}^n\equiv1+${qq}n\pmod{${m}}$.`, 'Zostają tylko dwa pierwsze wyrazy dwumianu.', [T`$${a}^n\equiv1$`, T`Wyraz $${qq}n$ nie znika modulo $${m}$.`], [T`$${a}^n\equiv ${a}$`, 'To tylko dla $n=1$.']),
@@ -189,7 +189,7 @@
     sol = [...new Set(sol)].sort((x, y) => x - y);
     const pos = [...new Set(divs(Wr).map(d => d - r).filter(n => n >= 1))].sort((x, y) => x - y);
     const P = polyT(co);
-    return mk({ gk: gk || 'poly', field: txtField(), q: T`Dla jakich liczb naturalnych $n$ liczba $${P}$ jest podzielna przez $${divT}$?`, tex: setT(sol),
+    return mk({ gk: gk || 'poly', field: txtField(), q: T`Dla jakich liczb naturalnych $n$ liczba $${P}$ jest podzielna przez liczbę: $${divT}$?`, tex: setT(sol),
       steps: [T`Twierdzenie o reszcie: reszta z dzielenia wielomianu $W(n)$ przez $${divT}$ to $W(${root})$ (podstawiamy liczbę, dla której dzielnik się zeruje). Liczymy: $W(${root})=${[co[0] * root ** 3, co[1] * root * root, co[2] * root, co[3]].map((v, i) => (i && v >= 0 ? '+' : '') + v).join('')}=${Wr}$.`,
         T`Zatem $${P}=(${divT})\cdot Q(n)${Wr < 0 ? Wr : '+' + Wr}$, gdzie $Q$ ma współczynniki całkowite (dzielimy przez $n\pm$ liczba, a współczynnik przy $n^3$ to $1$).`,
         T`Pierwszy składnik dzieli się przez $${divT}$, więc $${divT}\mid W(n)\iff ${divT}\mid ${Wr}$. Dzielniki $${Math.abs(Wr)}$: $\pm ${divs(Wr).join(',\\pm')}$.`,
@@ -198,7 +198,7 @@
   }
   function genPoly() { for (;;) { const co = [1, R.int(-9, 9), R.int(-9, 9), R.int(-12, 12)], r = R.pick([1, 2, 3, -1, -2, -3, -5, -7]); const Wr = W3(co, -r); if (!Wr || Math.abs(Wr) > 60 || divs(Wr).length < 3) continue; const it = polyDiv(co, r); if (/brak/.test(it.mcCorrect)) continue; return it; } }
   // 3(c): przez iloczyn (n−7)(n+2)
-  const item3c = mk({ gk: 'prod', field: txtField(), q: T`Dla jakich liczb naturalnych $n$ liczba $n^3-7n^2-5n+10$ jest podzielna przez $n^2-5n-14$?`, tex: setT([2, 6]),
+  const item3c = mk({ gk: 'prod', field: txtField(), q: T`Dla jakich liczb naturalnych $n$ liczba $n^3-7n^2-5n+10$ jest podzielna przez liczbę: $n^2-5n-14$?`, tex: setT([2, 6]),
     steps: [T`$n^2-5n-14=(n-7)(n+2)$. Jeśli iloczyn dzieli $W(n)$, to dzieli też każdy czynnik — więc $n$ musi spełniać (a) i (b).`, T`Z (a): $n\in\{2,6,14\}$, z (b): $n\in\{2,6,8,12,32\}$. Część wspólna: $n\in\{2,6\}$.`, T`To tylko warunek konieczny — sprawdzamy: $n=2$: $W=-20$, $n^2-5n-14=-20$ ✓; $n=6$: $W=-56$, dzielnik $-8$, $-56=7\cdot(-8)$ ✓.`, T`Odpowiedź: $n\in\{2,6\}$.`],
     wrong: [[setT([2, 6, 8, 12, 14, 32]), 'To suma zbiorów — a muszą zachodzić oba warunki naraz.'], [setT([2]), T`$n=6$ też spełnia: $-56=7\cdot(-8)$.`], [setT([6, 14]), 'Sprawdź $n=2$: $-20=1\\cdot(-20)$.']] });
 
@@ -208,7 +208,7 @@
     const one = r => { const out = []; const Wr = W3(co, -r); for (let n = 1; n <= Math.abs(Wr) + Math.abs(r) + 2; n++) if (n + r !== 0 && W3(co, n) % (n + r) === 0) out.push(n); return out; };
     const A1 = one(r1), A2 = one(r2), both = A1.filter(n => A2.includes(n));
     const sol = both.filter(n => W3(co, n) % ((n + r1) * (n + r2)) === 0), bad = both.filter(n => !sol.includes(n));
-    return mk({ gk: 'prod', field: txtField(), q: T`Dla jakich liczb naturalnych $n$ liczba $${P}$ jest podzielna przez $${quad}$?`, tex: setT(sol),
+    return mk({ gk: 'prod', field: txtField(), q: T`Dla jakich liczb naturalnych $n$ liczba $${P}$ jest podzielna przez liczbę: $${quad}$?`, tex: setT(sol),
       steps: [T`$${quad}=(${dT(r1)})(${dT(r2)})$. Jeśli iloczyn dzieli $W(n)$, to dzieli też każdy czynnik — więc $n$ musi spełniać oba warunki.`,
         T`$${dT(r1)}\mid W(n)\iff ${dT(r1)}\mid W(${-r1})=${W3(co, -r1)}$: $${setT(A1)}$. $\ ${dT(r2)}\mid W(n)\iff ${dT(r2)}\mid W(${-r2})=${W3(co, -r2)}$: $${setT(A2)}$.`,
         T`Część wspólna: $${setT(both)}$. To tylko warunek konieczny — sprawdzamy cały iloczyn` + (bad.length ? T`: $n=${bad.join(',')}$ odpada` : ': wszystkie pasują') + '.', T`Odpowiedź: $${setT(sol)}$.`],
@@ -221,7 +221,7 @@
     const v = b * b + a, sol = [...new Set(divs(v).flatMap(d => [d - b, -d - b]))].sort((x, y) => x - y);
     const pos = [...new Set(divs(v).map(d => d - b))].sort((x, y) => x - y);
     const bt = b > 0 ? `+${b}` : `-${-b}`;
-    return mk({ gk: 'frac', field: txtField(), q: T`Znajdź wszystkie liczby całkowite $n$, dla których $\frac{n^2+${a}}{n${bt}}$ jest liczbą całkowitą.`, tex: T`n\in\{${sol.join(',\\ ')}\}`,
+    return mk({ gk: 'frac', field: txtField(), q: T`Znaleźć wszystkie liczby całkowite takie, że $\frac{n^2+${a}}{n${bt}}$ jest liczbą całkowitą.`, tex: T`n\in\{${sol.join(',\\ ')}\}`,
       steps: [T`Dzielimy z resztą: $(n${bt})(n${b > 0 ? '-' + b : '+' + -b})=n^2-${b * b}$, więc $n^2+${a}=(n^2-${b * b})+${v}=(n${bt})(n${b > 0 ? '-' + b : '+' + -b})+${v}$.`, T`Zatem $\frac{n^2+${a}}{n${bt}}=n${b > 0 ? '-' + b : '+' + -b}+\frac{${v}}{n${bt}}$ — całkowite $\iff n${bt}\mid ${v}$.`, T`$n${bt}$ musi być dzielnikiem $${v}$ (dodatnim albo ujemnym, bo $n$ jest całkowite): $n${bt}\in\{\pm ${divs(v).join(',\\pm')}\}$. Odejmujemy $${b}$: $n\in\{${sol.join(',\\ ')}\}$.`],
       wrong: [[T`n\in\{${pos.join(',\\ ')}\}`, 'Pominięte ujemne dzielniki — $n$ jest całkowite, więc $n' + bt + '$ może być ujemne.'], [T`n\in\{${[...new Set(divs(Math.abs(a - b * b) || 1).flatMap(d => [d - b, -d - b]))].sort((x, y) => x - y).join(',\\ ')}\}`, T`Reszta to $b^2+a=${v}$ (podstaw $n=${-b}$ do licznika).`], [T`n\in\{${sol.filter(x => x !== sol[0]).join(',\\ ')}\}`, 'Brakuje jednego rozwiązania — sprawdź wszystkie dzielniki.']] });
   }
@@ -229,7 +229,7 @@
 
   /* ===== 5, 6: sprzeczne reszty ===== */
   function resProof(m1, r1, m2, r2) {
-    const d = gcd(m1, m2), q = T`Wykaż, że nie istnieje liczba naturalna, która przy dzieleniu przez $${m1}$ daje resztę $${r1}$, a przy dzieleniu przez $${m2}$ resztę $${r2}$.`;
+    const d = gcd(m1, m2), q = T`Wykaż, że nie istnieje liczba naturalna, która przy dzieleniu przez ${m1} daje resztę ${r1}, a przy dzieleniu przez ${m2} daje resztę ${r2}.`;
     const A1 = M('Reszty modulo NWD', T`Moduły $${m1}$ i $${m2}$ mają wspólny dzielnik $${d}$ — porównaj reszty modulo $${d}$.`, T`$(${m1},${m2})=${d}$. Obie informacje mówią coś o reszcie z dzielenia przez $${d}$ — i mówią różne rzeczy.`,
       [S('Wspólny dzielnik', 'Przez jaką liczbę warto popatrzeć?', T`Przez $(${m1},${m2})=${d}$`, T`Przypuśćmy, że takie $x$ istnieje. Mamy $(${m1},${m2})=${d}$, więc $${d}\mid ${m1}$ i $${d}\mid ${m2}$.`, 'Dowód nie wprost: zakładamy, że liczba istnieje, i szukamy sprzeczności.', [T`Przez $${m1 * m2}$`, 'Iloczyn modułów nic tu nie daje.'], [T`Przez $${m1}$`, 'Potrzebujemy liczby, która dzieli oba moduły.']),
        S('Reszty', T`Jakie reszty modulo $${d}$ wynikają z obu warunków?`, T`$${r1 % d}$ i $${r2 % d}$ — różne`, T`$x=${m1}k+${r1}$, więc $x\equiv ${r1}\equiv ${r1 % d}\pmod{${d}}$; $x=${m2}l+${r2}$, więc $x\equiv ${r2}\equiv ${r2 % d}\pmod{${d}}$.`, T`$${d}\mid ${m1}$, więc $${m1}k$ znika modulo $${d}$.`, [T`Obie równe $0$`, 'Policz reszty $' + r1 + '$ i $' + r2 + '$ modulo ' + d + '.'], [T`$${r1}$ i $${r2}$`, 'To reszty z dzielenia przez ' + m1 + ' i ' + m2 + ', a nie przez ' + d + '.']),
@@ -251,7 +251,7 @@
   function combProof(m, a, b, c, d) {
     let k = null; for (let t = 1; t < m; t++) if (md(t * a - c, m) === 0 && md(t * b - d, m) === 0) { k = t; break; }
     const u = (k * a - c) / m, v = (k * b - d) / m, j = inv(k, m), u2 = (j * c - a) / m, v2 = (j * d - b) / m;
-    const q = T`Liczby $x,y\in\mathbb Z$ są takie, że $${m}\mid ${lin(a, b)}$. Udowodnij, że $${m}\mid ${lin(c, d)}$.`;
+    const q = T`Udowodnić, że jeżeli $x,y\in\mathbb{Z}$ i $${m}\mid${lin(a, b)}$, to $${m}\mid${lin(c, d)}$.`;
     const A1 = M('Kombinacja liniowa', 'Wyraź nowe wyrażenie przez dane plus wielokrotność ' + m + '.', T`$${lin(c, d)}=${k}(${lin(a, b)})-${m}(${lin(u, v).replace(/\+-/g, '-')})$ — sprawdź, wymnażając.`,
       [S('Szukamy mnożnika', T`Przez co pomnożyć $${lin(a, b)}$, żeby współczynniki dały $${c},${d}$ modulo $${m}$?`, T`Przez $${k}$: $${k}\cdot ${a}=${k * a}\equiv ${c}$, $${k}\cdot ${b}=${k * b}\equiv ${d}\pmod{${m}}$`, T`Próbujemy kolejno $t=1,2,3,\ldots$, aż $t\cdot ${a}$ da resztę $${c}$ z dzielenia przez $${m}$. Dla $t=${k}$: $${k}(${lin(a, b)})=${lin(k * a, k * b)}$, a $${k * a}=${m}\cdot ${Math.floor(k * a / m)}+${c}\equiv ${c}$ i $${k * b}=${m}\cdot ${Math.floor(k * b / m)}+${d}\equiv ${d}\pmod{${m}}$ — pasują oba współczynniki.`, 'Szukamy $t$ z $t\\cdot' + a + '\\equiv' + c + '$ i sprawdzamy, czy pasuje też drugi współczynnik.', (() => { const v = [c, k + 1, k + 2, 2, 3].find(x => x !== k && x % m !== 0 && (md(x * a - c, m) !== 0 || md(x * b - d, m) !== 0)); return [T`Przez $${v}$`, md(v * a - c, m) !== 0 ? T`$${v}\cdot ${a}=${v * a}\not\equiv ${c}\pmod{${m}}$.` : T`$${v}\cdot ${b}=${v * b}\not\equiv ${d}\pmod{${m}}$.`]; })(), ['Przez $' + m + '$', 'Wtedy wszystko jest podzielne przez ' + m + ', ale nie dostajemy wyrażenia z tezy.']),
        S('Tożsamość', 'Jaka tożsamość z tego wychodzi?', T`$${lin(c, d)}=${k}(${lin(a, b)})-${m}(${lin(u, v)})$`, T`Odejmujemy: $${lin(k * a, k * b)}-(${lin(c, d)})=${lin(k * a - c, k * b - d)}=${m}(${lin(u, v)})$. Zatem $${lin(c, d)}=${k}(${lin(a, b)})-${m}(${lin(u, v)})$.`.replace(/\+-/g, '-'), 'Sprawdź wymnażając: $' + k + '\\cdot' + a + '-' + m + '\\cdot' + u + '=' + c + '$.', [T`$${lin(c, d)}=${k}(${lin(a, b)})$`, 'Brakuje poprawki z wielokrotnością ' + m + '.'], [T`$${lin(c, d)}=(${lin(a, b)})+${m}x$`, 'Współczynniki się nie zgadzają.']),
@@ -271,7 +271,7 @@
   /* ===== 9: z = x+y ⇒ x,y,z | z^e − x^e − y^e ===== */
   function sumProof(e) {
     const f = e === 3 ? T`3xy(x+y)` : T`5xy(x+y)(x^2+xy+y^2)`;
-    const q = T`Niech $x,y\in\mathbb Z$ i $z=x+y$. Pokaż, że każda z liczb $x,y,z$ dzieli $z^{${e}}-x^{${e}}-y^{${e}}$.`;
+    const q = T`Pokazać, że jeżeli liczby $x$ i $y$ są całkowite oraz $z=x+y$, to każda z liczb $x,y,z$ jest dzielnikiem liczby $z^${e}-x^${e}-y^${e}$.`;
     const ex = e === 3 ? T`x^3+3x^2y+3xy^2+y^3` : T`x^5+5x^4y+10x^3y^2+10x^2y^3+5xy^4+y^5`;
     const rest = e === 3 ? T`3x^2y+3xy^2` : T`5x^4y+10x^3y^2+10x^2y^3+5xy^4`;
     const fac1 = e === 3 ? T`3xy(x+y)` : T`5xy(x^3+2x^2y+2xy^2+y^3)`;
@@ -286,7 +286,7 @@
   }
 
   /* ===== 10 ===== */
-  const it10 = proof('1.10', 'ab', T`Pokaż, że jeśli każda z liczb $a,b,c,d\in\mathbb N$ dzieli się przez $ab-cd$, to $|ab-cd|=1$.`, [M('Kwadrat dzielnika', 'Jeśli $k$ dzieli $a$ i $b$, to $k^2$ dzieli $ab$.', T`Oznacz $k=ab-cd$. Wtedy $k^2\mid ab$ i $k^2\mid cd$, więc $k^2\mid ab-cd=k$.`,
+  const it10 = proof('1.10', 'ab', T`Pokazać, że jeśli każda z liczb $a,b,c,d\in\mathbb{N}$ dzieli się przez $ab-cd$, to $|ab-cd|=1$.`, [M('Kwadrat dzielnika', 'Jeśli $k$ dzieli $a$ i $b$, to $k^2$ dzieli $ab$.', T`Oznacz $k=ab-cd$. Wtedy $k^2\mid ab$ i $k^2\mid cd$, więc $k^2\mid ab-cd=k$.`,
     [S('Oznaczenie', 'Co oznaczyć literą?', '$k=ab-cd$', T`Niech $k=ab-cd$. Z założenia $k\mid a,\ k\mid b,\ k\mid c,\ k\mid d$.`, 'Krótka nazwa ułatwia zapis — teza to $|k|=1$.', ['$k=a+b$', 'Nie o tę liczbę chodzi.'], ['$k=(a,b)$', 'Teza mówi o $ab-cd$.']),
      S('k ≠ 0', T`Dlaczego $k\neq0$?`, T`Bo $k\mid a$, a $a\neq0$`, T`Gdyby $k=0$, to z $0\mid a$ mielibyśmy $a=0$ — a $a\in\mathbb N$, więc $a\geq1$. Zatem $k\neq0$.`, 'Zero dzieli tylko zero ($a=0\\cdot c$ daje $a=0$). Bez $k\\neq0$ końcowa nierówność nie działa.', [T`Bo $ab>cd$`, 'Tego nie wiemy — $k$ może być ujemne.'], [T`Nie trzeba tego pokazywać`, 'Potrzebne w ostatnim kroku: z $k^2\\mid k$ dla $k=0$ nic nie wynika.']),
      S('Kwadrat dzieli iloczyn', 'Co wynika z $k\\mid a$ i $k\\mid b$?', '$k^2\\mid ab$', T`$k\mid a$ i $k\mid b$, czyli $a=ka'$, $b=kb'$ dla pewnych $a',b'\in\mathbb Z$. Wtedy $ab=ka'\cdot kb'=k^2a'b'$, więc $k^2\mid ab$. Tak samo $c=kc'$, $d=kd'$ daje $cd=k^2c'd'$, czyli $k^2\mid cd$.`, 'Iloczyn dwóch wielokrotności $k$ jest wielokrotnością $k^2$.', ['Tylko $k\\mid ab$', 'Da się więcej: $k^2\\mid ab$.'], ['$2k\\mid ab$', 'Czynniki się mnożą, a nie dodają.']),
@@ -343,19 +343,19 @@
     num: 21, id: 'e1', subject: 'etl', title: 'Lista 1', name: 'Podzielność', hue: 'e1',
     blurb: 'Dowody podzielności: rozkład, reszty, kongruencje, indukcja i kombinacje liniowe.',
     tasks: [
-      { id: 'E1.1', name: 'Podzielność $n^p-n$', statement: T`Niech $n\in\mathbb N$. (a) Udowodnij, że $3\mid n^3-n$. (b) Udowodnij, że $5\mid n^5-n$. (c) Czy zawsze $4\mid n^4-n$?`, wzIds: it => ({ kontr: ['m_kontr', 'def'] }[it && it.gk] || ['m_rozk', 'm_reszty', 'm_ind', 'kolejne', 'kongr']), gen: gk => (gk === 'kontr' ? genKontr() : genCube(gk)),
+      { id: 'E1.1', name: 'Podzielność $n^p-n$', statement: T`Niech $n\in\mathbb{N}$.<div class="lsg one"><span class="lsi"><b>(a).</b> Udowodnij, że $3\mid n^3-n$.</span><span class="lsi"><b>(b).</b> Udowodnij, że $5\mid n^5-n$.</span><span class="lsi"><b>(c).</b> Czy zawsze $4\mid n^4-n$?</span></div>`, wzIds: it => ({ kontr: ['m_kontr', 'def'] }[it && it.gk] || ['m_rozk', 'm_reszty', 'm_ind', 'kolejne', 'kongr']), gen: gk => (gk === 'kontr' ? genKontr() : genCube(gk)),
         items: [P('(a)', cubeProof(3, 3, -1)), P('(b)', cubeProof(5, 5, -1)), P('(c)', kontr(4))] },
-      { id: 'E1.2', name: 'Podzielność potęg', statement: T`Udowodnij, że dla każdego $n\in\mathbb N$: (a) $4\mid5^{5n-2}+3$, (b) $10\mid3^{4n+2}+1$, (c) $133\mid11^{n+2}+12^{2n+1}$, (d) $7\mid2^{n+2}+3^{2n+1}$, (e) $9\mid4^n+15n-1$.`, wzIds: it => ['m_kong', 'm_ind', 'kongr', ...(it && it.gk === 'f3' ? ['dwumian'] : [])], gen: gk => (gk === 'f2' ? genF2() : gk === 'f3' ? genF3() : genF1()),
+      { id: 'E1.2', name: 'Podzielność potęg', statement: T`Udowodnij, że dla każdej liczby naturalnej $n$ zachodzi:<div class="lsg one"><span class="lsi"><b>(a).</b> $4\mid5^{5n-2}+3$</span><span class="lsi"><b>(b).</b> $10\mid3^{4n+2}+1$</span><span class="lsi"><b>(c).</b> $133\mid11^{n+2}+12^{2n+1}$</span><span class="lsi"><b>(d).</b> $7\mid2^{n+2}+3^{2n+1}$</span><span class="lsi"><b>(e).</b> $9\mid4^n+15n-1$.</span></div>`, wzIds: it => ['m_kong', 'm_ind', 'kongr', ...(it && it.gk === 'f3' ? ['dwumian'] : [])], gen: gk => (gk === 'f2' ? genF2() : gk === 'f3' ? genF3() : genF1()),
         items: [P('(a)', powProofA(4, 5, 5, -2, 3, '5n-2')), P('(b)', powProofA(10, 3, 4, 2, 1, '4n+2')), P('(c)', powProofB(133, 11, 2, 12, 1)), P('(d)', powProofB(7, 2, 2, 3, 1)), P('(e)', powProofC(3, 15))] },
-      { id: 'E1.3', name: 'Wielomian podzielny przez $n\\pm r$', statement: T`Dla jakich liczb naturalnych $n$ liczba $n^3-7n^2-5n+10$ jest podzielna przez: (a) $n+2$, (b) $n-7$, (c) $n^2-5n-14$?`, wzIds: ['m_poly', 'def'], gen: gk => (gk === 'prod' ? genPolyProd() : genPoly()),
+      { id: 'E1.3', name: 'Wielomian podzielny przez $n\\pm r$', statement: T`Dla jakich liczb naturalnych $n$ liczba $n^3-7n^2-5n+10$ jest podzielna przez liczbę:<div class="lsg one"><span class="lsi"><b>(a).</b> $n+2$</span><span class="lsi"><b>(b).</b> $n-7$</span><span class="lsi"><b>(c).</b> $n^2-5n-14$?</span></div>`, wzIds: ['m_poly', 'def'], gen: gk => (gk === 'prod' ? genPolyProd() : genPoly()),
         items: [P('(a)', polyDiv([1, -7, -5, 10], 2)), P('(b)', polyDiv([1, -7, -5, 10], -7)), P('(c)', item3c)] },
-      { id: 'E1.4', name: 'Kiedy ułamek jest całkowity', statement: T`Znaleźć wszystkie liczby całkowite $n$, dla których $\frac{n^2+1}{n+2}$ jest liczbą całkowitą.`, wzIds: ['m_poly', 'def'], gen: genFrac, items: [P('1.4', fracInt(1, 2))] },
-      { id: 'E1.5', name: 'Sprzeczne reszty (18 i 21)', statement: T`Wykaż, że nie istnieje liczba naturalna, która przy dzieleniu przez $18$ daje resztę $13$, a przy dzieleniu przez $21$ daje resztę $2$.`, wzIds: ['m_resz', 'def'], gen: genRes, items: [P('1.5', resProof(18, 13, 21, 2))] },
-      { id: 'E1.6', name: 'Sprzeczne reszty (15 i 20)', statement: T`Wykaż, że nie istnieje liczba naturalna, która przy dzieleniu przez $15$ daje resztę $11$, a przy dzieleniu przez $20$ daje resztę $19$.`, wzIds: ['m_resz', 'def'], gen: genRes, items: [P('1.6', resProof(15, 11, 20, 19))] },
-      { id: 'E1.7', name: '$35\\mid6x+13y\\Rightarrow35\\mid x+8y$', statement: T`Liczby $x,y\in\mathbb Z$ są takie, że $6x+13y$ dzieli się przez $35$. Wykaż, że $x+8y$ też dzieli się przez $35$.`, wzIds: ['m_komb', 'wzgl', 'sumdiv', 'def'], gen: genComb, items: [P('1.7', combProof(35, 6, 13, 1, 8))] },
-      { id: 'E1.8', name: '$17\\mid2x+3y\\Rightarrow17\\mid9x+5y$', statement: T`Udowodnić, że jeżeli $x,y\in\mathbb Z$ i $17\mid2x+3y$, to $17\mid9x+5y$.`, wzIds: ['m_komb', 'wzgl', 'sumdiv', 'def'], gen: genComb, items: [P('1.8', combProof(17, 2, 3, 9, 5))] },
-      { id: 'E1.9', name: '$z=x+y$ i $z^3-x^3-y^3$', statement: T`Pokazać, że jeżeli $x,y\in\mathbb Z$ oraz $z=x+y$, to każda z liczb $x,y,z$ jest dzielnikiem liczby $z^3-x^3-y^3$.`, wzIds: ['m_rozk', 'def'], gen: () => sumProof(R.pick([3, 5])), items: [P('1.9', sumProof(3))] },
-      { id: 'E1.10', name: 'Dzielnik $ab-cd$', statement: T`Pokazać, że jeśli każda z liczb $a,b,c,d\in\mathbb N$ dzieli się przez $ab-cd$, to $|ab-cd|=1$.`, wzIds: ['def'], items: [it10] },
+      { id: 'E1.4', name: 'Kiedy ułamek jest całkowity', statement: T`Znaleźć wszystkie liczby całkowite takie, że $\frac{n^2+1}{n+2}$ jest liczbą całkowitą.`, wzIds: ['m_poly', 'def'], gen: genFrac, items: [P('1.4', fracInt(1, 2))] },
+      { id: 'E1.5', name: 'Sprzeczne reszty (18 i 21)', statement: T`Wykaż, że nie istnieje liczba naturalna, która przy dzieleniu przez 18 daje resztę 13, a przy dzieleniu przez 21 daje resztę 2.`, wzIds: ['m_resz', 'def'], gen: genRes, items: [P('1.5', resProof(18, 13, 21, 2))] },
+      { id: 'E1.6', name: 'Sprzeczne reszty (15 i 20)', statement: T`Wykaż, że nie istnieje liczba naturalna, która przy dzieleniu przez 15 daje resztę 11, a przy dzieleniu przez 20 daje resztę 19.`, wzIds: ['m_resz', 'def'], gen: genRes, items: [P('1.6', resProof(15, 11, 20, 19))] },
+      { id: 'E1.7', name: '$35\\mid6x+13y\\Rightarrow35\\mid x+8y$', statement: T`Liczby $x,y\in\mathbb{Z}$ są takie, że $6x+13y$ dzieli się przez 35. Wykaż, że liczba $x+8y$ też dzieli się przez 35.`, wzIds: ['m_komb', 'wzgl', 'sumdiv', 'def'], gen: genComb, items: [P('1.7', Object.assign(combProof(35, 6, 13, 1, 8), { q: T`Liczby $x,y\in\mathbb{Z}$ są takie, że $6x+13y$ dzieli się przez 35. Wykaż, że liczba $x+8y$ też dzieli się przez 35.` }))] },
+      { id: 'E1.8', name: '$17\\mid2x+3y\\Rightarrow17\\mid9x+5y$', statement: T`Udowodnić, że jeżeli $x,y\in\mathbb{Z}$ i $17\mid2x+3y$, to $17\mid9x+5y$.`, wzIds: ['m_komb', 'wzgl', 'sumdiv', 'def'], gen: genComb, items: [P('1.8', combProof(17, 2, 3, 9, 5))] },
+      { id: 'E1.9', name: '$z=x+y$ i $z^3-x^3-y^3$', statement: T`Pokazać, że jeżeli liczby $x$ i $y$ są całkowite oraz $z=x+y$, to każda z liczb $x,y,z$ jest dzielnikiem liczby $z^3-x^3-y^3$.`, wzIds: ['m_rozk', 'def'], gen: () => sumProof(R.pick([3, 5])), items: [P('1.9', sumProof(3))] },
+      { id: 'E1.10', name: 'Dzielnik $ab-cd$', statement: T`Pokazać, że jeśli każda z liczb $a,b,c,d\in\mathbb{N}$ dzieli się przez $ab-cd$, to $|ab-cd|=1$.`, wzIds: ['def'], items: [it10] },
     ],
   });
   for (const t of A.lists.find(l => l.id === 'e1').tasks) t.wzLib = F;

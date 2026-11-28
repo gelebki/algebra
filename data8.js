@@ -12,7 +12,7 @@
   function sieveCount(N) {
     const ps = primes(N), used = primes(Math.floor(Math.sqrt(N))), next = primes(400).find(p => p * p > N);
     const lastU = used[used.length - 1];
-    return mk({ gk: 'sito', ans: ps.length, tex: String(ps.length), flabel: 'ile liczb', q: T`Metodą sita Eratostenesa wyznacz wszystkie liczby pierwsze $\leq ${N}$. Ile ich jest?`,
+    return mk({ gk: 'sito', ans: ps.length, tex: String(ps.length), flabel: 'ile liczb', q: T`Posługując się metodą sita Eratostenesa wyznaczyć wszystkie liczby pierwsze nie większe niż ${N}. Ile ich jest?`,
       steps: [T`Wypisujemy liczby $2,3,\ldots,${N}$ i dla kolejnych liczb pierwszych $${used.join(',')}$ skreślamy ich wielokrotności (zaczynając od kwadratu).`,
         T`Na $${lastU}$ kończymy, bo $${next}^2=${next * next}>${N}$: każda liczba złożona $\leq ${N}$ ma dzielnik pierwszy $\leq\sqrt{${N}}$.`,
         'Zostają: ' + fmtList(ps) + T` — razem $${ps.length}$ liczb.`],
@@ -20,7 +20,7 @@
   }
   function kthPrime(k) {
     const ps = primes(400), p = ps[k - 1];
-    return mk({ gk: 'pk', ans: p, tex: String(p), flabel: 'p', q: T`Przy pomocy sita Eratostenesa wyznacz $p_{${k}}$, czyli $${k}$-tą kolejną liczbę pierwszą.`,
+    return mk({ gk: 'pk', ans: p, tex: String(p), flabel: 'p', q: T`Przy pomocy sita Eratostenesa wyznaczyć $p_{${k}}$, tzn. kolejną ${k}-tą liczbę pierwszą.`,
       steps: [T`Szacujemy, gdzie szukać: przesiewamy np. przedział $[2,${Math.ceil((p + 10) / 10) * 10}]$ liczbami pierwszymi $\leq\sqrt{${Math.ceil((p + 10) / 10) * 10}}$.`,
         T`Liczymy kolejne liczby pierwsze: ` + fmtList(ps.slice(0, k).map((x, i) => (i + 1) % 5 === 0 ? '<b>' + x + '</b>' : String(x))) + '.',
         T`$${k}$-ta z nich to $p_{${k}}=${p}$.`],
@@ -28,14 +28,14 @@
   }
   function sieveStop(n) {
     const r = Math.sqrt(n), ps = primes(Math.floor(r)), last = ps[ps.length - 1], nx = primes(400).find(p => p > r);
-    return mk({ gk: 'stop', ans: last, tex: String(last), flabel: 'p', q: T`Na jakiej liczbie pierwszej można poprzestać przy „odsiewaniu”, aby otrzymać wszystkie liczby pierwsze $\leq ${n}$?`,
+    return mk({ gk: 'stop', ans: last, tex: String(last), flabel: 'p', q: T`Aby przy pomocy sita Eratostenesa otrzymać liczby pierwsze $\leqslant n$ trzeba „odsiewać” wielokrotności liczb pierwszych $2,3,5,7,11,\ldots$ . Na jakiej liczbie pierwszej można poprzestać, gdy $n=${n}$?`,
       steps: [T`Liczba złożona $m\leq ${n}$ ma dzielnik pierwszy $p\leq\sqrt m\leq\sqrt{${n}}\approx ${r.toFixed(2).replace('.', '{,}')}$ (gdyby oba czynniki były większe, iloczyn przekroczyłby $${n}$).`,
         T`Największa liczba pierwsza $\leq ${r.toFixed(2).replace('.', '{,}')}$ to $${last}$ (bo $${last}^2=${last * last}\leq ${n}<${nx}^2=${nx * nx}$).`, T`Wystarczy odsiać wielokrotności liczb pierwszych do $${last}$ włącznie.`],
       wrong: [[String(nx), T`$${nx}^2=${nx * nx}>${n}$ — wielokrotności $${nx}$ zostały już skreślone wcześniej.`], [String(ps[ps.length - 2]), T`Za wcześnie: $${last}^2=${last * last}\leq ${n}$ trzeba jeszcze skreślić.`], [String(Math.floor(r)), T`$${Math.floor(r)}$ to część całkowita $\sqrt{${n}}$ — ale sito prowadzimy liczbami pierwszymi.`]] });
   }
 
   /* ===== 2. p² − 2q² = 1 ===== */
-  const it2 = proof('2.2', 'pq2', T`Rozwiąż równanie $p^2-2q^2=1$, jeżeli $p$ i $q$ są liczbami pierwszymi.`, [
+  const it2 = proof('2.2', 'pq2', T`Rozwiązać równanie $p^2-2q^2=1$, jeżeli wiadomo, że $p$ i $q$ są liczbami pierwszymi.`, [
     M('Parzystość', 'Równanie z liczbami pierwszymi — sprawdź parzystość: jedyna parzysta liczba pierwsza to $2$.', T`$p^2=2q^2+1$ jest nieparzyste, więc $p=2k+1$; wtedy $q^2=2k(k+1)$ jest parzyste, czyli $q=2$.`,
       [S('Parzystość p', 'Co wiemy o $p$?', '$p$ jest nieparzyste', T`$p^2=2q^2+1$ jest liczbą nieparzystą, więc $p$ jest nieparzyste: $p=2k+1$, $k\in\mathbb N$.`, 'Kwadrat liczby parzystej jest parzysty.', ['$p=2$', 'Wtedy $4-2q^2=1$, czyli $2q^2=3$ — niemożliwe.'], ['$p$ jest parzyste', '$2q^2+1$ jest nieparzyste.']),
        S('Parzystość q', T`Co daje podstawienie $p=2k+1$?`, T`$q^2=2k(k+1)$, więc $q$ parzyste, $q=2$`, T`$(2k+1)^2=4k^2+4k+1$, więc równanie to $4k^2+4k+1-2q^2=1$, czyli $2q^2=4k^2+4k$ i po podzieleniu przez $2$: $q^2=2k^2+2k=2k(k+1)$. Prawa strona jest parzysta, więc $q^2$ jest parzyste, a wtedy $q$ też (kwadrat liczby nieparzystej jest nieparzysty). Jako liczba pierwsza $q=2$.`, 'Jedyna parzysta liczba pierwsza to 2 — to kluczowe zdanie.', [T`$q=3$`, T`Wtedy $p^2=19$ — nie jest kwadratem.`], [T`$q$ nieparzyste`, T`$q^2=2k(k+1)$ jest parzyste.`]),
@@ -52,7 +52,7 @@
   /* ===== 3. a·p − b·q = c (q wymuszone) ===== */
   function linPrime(l, B, c1, f) { // równanie f·l·p − f·B·q = f·l·c1; rozwiązanie q = l, p = c1 + B
     const p0 = c1 + B, C = l * c1;
-    const q = T`Wyznacz wszystkie liczby pierwsze $p,q$ takie, że $${f * l}p-${f * B}q=${f * C}$.`;
+    const q = T`Wyznaczyć wszystkie liczby pierwsze $p$, $q$ takie, że $${f * l}p-${f * B}q=${f * C}$.`;
     const div = f > 1 ? T`Dzielimy przez $${f}$: $${l}p-${B}q=${C}$.` : T`Równanie: $${l}p-${B}q=${C}$.`;
     return proof('', 'lin', q, [
       M('Podzielność', T`Jeden współczynnik i prawa strona mają wspólny dzielnik pierwszy — on musi dzielić drugi składnik.`, T`$${l}\mid ${C}$ i $${l}\mid ${l}p$, więc $${l}\mid ${B}q$; skoro $(${l},${B})=1$, to $${l}\mid q$, czyli $q=${l}$.`,
@@ -77,7 +77,7 @@
     for (const p of primes(N)) if (N % p === 0) { const q = N / p - p; tried.push([p, q]); if (q > 0 && isP(q) && q !== p) sol.push([p, q]); }
     const tex = sol.length ? T`(p,q)\in\{${pairT(sol)}\}` : T`\text{brak takich par}`;
     const all = tried.filter(([, q]) => q > 0);
-    return mk({ gk: 'pq', field: txtField(), q: T`Wyznacz wszystkie pary różnych liczb pierwszych $p,q$ spełniających równanie $pq=${N}-p^2$.`, tex,
+    return mk({ gk: 'pq', field: txtField(), q: T`Wyznaczyć wszystkie pary różnych liczb pierwszych $p,q$ spełniających równanie $pq=${N}-p^2$.`, tex,
       steps: [T`Przenosimy $p^2$ na lewo: $p^2+pq=${N}$ i wyciągamy $p$: $p(p+q)=${N}$. Zatem $p$ dzieli $${N}$, a jako liczba pierwsza jest jednym z dzielników pierwszych $${N}$: $p\in\{${primes(N).filter(x => N % x === 0).join(',')}\}$. Dla każdego liczymy $q=\frac{${N}}{p}-p$.`,
         T`Sprawdzamy: ` + tried.map(([p, q]) => T`$p=${p}$: $q=${N}/${p}-${p}=${q}$ ${q > 0 && isP(q) && q !== p ? '✓' : q === p ? '(równe $p$ ✗)' : '✗'}`).join('; ') + '.',
         T`Odpowiedź: $${tex}$.`],
@@ -86,7 +86,7 @@
   function genPq() { for (;;) { const N = R.int(30, 300); const it = pqEq(N); if (/brak/.test(it.mcCorrect)) continue; return it; } }
 
   /* ===== 5. a³ + b³ pierwsza ===== */
-  const it5 = proof('2.5', 'cubes', T`Wyznacz wszystkie $a,b\in\mathbb N$, dla których liczba $a^3+b^3$ jest pierwsza.`, [
+  const it5 = proof('2.5', 'cubes', T`Wyznacz wszystkie $a,b\in\mathbb{N}$, dla których liczba $a^3+b^3$ jest pierwsza.`, [
     M('Rozkład na czynniki', 'Suma sześcianów rozkłada się na iloczyn — liczba pierwsza ma tylko rozkład $1\\cdot p$.', T`$a^3+b^3=(a+b)(a^2-ab+b^2)$; skoro $a+b\geq2$, musi być $a^2-ab+b^2=1$.`,
       [S('Rozkład', 'Jak rozłożyć $a^3+b^3$?', '$(a+b)(a^2-ab+b^2)$', T`$a^3+b^3=(a+b)(a^2-ab+b^2)$.`, 'Wzór skróconego mnożenia na sumę sześcianów.', ['$(a+b)(a^2+ab+b^2)$', 'To byłby rozkład $a^3-b^3$ (z $a-b$).'], ['$(a+b)^3$', 'Brakuje wyrazów mieszanych.']),
        S('Czynnik 1', 'Który czynnik musi być równy 1?', '$a^2-ab+b^2=1$', T`Liczba pierwsza ma tylko dzielniki $1$ i siebie. Ponieważ $a+b\geq2$, musi być $a^2-ab+b^2=1$ (i $a+b$ pierwsza).`, 'Większy czynnik równa się liczbie, mniejszy musi być 1.', ['$a+b=1$', 'Dla $a,b\\geq1$ mamy $a+b\\geq2$.'], ['Oba równe 1', 'Wtedy iloczyn byłby 1 — nie jest pierwszy.']),
@@ -101,7 +101,7 @@
     for (const d of divs(k + 1)) { const p = d + 1, q = (k + 1) / d + 1; if (p <= q && isP(p) && isP(q)) sol.push([p, q, k].sort((x, y) => x - y)); }
     const tex = T`${tripT(sol)}`;
     const cands = divs(k + 1).filter(d => d <= (k + 1) / d).map(d => [d + 1, (k + 1) / d + 1]);
-    return mk({ gk: 'trip', field: txtField(), q: T`Wyznacz wszystkie trójki liczb pierwszych, których iloczyn jest ${({ 2: 'dwu', 3: 'trzy', 5: 'pięcio', 7: 'siedmio', 11: 'jedenasto', 13: 'trzynasto', 17: 'siedemnasto', 19: 'dziewiętnasto' })[k] || k + '-'}krotnie większy od ich sumy.`, tex,
+    return mk({ gk: 'trip', field: txtField(), q: T`Wyznacz wszystkie trójki liczb pierwszych których iloczyn jest ${({ 2: 'dwu', 3: 'trzy', 5: 'pięcio', 7: 'siedmio', 11: 'jedenasto', 13: 'trzynasto', 17: 'siedemnasto', 19: 'dziewiętnasto' })[k] || k + '-'}krotnie większy od ich sumy.`, tex,
       steps: [T`$pqr=${k}(p+q+r)$, więc $${k}\mid pqr$; $${k}$ jest pierwsza, więc dzieli jeden z czynników — np. $r=${k}$.`,
         T`Wtedy $${k}pq=${k}(p+q+${k})$, czyli $pq=p+q+${k}$. Przenosimy: $pq-p-q=${k}$ i dodajemy $1$ do obu stron, żeby lewa strona się rozłożyła: $pq-p-q+1=(p-1)(q-1)=${k + 1}$.`,
         T`Szukamy rozkładów $${k + 1}$ na iloczyn dwóch liczb naturalnych $(p-1)(q-1)$ z $p\leq q$ i sprawdzamy, czy $p,q$ wychodzą pierwsze: ` + cands.map(([p, q]) => T`$p=${p},q=${q}$ ${isP(p) && isP(q) ? '✓' : '✗'}`).join('; ') + T`. Odpowiedź: $${tex}$ (z dokładnością do kolejności).`],
@@ -114,7 +114,7 @@
     wrong: [[T`7,\ 2,\ 1\quad(7=2^3-1^3)`, '$1$ nie jest liczbą pierwszą.'], [T`98,\ 5,\ 3\quad(98=5^3-3^3)`, '$98$ nie jest pierwsza — warunek $q-r=1$ nie jest spełniony.'], [T`37,\ 4,\ 3\quad(37=4^3-3^3)`, '$4$ nie jest pierwsza.']] });
 
   /* ===== 8. a⁴ − b⁴ nigdy pierwsza ===== */
-  const it8 = proof('2.8', 'ab4', T`Wykaż, że nie istnieją liczby całkowite $a,b$, dla których liczba $a^4-b^4$ jest pierwsza.`, [
+  const it8 = proof('2.8', 'ab4', T`Wykaż, że nie istnieją liczby całkowite $a$, $b$, dla których liczba $a^4-b^4$ jest pierwsza.`, [
     M('Dwa czynniki', 'Różnica kwadratów: $a^4-b^4=(a^2-b^2)(a^2+b^2)$ — mniejszy czynnik musiałby być 1.', T`Gdyby $a^4-b^4=p$, to $a^2+b^2>0$ dzieli $p$, a $a^2-b^2\leq a^2+b^2$, więc $a^2-b^2=1$ — a to daje $b=0$, $p=1$.`,
       [S('Rozkład', 'Jak rozłożyć $a^4-b^4$?', '$(a^2-b^2)(a^2+b^2)$', T`Przypuśćmy, że $a^4-b^4=p$ jest pierwsza. Mamy $a^4-b^4=(a^2-b^2)(a^2+b^2)$.`, 'Dowód nie wprost: zakładamy, że jest pierwsza.', ['$(a-b)^4$', 'To inny wielomian.'], ['$(a^2-b^2)^2$', 'Po wymnożeniu wychodzi $a^4-2a^2b^2+b^4$.']),
        S('Czynnik 1', 'Który czynnik musi być równy 1?', '$a^2-b^2=1$', T`$p>0$ i $a^2+b^2>0$ (gdyby $a=b=0$, to $p=0$), więc $a^2-b^2>0$. Ponieważ $a^2-b^2\leq a^2+b^2$, a $p$ ma tylko dzielniki $1$ i $p$, musi być $a^2-b^2=1$.`, 'Mniejszy z dwóch dodatnich czynników liczby pierwszej to 1.', ['$a^2+b^2=1$', 'Wtedy $a^2-b^2=p\\geq2$ byłoby większe od $a^2+b^2$ — niemożliwe.'], ['Żaden', 'Liczba pierwsza ma tylko rozkład $1\\cdot p$.']),
@@ -130,9 +130,9 @@
 
   /* ===== 9–12. kiedy wyrażenie od n jest pierwsze ===== */
   function whenPrime(gk, q, steps, sol, wrong) { const tex = sol.length ? T`n=${sol.join(',\\ ')}` : T`\text{nie istnieje}`; return mk({ gk, field: txtField(), q, tex, steps, wrong }); }
-  const it9 = whenPrime('n44', T`Dla jakich $n\in\mathbb N$ liczba $n^4+4$ jest pierwsza?`, [T`Dodajemy i odejmujemy $4n^2$, żeby dostać pełny kwadrat: $n^4+4=n^4+4n^2+4-4n^2=(n^2+2)^2-(2n)^2$.`, T`Różnica kwadratów: $(n^2+2)^2-(2n)^2=(n^2+2-2n)(n^2+2+2n)=(n^2-2n+2)(n^2+2n+2)$.`, T`Dla $n\geq1$ drugi czynnik jest $\geq1+2+2=5$, a pierwszy to $(n-1)^2+1\geq1$. Liczba pierwsza ma tylko dzielniki $1$ i siebie, więc musi być $n^2-2n+2=1$, czyli $(n-1)^2=0$, $n=1$.`, T`$n=1$: $1+4=5$ — pierwsza ✓. Odpowiedź: $n=1$.`], [1],
+  const it9 = whenPrime('n44', T`Dla jakich $n\in\mathbb{N}$ liczba $n^4+4$ jest pierwsza?`, [T`Dodajemy i odejmujemy $4n^2$, żeby dostać pełny kwadrat: $n^4+4=n^4+4n^2+4-4n^2=(n^2+2)^2-(2n)^2$.`, T`Różnica kwadratów: $(n^2+2)^2-(2n)^2=(n^2+2-2n)(n^2+2+2n)=(n^2-2n+2)(n^2+2n+2)$.`, T`Dla $n\geq1$ drugi czynnik jest $\geq1+2+2=5$, a pierwszy to $(n-1)^2+1\geq1$. Liczba pierwsza ma tylko dzielniki $1$ i siebie, więc musi być $n^2-2n+2=1$, czyli $(n-1)^2=0$, $n=1$.`, T`$n=1$: $1+4=5$ — pierwsza ✓. Odpowiedź: $n=1$.`], [1],
     [[T`\text{nie istnieje}`, 'Sprawdź $n=1$: $1+4=5$.'], [T`n=1,\ 3`, '$3^4+4=85=5\\cdot17$.'], [T`n=1,\ 5`, '$5^4+4=629=17\\cdot37$.'], [T`n=3`, '$85=5\\cdot17$.']]);
-  const it10 = whenPrime('n421', T`Dla jakich $n\in\mathbb N$ liczba $n^4+n^2+1$ jest pierwsza?`, [T`$(n^2+1)^2=n^4+2n^2+1$, więc $n^4+n^2+1=(n^2+1)^2-n^2$ — różnica kwadratów: $=(n^2+1-n)(n^2+1+n)=(n^2-n+1)(n^2+n+1)$.`, T`Dla $n\geq1$: $n^2+n+1\geq3$, więc dla liczby pierwszej mniejszy czynnik musi być równy $1$: $n^2-n+1=1$, czyli $n(n-1)=0$, $n=1$.`, T`$n=1$: $1+1+1=3$ — pierwsza ✓. Odpowiedź: $n=1$.`], [1],
+  const it10 = whenPrime('n421', T`Dla jakich $n\in\mathbb{N}$ liczba $n^4+n^2+1$ jest pierwsza?`, [T`$(n^2+1)^2=n^4+2n^2+1$, więc $n^4+n^2+1=(n^2+1)^2-n^2$ — różnica kwadratów: $=(n^2+1-n)(n^2+1+n)=(n^2-n+1)(n^2+n+1)$.`, T`Dla $n\geq1$: $n^2+n+1\geq3$, więc dla liczby pierwszej mniejszy czynnik musi być równy $1$: $n^2-n+1=1$, czyli $n(n-1)=0$, $n=1$.`, T`$n=1$: $1+1+1=3$ — pierwsza ✓. Odpowiedź: $n=1$.`], [1],
     [[T`n=1,\ 2`, '$16+4+1=21=3\\cdot7$.'], [T`\text{nie istnieje}`, '$n=1$ daje $3$.'], [T`n=2`, '$21$ jest złożona.']]);
   function cubeMinus(a, b, plus) { // a³n³ ∓ b³
     const E = plus ? T`${a ** 3}n^3+${b ** 3}` : T`${a ** 3}n^3-${b ** 3}`;
@@ -140,7 +140,7 @@
     const val = n => (plus ? a ** 3 * n ** 3 + b ** 3 : a ** 3 * n ** 3 - b ** 3);
     const sol = []; for (let n = 1; n < 60; n++) { const v = val(n); if (v > 1 && isP(v)) sol.push(n); }
     const n1 = (b + 1) % a === 0 ? (b + 1) / a : null;
-    const q = plus ? T`Czy istnieje liczba naturalna $n$ taka, że $${E}$ jest pierwsza?` : T`Dla jakich $n\in\mathbb N$ liczba $${E}$ jest pierwsza?`;
+    const q = plus ? T`Czy istnieje liczba naturalna $n$ taka, że $${E}$ jest pierwsza.` : T`Dla jakich $n\in\mathbb{N}$ liczba $${E}$ jest pierwsza.`;
     const steps = [T`Wzór na ${plus ? 'sumę' : 'różnicę'} sześcianów: $${E}=(${a}n)^3${plus ? '+' : '-'}${b}^3=(${f1})(${f2})$.`,
       plus ? T`Dla $n\geq1$: $${f1}\geq ${a + b}$ i $${f2}=${a}n(${a}n-${b})+${b * b}\geq ${Math.min(...[1, 2, 3].map(n => a * a * n * n - a * b * n + b * b))}$ — oba czynniki są większe od $1$, więc liczba jest złożona.` : T`Drugi czynnik jest większy od $1$, więc musi być $${f1}=1$, czyli $n=${n1 == null ? '\\frac{' + (b + 1) + '}{' + a + '}' : n1}$${n1 == null ? ' — to nie jest liczba naturalna' : ''}.`,
       plus ? T`Odpowiedź: nie istnieje.` : sol.length ? T`$n=${sol[0]}$: $${val(sol[0])}$ — pierwsza ✓. Odpowiedź: $n=${sol.join(',')}$.` : T`Odpowiedź: dla żadnego $n$.`];
@@ -151,7 +151,7 @@
   const genC3 = plus => { for (;;) { const a = R.pick([2, 3, 4, 5, 6, 7]), b = R.int(1, 13); if (gcd(a, b) !== 1) continue; if (!plus && !((b + 1) % a === 0 && isP(a * a * ((b + 1) / a) ** 2 + a * b * (b + 1) / a + b * b))) continue; return cubeMinus(a, b, plus); } };
 
   /* ===== 13. n | (n−1)! + 1 ⇒ n pierwsza ===== */
-  const it13 = proof('2.13', 'wilson', T`Udowodnij, że jeżeli $n\geq2$ jest taką liczbą naturalną, że $n\mid(n-1)!+1$, to $n$ jest liczbą pierwszą.`, [
+  const it13 = proof('2.13', 'wilson', T`Udowodnij, że jeżeli $n$ jest taką liczbą naturalną, że $n\mid(n-1)!+1$, to $n$ jest liczbą pierwszą.`, [
     M('Nie wprost (dzielnik)', 'Teza „$n$ jest pierwsza” — załóż, że jest złożona, i weź jej dzielnik.', T`Jeśli $n=ab$, $1<a<n$, to $a\mid(n-1)!$ (bo $a\leq n-1$) i $a\mid n\mid(n-1)!+1$, więc $a\mid1$ — sprzeczność.`,
       [S('Założenie', 'Co zakładamy?', '$n$ jest złożona: $n=ab$, $1<a<n$', T`Przypuśćmy, że $n$ jest złożona: ma dzielnik $a$, $1<a<n$.`, 'Dowód nie wprost — zaprzeczamy tezie.', ['$n$ jest pierwsza', 'To teza — nie zakładamy jej.'], ['$n$ jest parzysta', 'Złożona nie musi być parzysta.']),
        S('Dwie podzielności', T`Co dzieli $a$?`, T`$(n-1)!$ i $(n-1)!+1$`, T`$a\leq n-1$, więc $a$ jest jednym z czynników $(n-1)!=1\cdot2\cdots(n-1)$: $a\mid(n-1)!$. Ponadto $a\mid n$ i $n\mid(n-1)!+1$, więc $a\mid(n-1)!+1$.`, 'Przechodniość: $a\\mid n$ i $n\\mid m$ daje $a\\mid m$.', [T`Tylko $(n-1)!$`, T`Także $(n-1)!+1$ — z przechodniości.`], [T`$n!$ i $n$`, 'Potrzebujemy dwóch liczb różniących się o 1.']),
@@ -160,7 +160,7 @@
       ['Brak uzasadnienia, dlaczego $a\\mid(n-1)!$ (bo $a\\leq n-1$).', 'Pominięcie założenia $n\\geq2$: dla $n=1$ teza jest fałszywa.'])]);
 
   /* ===== 14. liczba pierwsza w [n, n!+1] ===== */
-  const it14 = proof('2.14', 'euklid', T`Udowodnij, że dla dowolnej liczby naturalnej $n$ w przedziale $[n,n!+1]$ znajduje się liczba pierwsza. Wywnioskuj, że liczb pierwszych jest nieskończenie wiele.`, [
+  const it14 = proof('2.14', 'euklid', T`Udowodnij, że dla dowolnej liczby naturalnej $n$ w przedziale $[n,n!+1]$ znajduje się pewna liczba pierwsza. Wyprowadź stąd wniosek, że liczb pierwszych jest nieskończenie wiele.`, [
     M('Dzielnik pierwszy $n!+1$', 'Liczba $n!+1$ nie dzieli się przez nic z $2,\\ldots,n$ — jej dzielnik pierwszy musi być większy od $n$.', T`Weź dzielnik pierwszy $p$ liczby $n!+1\geq2$. Gdyby $p\leq n$, to $p\mid n!$ i $p\mid1$. Więc $n<p\leq n!+1$.`,
       [S('Dzielnik pierwszy', T`Od czego zacząć?`, T`Od dzielnika pierwszego $p$ liczby $n!+1$`, T`$n!+1\geq2$, więc ma dzielnik pierwszy $p$; oczywiście $p\leq n!+1$.`, 'Każda liczba $\\geq2$ ma dzielnik pierwszy.', [T`Od $p=n+1$`, '$n+1$ nie musi być pierwsza.'], [T`Od indukcji`, 'Tu wystarczy jeden dobry dzielnik.']),
        S('p > n', T`Dlaczego $p>n$?`, T`Gdyby $p\leq n$, to $p\mid n!$ i $p\mid1$`, T`Gdyby $p\leq n$, to $p\mid n!$, a skoro $p\mid n!+1$, to $p\mid1$ — sprzeczność. Zatem $n<p\leq n!+1$, czyli $p\in[n,n!+1]$.`, '$n!$ zawiera każdy czynnik od 1 do $n$.', ['Bo $p$ jest duże', 'To trzeba uzasadnić.'], ['Bo $n!+1$ jest pierwsza', 'Nie musi: $5!+1=121=11^2$.']),
@@ -169,7 +169,7 @@
       ['Twierdzenie „$n!+1$ jest pierwsza” — fałsz ($5!+1=121$).'])]);
 
   /* ===== 15. n kolejnych liczb złożonych ===== */
-  const it15 = proof('2.15', 'gap', T`Dla dowolnej liczby naturalnej $n$ wskaż przedział długości $n$ niezawierający liczb pierwszych.`, [
+  const it15 = proof('2.15', 'gap', T`Dla dowolnej liczby naturalnej $n$ wskaż przedział długości $n$ nie zawierający liczb pierwszych.`, [
     M('Silnia', 'Weź $(n+1)!$ — dzieli się przez każdą liczbę od 2 do $n+1$.', T`Liczby $(n+1)!+2,\ (n+1)!+3,\ldots,(n+1)!+(n+1)$: liczba $(n+1)!+k$ dzieli się przez $k$.`,
       [S('Konstrukcja', 'Jakie liczby wziąć?', '$(n+1)!+2,\\ldots,(n+1)!+(n+1)$', T`Rozważmy $n$ kolejnych liczb $(n+1)!+k$ dla $k=2,3,\ldots,n+1$.`, 'Przesunięcie o 2 do $n+1$ daje dokładnie $n$ liczb.', ['$n!+1,\\ldots,n!+n$', '$n!+1$ może być pierwsza.'], ['$n+1,\\ldots,2n$', 'Wśród nich bywają pierwsze.']),
        S('Złożoność', T`Dlaczego $(n+1)!+k$ jest złożona?`, T`Dzieli się przez $k$ i jest większa od $k$`, T`Dla $2\leq k\leq n+1$: $k\mid(n+1)!$ i $k\mid k$, więc $k\mid(n+1)!+k$, a $(n+1)!+k>k\geq2$ — liczba złożona.`, 'Trzeba też napisać, że liczba jest większa od dzielnika.', ['Bo jest parzysta', 'Tylko co druga jest parzysta.'], ['Bo jest duża', 'Duże liczby bywają pierwsze.']),
@@ -265,23 +265,23 @@
     num: 22, id: 'e2', subject: 'etl', title: 'Lista 2', name: 'Liczby pierwsze', hue: 'e2',
     blurb: 'Sito Eratostenesa, równania w liczbach pierwszych, rozkłady na czynniki i dowody nie wprost.',
     tasks: [
-      { id: 'E2.1', name: 'Sito Eratostenesa', statement: T`(a) Metodą sita Eratostenesa wyznacz wszystkie liczby pierwsze $\leq 140$. (b) Wyznacz $p_{35}$ — 35-tą liczbę pierwszą. (c) Na jakiej liczbie pierwszej można poprzestać przy odsiewaniu, gdy $n=1000$, a na jakiej, gdy $n=10000$?`, wzIds: ['sito', 'pierwsza'],
+      { id: 'E2.1', name: 'Sito Eratostenesa', statement: T`<div class="lsg one"><span class="lsi"><b>(a).</b> Posługując się metodą sita Eratostenesa wyznaczyć wszystkie liczby pierwsze nie większe niż 140.</span><span class="lsi"><b>(b).</b> Przy pomocy sita Eratostenesa wyznaczyć $p_{35}$, tzn. kolejną 35-tą liczbę pierwszą.</span><span class="lsi"><b>(c).</b> Aby przy pomocy sita Eratostenesa otrzymać liczby pierwsze $\leqslant n$ trzeba „odsiewać” wielokrotności liczb pierwszych $2,3,5,7,11,\ldots$ . Na jakiej liczbie pierwszej można poprzestać, gdy $n=1000$, a na jakiej, gdy $n=10000$ ?</span></div>`, wzIds: ['sito', 'pierwsza'],
         gen: gk => (gk === 'sito' ? sieveCount(R.int(60, 200)) : gk === 'pk' ? kthPrime(R.int(15, 45)) : sieveStop(R.pick([500, 700, 2000, 3000, 5000, 6000, 8000, 20000, 50000]))),
         items: [P('(a)', sieveCount(140)), P('(b)', kthPrime(35)), P('(c) n=1000', sieveStop(1000)), P('(c) n=10000', sieveStop(10000))] },
       { id: 'E2.2', name: '$p^2-2q^2=1$', statement: T`Rozwiązać równanie $p^2-2q^2=1$, jeżeli wiadomo, że $p$ i $q$ są liczbami pierwszymi.`, wzIds: ['m_par', 'm_rozkP', 'pierwsza'], items: [it2] },
-      { id: 'E2.3', name: '$6p-22q=12$', statement: T`Wyznaczyć wszystkie liczby pierwsze $p,q$ takie, że $6p-22q=12$.`, wzIds: ['m_podz', 'm_gen', 'pierwsza'], gen: genLin, items: [P('2.3', linPrime(3, 11, 2, 2))] },
+      { id: 'E2.3', name: '$6p-22q=12$', statement: T`Wyznaczyć wszystkie liczby pierwsze $p$, $q$ takie, że $6p-22q=12$.`, wzIds: ['m_podz', 'm_gen', 'pierwsza'], gen: genLin, items: [P('2.3', linPrime(3, 11, 2, 2))] },
       { id: 'E2.4', name: '$pq=140-p^2$', statement: T`Wyznaczyć wszystkie pary różnych liczb pierwszych $p,q$ spełniających równanie $pq=140-p^2$.`, wzIds: ['m_rozkP', 'pierwsza'], gen: genPq, items: [P('2.4', pqEq(140))] },
-      { id: 'E2.5', name: '$a^3+b^3$ pierwsza', statement: T`Wyznacz wszystkie $a,b\in\mathbb N$, dla których liczba $a^3+b^3$ jest pierwsza.`, wzIds: ['m_rozkP', 'wzory', 'pierwsza'], items: [it5] },
-      { id: 'E2.6', name: 'Iloczyn = 5 · suma', statement: T`Wyznacz wszystkie trójki liczb pierwszych, których iloczyn jest pięciokrotnie większy od ich sumy.`, wzIds: ['m_rozkP', 'pierwsza'], gen: () => triple(R.pick([3, 5, 7, 11, 17, 19, 23, 29, 41, 47])), items: [P('2.6', triple(5))] },
+      { id: 'E2.5', name: '$a^3+b^3$ pierwsza', statement: T`Wyznacz wszystkie $a,b\in\mathbb{N}$, dla których liczba $a^3+b^3$ jest pierwsza.`, wzIds: ['m_rozkP', 'wzory', 'pierwsza'], items: [it5] },
+      { id: 'E2.6', name: 'Iloczyn = 5 · suma', statement: T`Wyznacz wszystkie trójki liczb pierwszych których iloczyn jest pięciokrotnie większy od ich sumy.`, wzIds: ['m_rozkP', 'pierwsza'], gen: () => triple(R.pick([3, 5, 7, 11, 17, 19, 23, 29, 41, 47])), items: [P('2.6', triple(5))] },
       { id: 'E2.7', name: 'Różnica sześcianów', statement: T`Wyznacz trzy liczby pierwsze, z których jedna jest różnicą sześcianów dwóch pozostałych.`, wzIds: ['m_rozkP', 'wzory', 'pierwsza'], gen: () => diffPow(R.pick([2, 4, 3])), items: [P('2.7', it7)] },
-      { id: 'E2.8', name: '$a^4-b^4$ nie jest pierwsza', statement: T`Wykaż, że nie istnieją liczby całkowite $a,b$, dla których liczba $a^4-b^4$ jest pierwsza.`, wzIds: ['m_rozkP', 'wzory', 'pierwsza'], items: [it8] },
-      { id: 'E2.9', name: '$n^4+4$', statement: T`Dla jakich $n\in\mathbb N$ liczba $n^4+4$ jest pierwsza?`, wzIds: ['m_rozkP', 'pierwsza'], gen: genPolyPrime, items: [P('2.9', it9)] },
-      { id: 'E2.10', name: '$n^4+n^2+1$', statement: T`Dla jakich $n\in\mathbb N$ liczba $n^4+n^2+1$ jest pierwsza?`, wzIds: ['m_rozkP', 'pierwsza'], gen: genPolyPrime, items: [P('2.10', it10)] },
-      { id: 'E2.11', name: '$27n^3-8$', statement: T`Dla jakich $n\in\mathbb N$ liczba $27n^3-8$ jest pierwsza?`, wzIds: ['m_rozkP', 'wzory', 'pierwsza'], gen: () => genC3(false), items: [P('2.11', cubeMinus(3, 2, false))] },
-      { id: 'E2.12', name: '$27n^3+8$', statement: T`Czy istnieje liczba naturalna $n$ taka, że $27n^3+8$ jest pierwsza?`, wzIds: ['m_rozkP', 'wzory', 'pierwsza'], gen: () => genC3(true), items: [P('2.12', cubeMinus(3, 2, true))] },
+      { id: 'E2.8', name: '$a^4-b^4$ nie jest pierwsza', statement: T`Wykaż, że nie istnieją liczby całkowite $a$, $b$, dla których liczba $a^4-b^4$ jest pierwsza.`, wzIds: ['m_rozkP', 'wzory', 'pierwsza'], items: [it8] },
+      { id: 'E2.9', name: '$n^4+4$', statement: T`Dla jakich $n\in\mathbb{N}$ liczba $n^4+4$ jest pierwsza?`, wzIds: ['m_rozkP', 'pierwsza'], gen: genPolyPrime, items: [P('2.9', it9)] },
+      { id: 'E2.10', name: '$n^4+n^2+1$', statement: T`Dla jakich $n\in\mathbb{N}$ liczba $n^4+n^2+1$ jest pierwsza?`, wzIds: ['m_rozkP', 'pierwsza'], gen: genPolyPrime, items: [P('2.10', it10)] },
+      { id: 'E2.11', name: '$27n^3-8$', statement: T`Dla jakich $n\in\mathbb{N}$ liczba $27n^3-8$ jest pierwsza.`, wzIds: ['m_rozkP', 'wzory', 'pierwsza'], gen: () => genC3(false), items: [P('2.11', cubeMinus(3, 2, false))] },
+      { id: 'E2.12', name: '$27n^3+8$', statement: T`Czy istnieje liczba naturalna $n$ taka, że $27n^3+8$ jest pierwsza.`, wzIds: ['m_rozkP', 'wzory', 'pierwsza'], gen: () => genC3(true), items: [P('2.12', cubeMinus(3, 2, true))] },
       { id: 'E2.13', name: '$n\\mid(n-1)!+1$', statement: T`Udowodnij, że jeżeli $n$ jest taką liczbą naturalną, że $n\mid(n-1)!+1$, to $n$ jest liczbą pierwszą.`, wzIds: ['m_nwp', 'm_sil', 'pierwsza'], items: [it13] },
       { id: 'E2.14', name: 'Pierwsza w $[n,n!+1]$', statement: T`Udowodnij, że dla dowolnej liczby naturalnej $n$ w przedziale $[n,n!+1]$ znajduje się pewna liczba pierwsza. Wyprowadź stąd wniosek, że liczb pierwszych jest nieskończenie wiele.`, wzIds: ['m_sil', 'm_nwp', 'pierwsza'], items: [it14] },
-      { id: 'E2.15', name: 'Przedział bez liczb pierwszych', statement: T`Dla dowolnej liczby naturalnej $n$ wskaż przedział długości $n$ niezawierający liczb pierwszych.`, wzIds: ['m_sil', 'pierwsza'], gen: () => gapEx(R.int(3, 9)), items: [P('(dowód)', it15), P('(n = 5)', gapEx(5))] },
+      { id: 'E2.15', name: 'Przedział bez liczb pierwszych', statement: T`Dla dowolnej liczby naturalnej $n$ wskaż przedział długości $n$ nie zawierający liczb pierwszych.`, wzIds: ['m_sil', 'pierwsza'], gen: () => gapEx(R.int(3, 9)), items: [P('(dowód)', it15), P('(n = 5)', gapEx(5))] },
     ],
   });
   for (const t of A.lists.find(l => l.id === 'e2').tasks) t.wzLib = F;

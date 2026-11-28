@@ -170,7 +170,7 @@
   function md(markup) {
     const frag = document.createDocumentFragment();
     const parts = A.mdToTexParts(String(markup));
-    if (/<(div|table|ul|ol)\b/.test(String(markup))) { // HTML z blokami: parsujemy w całości, wzory wstawiamy w miejsca znaczników
+    if (/<(div|table|ul|ol|details|p)\b/.test(String(markup))) { // HTML z blokami: parsujemy w całości, wzory wstawiamy w miejsca znaczników
       const box = h('span', { html: parts.map((p, k) => (p.text !== undefined ? p.text : '<span data-tx="' + k + '"></span>')).join('') });
       box.querySelectorAll('[data-tx]').forEach(el => { const p = parts[+el.dataset.tx]; el.replaceWith(texNode(wrapTex(tidyTex(p.tex)), p.display)); });
       frag.append(...box.childNodes); return frag;
@@ -184,11 +184,12 @@
   const mdEl = (tag, markup, attrs = {}) => { const el = h(tag, attrs); el.append(md(markup)); return el; };
   // w treści zadania z wieloma przykładami pokazujemy tylko ten, który jest teraz rozwiązywany
   function oneSub(st, label) {
+    st = String(st || '').replace(/<b>(\([^<]*\))\.<\/b>/g, '<b>$1</b>');
     const out = { html: st, subs: [], labels: [], total: 0, hidden: false };
-    const re = /<span class="lsi"><b>([^<]*?)\.<\/b> ([\s\S]*?)<\/span>(?=<span class="lsi">|<\/div>)/g;
+    const re = /<span class="lsi"><b>([^<]*?)\.?<\/b> ([\s\S]*?)<\/span>(?=<span class="lsi">|<\/div>)/g;
     const all = [...String(st || '').matchAll(re)]; out.total = all.length;
     if (all.length < 2 || !label) return out;
-    const nums = String(label).match(/\d+\.\d+/g) || [], want = new Set(nums);
+    const nums = String(label).match(/\d+\.\d+/g) || [], want = new Set(nums.length ? nums : [String(label).trim()]);
     const rg = /(\d+)\.(\d+)\s*[–-]\s*(\d+)\.(\d+)/.exec(label);
     if (rg && rg[1] === rg[3]) for (let k = +rg[2]; k <= +rg[4]; k++) want.add(rg[1] + '.' + k);
     const keep = all.filter(m => want.has(m[1]));
@@ -1127,6 +1128,11 @@
     // treść podpunktu bez powtórzenia przykładu, który już stoi w treści zadania
     let qq = it.q && it.q !== task.statement ? String(it.q) : '';
     if (qq && T.mode === 'orig' && (T.subShown || []).length) { if (T.subShown.some(x => qq.trim().startsWith(x.trim()))) qq = qq.trim().slice(T.subShown.find(x => qq.trim().startsWith(x.trim())).trim().length); else qq = qq.replace(/^\s*\$\$?[\s\S]*?\$\$?\s*/, ''); if (/^[\s.,;:]*$/.test(qq)) qq = ''; }
+    if (qq && T.mode === 'orig' && (T.subShown || []).length) { // pytanie, które tylko powtarza wstęp i przykład z treści — chowamy
+      const nz = x => String(x).replace(/<[^>]+>/g, '').replace(/\\displaystyle|\$|\s/g, '').replace(/[.,;:]+$/, '');
+      const nq = nz(qq), nst = nz(task.statement), sub = T.subShown.map(nz).find(x => x && nq.includes(x));
+      if (sub) { const rest = nq.replace(sub, '').replace(/^[.,;:]+|[.,;:]+$/g, ''); if (!rest || nst.includes(rest)) qq = ''; }
+    }
     card.append(kick); if (qq) card.append(mdEl('div', qq, { class: 'question' }));
     const type = it.type || 'fields';
     if (type === 'fields') card.append(mcUI(it));
