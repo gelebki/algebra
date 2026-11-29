@@ -286,6 +286,7 @@
     { id: 'pl1', name: 'Mistrz przekształceń', desc: 'Proseminarium: wszystkie zadania z Listy 1', ok: () => listDone('p1') },
     { id: 'pl2', name: 'Wielomianowy wymiatacz', desc: 'Proseminarium: wszystkie zadania z Listy 2', ok: () => listDone('p2') },
     { id: 'pl3', name: 'Trygonometra', desc: 'Proseminarium: wszystkie zadania z Listy 3', ok: () => listDone('p3') },
+    { id: 'pl4', name: 'Dzielnik', desc: 'Proseminarium: wszystkie zadania z Listy 4', ok: () => listDone('p4') },
     { id: 'el1', name: 'Podzielność opanowana', desc: 'ETL: wszystkie zadania z Listy 1', ok: () => listDone('e1') },
     { id: 'el2', name: 'Łowca liczb pierwszych', desc: 'ETL: wszystkie zadania z Listy 2', ok: () => listDone('e2') },
     { id: 'el3', name: 'Uczeń Euklidesa', desc: 'ETL: wszystkie zadania z Listy 3', ok: () => listDone('e3') },
