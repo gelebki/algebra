@@ -21,7 +21,7 @@ theorem exists_prime_ge (n : ℕ) : ∃ p, n ≤ p ∧ p.Prime := by
   refine ⟨(n.factorial + 1).minFac, ?_, hp⟩
   -- Step 3: suppose instead p < n.
   by_contra h
-  push_neg at h
+  push Not at h
   -- then p divides n! (it is one of the factors 1·2·…·n) …
   have h1 : (n.factorial + 1).minFac ∣ n.factorial := Nat.dvd_factorial hp.pos h.le
   -- … and p divides N = n! + 1 by choice of p …
