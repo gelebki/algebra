@@ -25,7 +25,9 @@ theorem pythagoras_triangle {V P : Type*} [NormedAddCommGroup V] [InnerProductSp
     (A B C : P) (h : ∠ A C B = π / 2) :
     dist A B ^ 2 = dist A C ^ 2 + dist B C ^ 2 := by
   have := (dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two A C B).mpr h
-  rw [this, dist_comm C B]
+  -- Mathlib states it as `d * d`; rewrite our `d ^ 2` into that form.
+  simp only [sq]
+  exact this
 
 /-! ## 3. Classic "rearrangement" proof
 
