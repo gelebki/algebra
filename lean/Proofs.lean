@@ -4,3 +4,4 @@ import Proofs.SqrtTwo
 import Proofs.RowFormula
 import Proofs.GaussEureka
 import Proofs.ThreeSquares.Main
+import Proofs.Simplex
