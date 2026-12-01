@@ -10,7 +10,8 @@ gaps, that Gauss's theorem is *equivalent* to the special case of it that is nee
 
   every number of the form 8n + 3 is a sum of three squares.
 
-That special case is stated below as `ThreeSquares83`; proving it is the next step.
+That special case is stated below as `ThreeSquares83`. It is proved in
+`Proofs/ThreeSquares/Main.lean`, which also states the final theorem `gauss_eureka`.
 -/
 
 namespace GaussEureka
