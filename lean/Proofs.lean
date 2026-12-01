@@ -3,3 +3,4 @@ import Proofs.InfinitePrimes
 import Proofs.SqrtTwo
 import Proofs.RowFormula
 import Proofs.GaussEureka
+import Proofs.ThreeSquares.Main
