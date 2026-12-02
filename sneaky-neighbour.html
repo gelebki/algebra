@@ -63,12 +63,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <div class="card">
       <h2>Get into the basement!</h2>
       <p>Mr Grumble lives next door. Find <b>3 gold keys</b> in his house and open the <b>basement door</b>. Don't let him see you!</p>
-      <p>If he catches you, answer an English question. Good answer: you run away. Bad answer: you lose a life.</p>
+      <p><b>Hard mode:</b> he is faster than you, sees far and hears your footsteps up close. If he catches you, answer an A2 English question. Good answer: you run away. Bad answer: you lose a life.</p>
       <p class="pl">Znajdź 3 klucze i otwórz piwnicę. Gdy sąsiad cię złapie, odpowiedz na pytanie po angielsku.</p>
       <div class="ctrl">
         <span><kbd>WASD</kbd> <kbd>←↑↓→</kbd></span><span>move</span>
         <span><kbd>E</kbd> <kbd>Space</kbd></span><span>hide in a wardrobe (stand next to it)</span>
-        <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span><span>choose an answer</span>
+        <span><kbd>1</kbd>–<kbd>4</kbd></span><span>choose an answer</span>
       </div>
       <button id="startBtn">Start</button>
     </div>
@@ -129,54 +129,56 @@ const TALL=new Set(['#','W','f']);
 const START={x:11.5,y:14.2},NSTART={x:12.5,y:6.5};
 const WAY=[[3,3],[12,3],[21,3],[3,8],[12,7],[20,7],[12,9],[5,7],[19,8],[13,2],[6,2],[21,6]];
 
-// [question, correct, wrong, wrong, Polish tip]
+// [question, correct, wrong, wrong, wrong, Polish tip]  — A2 level
 const Q=[
-["I ___ a student.","am","is","are","I am = ja jestem."],
-["She ___ from Poland.","is","am","are","he / she / it → is."],
-["They ___ my friends.","are","is","am","we / you / they → are."],
-["This is ___ apple.","an","a","two","„an” przed samogłoską: an apple, an egg."],
-["I have two ___.","cats","cat","cates","Liczba mnoga: zwykle dodajemy -s."],
-["Monday, Tuesday, ___ …","Wednesday","Thursday","Sunday","Po wtorku jest środa – Wednesday."],
-["My mother's mother is my ___.","grandmother","sister","aunt","grandmother = babcia."],
-["He ___ football every Sunday.","plays","play","playing","Present Simple: he / she / it + -s."],
-["___ you like pizza?","Do","Does","Are","Pytanie z I / you / we / they → Do."],
-["___ she have a dog?","Does","Do","Is","Pytanie z he / she / it → Does."],
-["The book is ___ the bag. (w torbie)","in","on","at","in = w środku."],
-["I get up ___ seven o'clock.","at","in","on","Godziny: at seven, at 5 o'clock."],
-["My birthday is ___ May.","in","at","on","Miesiące: in May, in July."],
-["There ___ three chairs in the kitchen.","are","is","am","Liczba mnoga → there are."],
-["There ___ a sofa in the living room.","is","are","am","Jedna rzecz → there is."],
-["I can ___ English.","speak","speaks","speaking","Po „can” bezokolicznik bez „to”."],
-["Where do we keep milk cold? In the ___.","fridge","bed","sofa","fridge = lodówka."],
-["How old are you?","I'm ten.","I'm fine.","I'm Tom.","How old…? = Ile masz lat?"],
-["How are you?","I'm fine, thanks.","I'm twelve.","I'm from Spain.","How are you? = Jak się masz?"],
-["What's your name?","My name is Ann.","I'm ten.","It's Monday.","name = imię."],
-["12 is …","twelve","twenty","two","12 = twelve, 20 = twenty."],
-["20 is …","twenty","twelve","two hundred","20 = twenty."],
-["This is Tom. ___ bag is red.","His","Her","Its","his = jego (chłopak)."],
-["This is Anna. ___ dog is small.","Her","His","She","her = jej (dziewczyna)."],
-["The opposite of „big” is …","small","tall","long","big ↔ small."],
-["The opposite of „hot” is …","cold","warm","old","hot ↔ cold."],
-["She ___ not like milk.","does","do","is","Przeczenie z she → does not (doesn't)."],
-["Where ___ you live?","do","does","are","Where do you live? = Gdzie mieszkasz?"],
-["I ___ got a brother.","have","has","am","I / you / we / they → have got."],
-["He ___ got a bike.","has","have","is","he / she / it → has got."],
-["These ___ my shoes.","are","is","am","these (te) → liczba mnoga → are."],
-["Look! It ___ raining.","is","are","am","it → is (+ -ing teraz)."],
-["We sleep in the ___.","bedroom","kitchen","garden","bedroom = sypialnia."],
-["We cook in the ___.","kitchen","bathroom","bedroom","kitchen = kuchnia."],
-["3:30 is …","half past three","half to three","three half","half past three = wpół do czwartej."],
-["one child, two ___","children","childs","childes","child → children (nieregularna)."],
-["one man, two ___","men","mans","mens","man → men (nieregularna)."],
-["___ is your house? Near the park.","Where","What","Who","where = gdzie."],
-["___ is that man? He's my dad.","Who","What","Where","who = kto."],
-["I like apples, ___ I don't like bananas.","but","and","or","but = ale."],
-["Can you swim? Yes, I ___.","can","do","am","Krótka odpowiedź powtarza „can”."],
-["Is it Monday today? No, it ___.","isn't","aren't","doesn't","Is it…? → No, it isn't."],
-["January is the first ___ of the year.","month","day","week","month = miesiąc."],
-["I'm hungry. Can I have a ___, please?","sandwich","pencil","chair","hungry = głodny."],
-["What colour is a banana?","yellow","blue","purple","yellow = żółty."],
-["My father's brother is my ___.","uncle","cousin","grandfather","uncle = wujek."]];
+["Yesterday I ___ to the cinema with my friends.","went","go","goed","have gone","Past Simple od go → went (nieregularny)."],
+["I ___ never ___ to London.","have / been","has / been","did / be","was / gone","Present Perfect: have + 3. forma (been). never = nigdy."],
+["She ___ her homework yet.","hasn't finished","didn't finished","hasn't finish","isn't finished","yet w przeczeniach → Present Perfect."],
+["My brother is ___ than me.","taller","more tall","tallest","the taller","Krótkie przymiotniki: + -er + than."],
+["This is the ___ film I have ever seen.","most boring","boringest","more boring","most bored","Długie przymiotniki: the most … ; boring = nudny (o rzeczy)."],
+["Today is ___ than yesterday.","worse","badder","more bad","worst","bad → worse → the worst."],
+["Look at those clouds! It ___ rain.","is going to","will to","goes to","is raining to","Widzimy dowód → be going to."],
+["I'm tired. I think I ___ go to bed.","will","am going","going to","shall to","Spontaniczna decyzja → will."],
+["You ___ smoke in the hospital. It's forbidden.","mustn't","don't have to","needn't","shouldn't to","mustn't = nie wolno."],
+["You ___ wear a uniform. It's optional.","don't have to","mustn't","haven't","not must","don't have to = nie musisz."],
+["You look ill. You ___ see a doctor.","should","would","shall","ought","should = powinieneś (rada)."],
+["How ___ money have you got?","much","many","lot","few","Niepoliczalne (money) → how much."],
+["How ___ people were at the party?","many","much","lot of","little","Policzalne (people) → how many."],
+["Is there ___ milk in the fridge?","any","some","a","many","Pytania i przeczenia → any."],
+["I was watching TV when the phone ___.","rang","was ringing","rings","ringed","Dłuższa czynność (Past Continuous) przerwana krótką (Past Simple)."],
+["What ___ you doing at 8 pm last night?","were","did","was","are","Past Continuous: you were + -ing."],
+["If it rains tomorrow, we ___ at home.","will stay","stay","would stay","stayed","First Conditional: If + present, will + bezokolicznik."],
+["I enjoy ___ in the sea.","swimming","to swim","swim","swam","enjoy + -ing."],
+["I want ___ a new phone.","to buy","buying","buy","bought","want + to + bezokolicznik."],
+["This coffee is too hot ___.","to drink","for drink","drinking","drink","too + przymiotnik + to + czasownik."],
+["He isn't old ___ to drive a car.","enough","too","so","very","przymiotnik + enough = wystarczająco."],
+["When I was a child, I ___ play in the park every day.","used to","use to","was used","usually to","used to = kiedyś (zwyczaj w przeszłości)."],
+["She speaks English very ___.","well","good","goodly","better","Przysłówek od good → well."],
+["He drove ___ and had an accident.","carelessly","careless","careful","carelessness","Jak? → przysłówek (-ly)."],
+["I've lived here ___ 2015.","since","for","from","ago","since + punkt w czasie."],
+["I've known her ___ ten years.","for","since","during","ago","for + okres czasu."],
+["We met three years ___.","ago","before","since","for","ago = temu (Past Simple)."],
+["Have you ___ been to Spain?","ever","yet","already","never","ever w pytaniach = kiedykolwiek."],
+["I've ___ eaten lunch. I'm not hungry.","already","yet","ever","still","already = już (zdania twierdzące)."],
+["The man ___ lives next door is a doctor.","who","which","what","where","who – o ludziach."],
+["This is the house ___ I was born.","where","which","who","when","where – o miejscach."],
+["She ___ TV every evening, but now she ___ a book.","watches / is reading","is watching / reads","watch / reads","watches / reads","Zwyczaj → Present Simple; teraz → Continuous."],
+["They ___ the match last Saturday.","won","winned","have won","win","win → won → won."],
+["I ___ my keys. I can't open the door.","have lost","lost yesterday","am losing","loose","Skutek teraz → Present Perfect."],
+["Did you ___ the email?","get","got","gets","getting","Po did → forma podstawowa."],
+["She is interested ___ music.","in","on","at","about","interested in = zainteresowany czymś."],
+["I'm afraid ___ spiders.","of","from","for","about","afraid of = bać się czegoś."],
+["It depends ___ the weather.","on","of","from","at","depend on = zależeć od."],
+["My sister is good ___ maths.","at","in","on","with","good at = dobry w czymś."],
+["The film was so ___ that I fell asleep.","boring","bored","bore","boredom","-ing opisuje rzecz; -ed opisuje uczucia."],
+["I'm ___ in history.","interested","interesting","interest","interests","-ed = jak ktoś się czuje."],
+["Could you tell me where ___?","the station is","is the station","the station","station is it","Pytanie pośrednie: szyk zdania twierdzącego."],
+["There isn't ___ time. Hurry up!","much","many","few","a lot","Niepoliczalne w przeczeniu → much."],
+["I have ___ friends here, so I'm not lonely.","a few","a little","much","little","a few + policzalne = kilka."],
+["This is ___ expensive restaurant in town.","the most","the more","most","the much","Stopień najwyższy: the most + długi przymiotnik."],
+["He asked me ___ I liked jazz.","if","that","what","so","Pytanie tak/nie w mowie zależnej → if."],
+["We ___ dinner when you called.","were having","had","have","are having","Czynność w toku w przeszłości → Past Continuous."],
+["Neither Tom ___ Kate came to the party.","nor","or","and","not","neither … nor = ani … ani."]];
 
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),stage=$('stage');
@@ -223,8 +225,9 @@ function bfs(sx,sy,tx,ty){
 }
 function seesPlayer(){
   const n=S.n,p=S.p;if(p.hidden)return false;
-  const d=dist(n,p);if(d>7)return false;
-  if(d>1.3&&Math.abs(angDiff(n.a,Math.atan2(p.y-n.y,p.x-n.x)))>.62)return false;
+  const d=dist(n,p);if(d>9.5)return false;
+  if(d<2.6&&(held.u||held.d||held.l||held.r))return true; // he hears footsteps
+  if(d>1.6&&Math.abs(angDiff(n.a,Math.atan2(p.y-n.y,p.x-n.x)))>.8)return false;
   return los(n,p);
 }
 
@@ -232,7 +235,7 @@ function seesPlayer(){
 function updatePlayer(dt){
   const p=S.p;if(p.hidden)return;
   let dx=held.r-held.l,dy=held.d-held.u;const m=Math.hypot(dx,dy);if(!m)return;
-  dx/=m;dy/=m;const sp=3.5*dt;
+  dx/=m;dy/=m;const sp=3.4*dt;
   if(!blocked(p.x+dx*sp,p.y,.28))p.x+=dx*sp;
   if(!blocked(p.x,p.y+dy*sp,.28))p.y+=dy*sp;
   p.a=Math.atan2(dy,dx);
@@ -254,22 +257,22 @@ function updateNeighbour(dt,live){
   if(sees){if(n.state!=='chase'){beep(220,.25,'sawtooth',.06);toast('He sees you! Run or hide!')}n.state='chase';n.last={x:p.x,y:p.y}}
   const tile=o=>[Math.floor(o.x),Math.floor(o.y)];
   if(n.state==='chase'){
-    const sp=2.8+.18*g;
+    const sp=4.6+.35*g;
     if(sees){
-      if(dist(n,p)<1.4){const dx=p.x-n.x,dy=p.y-n.y,d=Math.hypot(dx,dy)||1;n.a+=angDiff(n.a,Math.atan2(dy,dx))*Math.min(1,dt*10);
+      if(dist(n,p)<2.2){const dx=p.x-n.x,dy=p.y-n.y,d=Math.hypot(dx,dy)||1;n.a+=angDiff(n.a,Math.atan2(dy,dx))*Math.min(1,dt*10);
         if(!blocked(n.x+dx/d*sp*dt,n.y,.3))n.x+=dx/d*sp*dt;if(!blocked(n.x,n.y+dy/d*sp*dt,.3))n.y+=dy/d*sp*dt;n.path=[]}
-      else{n.rp-=dt;if(n.rp<=0||!n.path.length){n.rp=.25;const[a,b]=tile(n),[c,d]=tile(p);n.path=bfs(a,b,c,d)}moveAlong(n,sp,dt)}
+      else{n.rp-=dt;if(n.rp<=0||!n.path.length){n.rp=.12;const[a,b]=tile(n),[c,d]=tile(p);n.path=bfs(a,b,c,d)}moveAlong(n,sp,dt)}
     }else if(p.hidden&&n.knows){
       n.rp-=dt;if(n.rp<=0||!n.path.length){n.rp=.4;const[a,b]=tile(n);n.path=bfs(a,b,p.hx,p.hy)}moveAlong(n,sp,dt);
-    }else{n.state='search';const[a,b]=tile(n),[c,d]=tile(n.last);n.path=bfs(a,b,c,d);n.t=2.6}
+    }else{n.state='search';const[a,b]=tile(n),[c,d]=tile(n.last);n.path=bfs(a,b,c,d);n.t=5}
   }else if(n.state==='search'){
-    if(moveAlong(n,2.3,dt)){n.t-=dt;n.a+=Math.sin(n.t*3)*dt*3;if(n.t<=0){n.state='patrol';n.path=[];toast('Phew… he gave up.')}}
+    if(moveAlong(n,3.6,dt)){n.t-=dt;n.a+=dt*4.5;if(n.t<=0){n.state='patrol';n.path=[];toast('Phew… he gave up.')}}
   }else{
-    if(moveAlong(n,1.9+.15*g,dt)){n.t-=dt;n.a+=dt*1.2;
-      if(n.t<=0){const w=WAY[Math.floor(Math.random()*WAY.length)];const[a,b]=tile(n);n.path=bfs(a,b,w[0],w[1]);n.t=.6+Math.random()*1.2}}
+    if(moveAlong(n,3.2+.25*g,dt)){n.t-=dt;n.a+=dt*3;
+      if(n.t<=0){const w=WAY[Math.floor(Math.random()*WAY.length)];const[a,b]=tile(n);n.path=bfs(a,b,w[0],w[1]);n.t=.2+Math.random()*.5}}
   }
   if(!live)return;
-  if(!p.hidden&&dist(n,p)<.62)caught();
+  if(!p.hidden&&dist(n,p)<.7)caught();
   else if(p.hidden&&n.knows&&dist(n,{x:p.hx+.5,y:p.hy+.5})<1.25)caught();
 }
 function action(){
@@ -289,7 +292,7 @@ function caught(){
   S.mode='quiz';Object.keys(held).forEach(k=>held[k]=0);tune([440,330,220],140);
   let pool=Q.map((_,i)=>i).filter(i=>!S.used.includes(i));if(!pool.length){S.used=[];pool=Q.map((_,i)=>i)}
   const qi=pool[Math.floor(Math.random()*pool.length)];S.used.push(qi);
-  const q=Q[qi],opts=[q[1],q[2],q[3]].sort(()=>Math.random()-.5);S.q={q,opts,done:false};
+  const q=Q[qi],opts=[q[1],q[2],q[3],q[4]].sort(()=>Math.random()-.5);S.q={q,opts,done:false};
   $('qText').textContent=q[0];
   $('opts').innerHTML=opts.map((o,i)=>`<button data-i="${i}"><span>${i+1}</span><em></em></button>`).join('');
   [...$('opts').children].forEach((b,i)=>{b.querySelector('em').textContent=opts[i];b.querySelector('em').style.fontStyle='normal';b.onclick=()=>answer(i)});
@@ -301,7 +304,7 @@ function answer(i){
   const ok=Z.opts[i]===Z.q[1],btns=[...$('opts').children];
   btns.forEach((b,j)=>{b.disabled=true;if(Z.opts[j]===Z.q[1])b.classList.add('ok');else if(j===i)b.classList.add('bad')});
   const fb=$('fb');fb.hidden=false;fb.innerHTML='';
-  const head=document.createElement('b'),tip=document.createElement('span');tip.className='pl';tip.textContent=Z.q[4];
+  const head=document.createElement('b'),tip=document.createElement('span');tip.className='pl';tip.textContent=Z.q[5];
   if(ok){S.correct++;head.textContent='Correct! You wriggle free and run away.';tune([523,659,784],90)}
   else{S.hearts--;head.textContent='Oh no! The answer is „'+Z.q[1]+'”. You lose a life.';beep(140,.4,'sawtooth',.07)}
   fb.append(head,tip);hud();
@@ -311,8 +314,8 @@ function resume(){
   if(!S.q||!S.q.done)return;S.q=null;$('quiz').hidden=true;
   if(S.hearts<=0){finish(false);return}
   const p=S.p,n=S.n;Object.assign(p,{x:START.x,y:START.y,hidden:false});
-  Object.assign(n,{x:12.5,y:2.5,stun:2.5,state:'patrol',path:[],knows:false,t:0});
-  S.mode='play';toast('Mr Grumble is dizzy. Go!');
+  Object.assign(n,{x:12.5,y:2.5,stun:1.2,state:'patrol',path:[],knows:false,t:0});
+  S.mode='play';toast('He is dizzy… only for a second. GO!');
 }
 function finish(win){
   S.mode='end';
@@ -359,7 +362,7 @@ function draw(time){
   // torch cone
   const n=S.n;
   if(n.stun<=0){g.beginPath();g.moveTo(n.x*T,n.y*T);
-    for(let i=0;i<=26;i++){const a=n.a-.62+1.24*i/26;let r=0;while(r<7&&!TALL.has(cell(Math.floor(n.x+Math.cos(a)*r),Math.floor(n.y+Math.sin(a)*r))))r+=.1;g.lineTo((n.x+Math.cos(a)*r)*T,(n.y+Math.sin(a)*r)*T)}
+    for(let i=0;i<=26;i++){const a=n.a-.8+1.6*i/26;let r=0;while(r<9.5&&!TALL.has(cell(Math.floor(n.x+Math.cos(a)*r),Math.floor(n.y+Math.sin(a)*r))))r+=.1;g.lineTo((n.x+Math.cos(a)*r)*T,(n.y+Math.sin(a)*r)*T)}
     g.closePath();g.fillStyle=n.state==='chase'?'rgba(255,110,90,.28)':'rgba(255,220,110,.24)';g.fill()}
   // keys
   KEYPOS.forEach((k,i)=>{if(S.taken[i])return;const bob=Math.sin(time/250+i)*T*.06,x=k.x*T,y=k.y*T+bob;
@@ -412,7 +415,7 @@ function restart(){const keep=S.correct;S=fresh();hud();$('end').hidden=true;beg
 
 const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
 addEventListener('keydown',e=>{
-  if(S.mode==='quiz'){if(/^Digit[123]$/.test(e.code)&&!S.q.done)answer(+e.code[5]-1);else if(e.code==='Enter'&&S.q&&S.q.done){e.preventDefault();resume()}return}
+  if(S.mode==='quiz'){if(/^Digit[1-4]$/.test(e.code)&&!S.q.done)answer(+e.code[5]-1);else if(e.code==='Enter'&&S.q&&S.q.done){e.preventDefault();resume()}return}
   if(KM[e.code]){held[KM[e.code]]=1;e.preventDefault()}
   if((e.code==='KeyE'||e.code==='Space')&&!e.repeat){e.preventDefault();action()}
   if(e.code==='Enter'&&S.mode==='title'){e.preventDefault();begin()}
