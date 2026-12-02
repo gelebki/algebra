@@ -6,3 +6,4 @@ import Proofs.GaussEureka
 import Proofs.ThreeSquares.Main
 import Proofs.Simplex
 import Proofs.Tetrahedral
+import Proofs.TetrahedralSixteen
