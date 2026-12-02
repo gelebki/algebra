@@ -134,6 +134,17 @@ theorem six_pairs_add (x S R r : ℕ) (hS : S % 8 = 3) (hSx : S ≤ x ^ 2)
   · exact e₁ v hv
   · exact e₂ v hv
 
+/-- Concatenating two representations. -/
+lemma SumOfAtMost.add' {k r s m n : ℕ} (h₁ : SumOfAtMost k r m) (h₂ : SumOfAtMost k s n) :
+    SumOfAtMost k (r + s) (m + n) := by
+  obtain ⟨l₁, hl₁, e₁, s₁⟩ := h₁
+  obtain ⟨l₂, hl₂, e₂, s₂⟩ := h₂
+  refine ⟨l₁ ++ l₂, by simp; omega, ?_, by simp [s₁, s₂]⟩
+  intro v hv
+  rcases List.mem_append.mp hv with hv | hv
+  · exact e₁ v hv
+  · exact e₂ v hv
+
 end Tetrahedral
 
 #print axioms Tetrahedral.six_pairs_add

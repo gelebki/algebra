@@ -7,3 +7,5 @@ import Proofs.ThreeSquares.Main
 import Proofs.Simplex
 import Proofs.Tetrahedral
 import Proofs.TetrahedralSixteen
+import Proofs.TetrahedralTwelve
+import Proofs.TetrahedralTwelveSmall
