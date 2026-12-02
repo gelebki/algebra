@@ -12,3 +12,4 @@ import Proofs.TetrahedralTwelveSmall
 import Proofs.Watson
 import Proofs.WatsonEight
 import Proofs.PollockFamilies
+import Proofs.LocalFour
