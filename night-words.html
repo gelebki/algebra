@@ -1,0 +1,425 @@
+<title>Night Words</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a spooky-but-kid-safe survive-the-night game for English learners
+   IDEA a child's bedroom after midnight, seen first-person, lit only by a torch
+   PICTURE the live 16:9 room view: doors, hall, closet, bed, and the creatures in them
+   COLOUR near-black violet ground, torch yellow, moon blue, danger red
+   TYPE Creepster for the title and clock + Fredoka for everything else
+   LAYOUT laptop: slim title/HUD row, big 16:9 view, control row under it; phone: same order, buttons wrap */
+:root{color-scheme:dark;--bg:#0c0a16;--panel:#1d1930;--line:#3a3358;--ink:#f3efe6;--muted:#aaa3c4;--torch:#ffd75e;--red:#ff4d5e;--green:#5ccf7a;--moon:#9fc3ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Fredoka,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:10px max(16px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));user-select:none;-webkit-user-select:none;touch-action:manipulation}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 18px}
+h1{margin:0;font:400 clamp(28px,4.5vw,40px)/1.05 Creepster,Fredoka,sans-serif;letter-spacing:.02em;color:var(--torch)}
+.hud{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px;white-space:nowrap}
+.hud b{font-weight:600}
+#clock{font:400 22px Creepster,Fredoka,sans-serif;color:var(--moon);letter-spacing:.04em}
+#hearts{color:var(--red);letter-spacing:2px}
+.bat{display:inline-block;width:46px;height:16px;border:2px solid var(--muted);border-radius:4px;vertical-align:-2px;position:relative}
+.bat i{position:absolute;inset:2px auto 2px 2px;background:var(--torch);border-radius:2px}
+#stage{position:relative;flex:1;display:grid;place-items:center;min-height:0}
+canvas{display:block;border-radius:12px;box-shadow:0 0 0 3px #000}
+#sub{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(0,0,0,.72);padding:4px 14px;border-radius:999px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .35s}
+.ov{position:absolute;inset:0;display:grid;place-items:center;padding:12px;background:rgba(5,4,12,.6)}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:20px 22px;max-width:560px;width:100%;max-height:100%;overflow:auto}
+.card h2{margin:0 0 6px;font:400 clamp(30px,5vw,42px)/1.05 Creepster,Fredoka,sans-serif;color:var(--torch);letter-spacing:.02em}
+.card p{margin:6px 0}
+.pl{color:var(--muted);font-size:14px}
+.rules{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0;font-size:15px}
+.rules b{color:var(--torch);white-space:nowrap}
+kbd{background:#0c0a16;border:1px solid var(--line);border-radius:6px;padding:0 6px;font:inherit;font-size:13px}
+button{font:600 17px Fredoka,system-ui,sans-serif;color:#1a1430;background:var(--torch);border:0;border-radius:12px;padding:10px 16px;min-height:46px;cursor:pointer;box-shadow:0 4px 0 #a8861c}
+button:active,button.on{transform:translateY(3px);box-shadow:0 1px 0 #a8861c}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.nights{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nights button{min-width:56px}
+.nights button.lock{background:#3a3358;color:var(--muted);box-shadow:0 4px 0 #221d38}
+#ctrl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#ctrl button{background:#2b2546;color:var(--ink);box-shadow:0 4px 0 #120f22;min-width:84px}
+#ctrl button.hold{background:var(--torch);color:#1a1430;box-shadow:0 4px 0 #a8861c}
+#ctrl button.hold.listen{background:var(--moon);box-shadow:0 4px 0 #5a7cb8}
+.tag{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:600;font-size:14px;background:var(--red);color:#fff}
+.q{font-size:clamp(21px,4vw,28px);font-weight:600;line-height:1.2;margin:10px 0 12px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{background:#f3efe6;box-shadow:0 4px 0 #8f8aa3;text-align:left;display:flex;gap:10px;align-items:center}
+.opts button span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1d1930;color:#fff;font-size:14px;flex:none}
+.opts button.ok{background:var(--green)}
+.opts button.bad{background:var(--red);color:#fff}
+.timer{height:8px;background:#0c0a16;border-radius:99px;overflow:hidden;margin-top:12px}
+.timer i{display:block;height:100%;background:var(--red);width:100%}
+.fb{margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+@media (max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.card{padding:16px}#ctrl button{min-width:0;flex:1 1 30%;padding:8px 6px;font-size:15px}}
+</style>
+
+<header>
+  <h1>Night Words</h1>
+  <div class="hud"><span id="clock">12 AM</span><span>Night <b id="nightN">1</b></span><span>Courage <b id="hearts">♥♥♥</b></span><span>Torch <span class="bat"><i id="bat"></i></span></span></div>
+</header>
+
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="sub" style="opacity:0"></div>
+
+  <div class="ov" id="menu">
+    <div class="card">
+      <h2>Survive until 6 AM</h2>
+      <p>Strange things visit your bedroom at night. Keep them out until morning. Your best weapon is <b>English</b>.</p>
+      <div class="rules">
+        <b>Doors</b><span>Go to a door and <b>Listen</b>. If something is breathing outside, it whispers a word. Choose the word you heard to make it go away. Never shine the torch at it then!</span>
+        <b>Hallway</b><span>If you hear nothing, use the <b>Torch</b>. Something far down the hall runs away from the light.</span>
+        <b>Closet</b><span>The coat inside comes alive. Finish the sentence (A2 grammar) to shut the closet.</span>
+        <b>Bed</b><span>Dust Nibblers climb on your bed. Shine the torch on them.</span>
+      </div>
+      <p class="pl">Słuchaj przy drzwiach i wybierz usłyszane słowo. Uzupełnij zdanie, żeby zamknąć szafę. Przetrwaj do 6 rano. Włącz dźwięk!</p>
+      <p class="pl">Keys: <kbd>A</kbd> left door · <kbd>D</kbd> right door · <kbd>W</kbd> closet · <kbd>S</kbd> bed · <kbd>X</kbd> back · hold <kbd>E</kbd> listen · hold <kbd>F</kbd> torch · <kbd>1</kbd>–<kbd>4</kbd> answer</p>
+      <div class="nights" id="nights"></div>
+    </div>
+  </div>
+
+  <div class="ov" id="quiz" hidden>
+    <div class="card">
+      <span class="tag" id="qTag"></span>
+      <div class="q" id="qText"></div>
+      <div class="row" id="replayRow" hidden><button id="replay">Play the whisper again</button><span class="pl" id="qHint"></span></div>
+      <div class="opts" id="opts" style="margin-top:12px"></div>
+      <div class="timer"><i id="qTime"></i></div>
+      <div class="fb" id="fb"></div>
+    </div>
+  </div>
+
+  <div class="ov" id="end" hidden>
+    <div class="card">
+      <h2 id="endTitle"></h2>
+      <p id="endText"></p>
+      <p class="pl" id="endPl"></p>
+      <div class="row"><button id="endBtn"></button><button id="menuBtn" style="background:#3a3358;color:var(--ink);box-shadow:0 4px 0 #221d38">Choose night</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="ctrl"></div>
+
+<script>
+{
+// A2 grammar for the closet: [question, correct, wrong, wrong, wrong, Polish tip]
+const Q=[
+["Yesterday I ___ to the cinema with my friends.","went","go","goed","have gone","Past Simple od go → went (nieregularny)."],
+["I ___ never ___ to London.","have / been","has / been","did / be","was / gone","Present Perfect: have + 3. forma (been). never = nigdy."],
+["She ___ her homework yet.","hasn't finished","didn't finished","hasn't finish","isn't finished","yet w przeczeniach → Present Perfect."],
+["My brother is ___ than me.","taller","more tall","tallest","the taller","Krótkie przymiotniki: + -er + than."],
+["This is the ___ film I have ever seen.","most boring","boringest","more boring","most bored","Długie przymiotniki: the most … ; boring = nudny (o rzeczy)."],
+["Today is ___ than yesterday.","worse","badder","more bad","worst","bad → worse → the worst."],
+["Look at those clouds! It ___ rain.","is going to","will to","goes to","is raining to","Widzimy dowód → be going to."],
+["I'm tired. I think I ___ go to bed.","will","am going","going to","shall to","Spontaniczna decyzja → will."],
+["You ___ smoke in the hospital. It's forbidden.","mustn't","don't have to","needn't","shouldn't to","mustn't = nie wolno."],
+["You ___ wear a uniform. It's optional.","don't have to","mustn't","haven't","not must","don't have to = nie musisz."],
+["You look ill. You ___ see a doctor.","should","would","shall","ought","should = powinieneś (rada)."],
+["How ___ money have you got?","much","many","lot","few","Niepoliczalne (money) → how much."],
+["How ___ people were at the party?","many","much","lot of","little","Policzalne (people) → how many."],
+["Is there ___ milk in the fridge?","any","some","a","many","Pytania i przeczenia → any."],
+["I was watching TV when the phone ___.","rang","was ringing","rings","ringed","Dłuższa czynność (Past Continuous) przerwana krótką (Past Simple)."],
+["What ___ you doing at 8 pm last night?","were","did","was","are","Past Continuous: you were + -ing."],
+["If it rains tomorrow, we ___ at home.","will stay","stay","would stay","stayed","First Conditional: If + present, will + bezokolicznik."],
+["I enjoy ___ in the sea.","swimming","to swim","swim","swam","enjoy + -ing."],
+["I want ___ a new phone.","to buy","buying","buy","bought","want + to + bezokolicznik."],
+["This coffee is too hot ___.","to drink","for drink","drinking","drink","too + przymiotnik + to + czasownik."],
+["He isn't old ___ to drive a car.","enough","too","so","very","przymiotnik + enough = wystarczająco."],
+["When I was a child, I ___ play in the park every day.","used to","use to","was used","usually to","used to = kiedyś (zwyczaj w przeszłości)."],
+["She speaks English very ___.","well","good","goodly","better","Przysłówek od good → well."],
+["He drove ___ and had an accident.","carelessly","careless","careful","carelessness","Jak? → przysłówek (-ly)."],
+["I've lived here ___ 2015.","since","for","from","ago","since + punkt w czasie."],
+["I've known her ___ ten years.","for","since","during","ago","for + okres czasu."],
+["We met three years ___.","ago","before","since","for","ago = temu (Past Simple)."],
+["Have you ___ been to Spain?","ever","yet","already","never","ever w pytaniach = kiedykolwiek."],
+["I've ___ eaten lunch. I'm not hungry.","already","yet","ever","still","already = już (zdania twierdzące)."],
+["The man ___ lives next door is a doctor.","who","which","what","where","who – o ludziach."],
+["This is the house ___ I was born.","where","which","who","when","where – o miejscach."],
+["She ___ TV every evening, but now she ___ a book.","watches / is reading","is watching / reads","watch / reads","watches / reads","Zwyczaj → Present Simple; teraz → Continuous."],
+["They ___ the match last Saturday.","won","winned","have won","win","win → won → won."],
+["I ___ my keys. I can't open the door.","have lost","lost yesterday","am losing","loose","Skutek teraz → Present Perfect."],
+["Did you ___ the email?","get","got","gets","getting","Po did → forma podstawowa."],
+["She is interested ___ music.","in","on","at","about","interested in = zainteresowany czymś."],
+["I'm afraid ___ spiders.","of","from","for","about","afraid of = bać się czegoś."],
+["It depends ___ the weather.","on","of","from","at","depend on = zależeć od."],
+["My sister is good ___ maths.","at","in","on","with","good at = dobry w czymś."],
+["The film was so ___ that I fell asleep.","boring","bored","bore","boredom","-ing opisuje rzecz; -ed opisuje uczucia."],
+["I'm ___ in history.","interested","interesting","interest","interests","-ed = jak ktoś się czuje."],
+["Could you tell me where ___?","the station is","is the station","the station","station is it","Pytanie pośrednie: szyk zdania twierdzącego."],
+["There isn't ___ time. Hurry up!","much","many","few","a lot","Niepoliczalne w przeczeniu → much."],
+["I have ___ friends here, so I'm not lonely.","a few","a little","much","little","a few + policzalne = kilka."],
+["This is ___ expensive restaurant in town.","the most","the more","most","the much","Stopień najwyższy: the most + długi przymiotnik."],
+["He asked me ___ I liked jazz.","if","that","what","so","Pytanie tak/nie w mowie zależnej → if."],
+["We ___ dinner when you called.","were having","had","have","are having","Czynność w toku w przeszłości → Past Continuous."],
+["Neither Tom ___ Kate came to the party.","nor","or","and","not","neither … nor = ani … ani."]];
+
+// minimal pairs for listening: [word, Polish]
+const PAIRS=[[["ship","statek"],["sheep","owca"]],[["hill","wzgórze"],["heel","pięta"]],[["live","mieszkać"],["leave","wyjeżdżać"]],[["bed","łóżko"],["bad","zły"]],[["pen","długopis"],["pan","patelnia"]],[["cat","kot"],["cut","ciąć"]],[["hat","kapelusz"],["hut","chata"]],[["full","pełny"],["fool","głupiec"]],[["walk","chodzić"],["work","pracować"]],[["thin","chudy"],["tin","puszka"]],[["three","trzy"],["tree","drzewo"]],[["think","myśleć"],["sink","zlew"]],[["mouse","mysz"],["mouth","usta"]],[["light","światło"],["right","prawy"]],[["glass","szkło"],["grass","trawa"]],[["fan","wentylator"],["van","furgonetka"]],[["cup","kubek"],["cap","czapka"]],[["sheet","prześcieradło"],["seat","siedzenie"]],[["chip","frytka"],["cheap","tani"]],[["wash","myć"],["watch","oglądać"]],[["berry","jagoda"],["very","bardzo"]],[["bath","wanna"],["bus","autobus"]],[["clock","zegar"],["lock","zamek"]],[["fork","widelec"],["fog","mgła"]]];
+const NAMES={L:'Rattle',R:'Mopsy',C:'the Coat',B:'the Nibblers'};
+const HOUR=36;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d'),stage=$('stage');
+let S,last=0,scale=1,subT=0,best=1;
+try{best=+localStorage.getItem('nw-best')||1}catch(e){}
+const input={flash:false,listen:false};
+
+function fresh(n){return{night:n,t:0,hearts:3,bat:1,view:'room',mode:'play',listenT:0,
+  L:{st:0,clk:rnd(6,10),door:0,angry:0},R:{st:0,clk:rnd(8,12),door:0,angry:0},
+  C:{st:0,clk:rnd(10,14)},B:{n:0,clk:rnd(9,13),clear:0},q:null,shake:0,usedQ:[],killer:null}}
+function rnd(a,b){return a+Math.random()*(b-a)}
+const aggr=()=>.22+S.night*.11;
+
+// ---------- audio ----------
+let ac;
+function tone(f,d,type,v,slide){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;if(slide)o.frequency.exponentialRampToValueAtTime(slide,ac.currentTime+d);g.gain.value=v||.05;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function breath(){try{ac=ac||new AudioContext();const len=ac.sampleRate*1.2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/len)*.5;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.value=700;g.gain.value=.35;s.buffer=buf;s.connect(f).connect(g).connect(ac.destination);s.start()}catch(e){}}
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=v.find(v=>/GB|US/.test(v.lang))||v[0]||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const canSpeak=()=>{try{return'speechSynthesis'in window&&!!voice}catch(e){return false}};
+function whisper(w){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang=voice?voice.lang:'en-GB';if(voice)u.voice=voice;u.rate=.7;u.pitch=.4;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
+
+// ---------- game logic ----------
+function sub(t,s){const el=$('sub');el.textContent=t;el.style.opacity=1;subT=s||2.2}
+function hurt(why){S.hearts--;S.shake=.5;tone(90,.5,'sawtooth',.09,50);hud();if(S.hearts<=0){die(why);return true}return false}
+function die(who){S.mode='dead';S.killer=who;S.shake=1.2;tone(160,1.2,'sawtooth',.12,40);tone(620,.6,'square',.06,90);
+  setTimeout(()=>{$('endTitle').textContent='Caught!';$('endText').textContent=`${NAMES[who]} got you at ${clockText()} on night ${S.night}.`;
+    $('endPl').textContent=who==='L'||who==='R'?'Wskazówka: najpierw słuchaj przy drzwiach, dopiero potem świeć latarką.':who==='C'?'Wskazówka: zaglądaj do szafy częściej.':'Wskazówka: sprawdzaj łóżko i świeć na Nibblersy.';
+    $('endBtn').textContent='Try again';$('endBtn').onclick=()=>startNight(S.night);$('end').hidden=false;$('endBtn').focus()},1400)}
+function clockText(){const h=Math.floor(S.t/HOUR);return(h===0?12:h)+' AM'}
+
+function update(dt){
+  if(S.mode!=='play')return;
+  S.t+=dt;if(S.t>=HOUR*6){win();return}
+  const a=aggr();
+  // torch battery
+  const lit=input.flash&&S.bat>0&&S.view!=='room';
+  S.bat=Math.max(0,Math.min(1,S.bat+(lit?-dt*.11:dt*.035)));
+  // hall creatures
+  for(const k of['L','R']){const c=S[k];
+    if(c.st<2){c.clk-=dt;if(c.clk<=0){c.clk=rnd(4,8)-S.night*.35;if(Math.random()<a){c.st++;if(c.st===2){c.door=Math.max(6,13-S.night*1.3);if(S.view===k)breath()}}}}
+    else{c.door-=dt;if(c.door<=0){die(k);return}}
+    if(S.view===k&&lit){if(c.st===1){c.st=0;c.clk=rnd(5,9);tone(300,.3,'triangle',.06,900);sub(NAMES[k]+' ran away from the light!')}
+      else if(c.st===2){c.st=0;c.clk=rnd(3,5);input.flash=false;syncHold();sub(NAMES[k]+' was right there! It got angry.',2.6);if(hurt(k))return}}
+  }
+  // closet coat
+  const C=S.C;C.clk-=dt;if(C.clk<=0){C.clk=rnd(6,10)-S.night*.4;if(Math.random()<a+.1){C.st++;if(C.st>=4){die('C');return}if(S.view==='C'){closetQuiz();return}if(C.st===3)tone(70,.8,'sawtooth',.05)}}
+  // bed nibblers
+  const B=S.B;B.clk-=dt;if(B.clk<=0){B.clk=rnd(6,10)-S.night*.4;if(Math.random()<a+.05){B.n++;tone(900,.08,'square',.025);if(B.n>=4){die('B');return}}}
+  if(S.view==='B'&&lit&&B.n>0){B.clear+=dt;if(B.clear>.7){B.clear=0;B.n--;tone(1200,.1,'triangle',.05,500);if(!B.n)sub('The bed is clean.')}}
+  // listening
+  if(input.listen&&(S.view==='L'||S.view==='R')){S.listenT+=dt;if(S.listenT>=1.1){S.listenT=0;input.listen=false;syncHold();
+    const c=S[S.view];if(c.st===2){breath();setTimeout(()=>{if(S.mode==='play')listenQuiz(S.view)},700)}else sub('Silence… nothing at the door.')}}
+  else S.listenT=0;
+  hud();
+}
+function win(){S.mode='won';tone(523,.3,'triangle',.08);setTimeout(()=>tone(784,.5,'triangle',.08),250);
+  if(S.night<5)best=Math.max(best,S.night+1);try{localStorage.setItem('nw-best',best)}catch(e){}
+  $('endTitle').textContent='6 AM!';$('endText').textContent=S.night<5?`You survived night ${S.night}. The sun is up and the creatures are gone… for now.`:'You survived all five nights. You are the bravest English learner in town!';
+  $('endPl').textContent='Brawo! Przetrwałeś noc.';$('endBtn').textContent=S.night<5?'Night '+(S.night+1):'Play night 5 again';
+  $('endBtn').onclick=()=>startNight(Math.min(5,S.night+1));$('end').hidden=false;$('endBtn').focus()}
+
+// ---------- quizzes ----------
+function listenQuiz(k){
+  const p=PAIRS[Math.floor(Math.random()*PAIRS.length)],tgt=Math.random()<.5?0:1,word=p[tgt],other=p[1-tgt];
+  const pool=PAIRS.filter(x=>x!==p).sort(()=>Math.random()-.5).slice(0,2).map(x=>x[Math.random()<.5?0:1][0]);
+  const opts=[word[0],other[0],...pool].sort(()=>Math.random()-.5);
+  const speak=canSpeak();
+  openQuiz({kind:k,tag:NAMES[k]+' is at the door!',text:speak?'It whispers a word… Which word did you hear?':'Which English word means „'+word[1]+'”?',
+    opts,ans:word[0],tip:`„${word[0]}” = ${word[1]}, „${other[0]}” = ${other[1]}.`,time:Math.max(7,12-S.night),say:speak?word[0]:null});
+}
+function closetQuiz(){
+  let pool=Q.map((_,i)=>i).filter(i=>!S.usedQ.includes(i));if(!pool.length){S.usedQ=[];pool=Q.map((_,i)=>i)}
+  const i=pool[Math.floor(Math.random()*pool.length)];S.usedQ.push(i);const q=Q[i];
+  openQuiz({kind:'C',tag:'Shut the closet!',text:q[0],opts:[q[1],q[2],q[3],q[4]].sort(()=>Math.random()-.5),ans:q[1],tip:q[5],time:Math.max(9,15-S.night)});
+}
+function openQuiz(z){
+  S.mode='quiz';S.q=z;z.left=z.time;z.done=false;input.flash=input.listen=false;syncHold();
+  $('qTag').textContent=z.tag;$('qText').textContent=z.text;$('fb').textContent='';
+  $('replayRow').hidden=!z.say;$('qHint').textContent=z.say?'Słuchaj uważnie – słowa brzmią podobnie.':'';
+  $('opts').innerHTML=z.opts.map((o,i)=>`<button data-i="${i}"><span>${i+1}</span><em style="font-style:normal"></em></button>`).join('');
+  [...$('opts').children].forEach((b,i)=>{b.querySelector('em').textContent=z.opts[i];b.onclick=()=>answer(i)});
+  $('quiz').hidden=false;if(z.say)setTimeout(()=>whisper(z.say),150);
+}
+function answer(i){
+  const z=S.q;if(!z||z.done)return;z.done=true;
+  const ok=i>=0&&z.opts[i]===z.ans;
+  [...$('opts').children].forEach((b,j)=>{b.disabled=true;if(z.opts[j]===z.ans)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+  const fb=$('fb');fb.innerHTML='';const h=document.createElement('b'),t=document.createElement('div');t.className='pl';t.textContent=z.tip;
+  if(ok){h.textContent=z.kind==='C'?'Correct! The closet door slams shut.':'Correct! '+NAMES[z.kind]+' creeps away.';tone(660,.15,'triangle',.07);setTimeout(()=>tone(990,.2,'triangle',.07),120)}
+  else h.textContent=(i<0?'Too slow! ':'Wrong! ')+'The answer was „'+z.ans+'”.';
+  fb.append(h,t);
+  setTimeout(()=>{
+    $('quiz').hidden=true;S.q=null;S.mode='play';
+    if(z.kind==='C'){if(ok)S.C.st=0;else{S.C.st=Math.min(3,S.C.st+1);hurt('C')}}
+    else{const c=S[z.kind];c.st=0;c.clk=rnd(4,7);if(!ok)hurt(z.kind)}
+  },ok?1300:2600);
+}
+
+// ---------- drawing (in a fixed 960x540 space) ----------
+const W=960,H=540;
+function poly(pts,fill){ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+function circ(x,y,r,f){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=f;ctx.fill()}
+function eyes(x,y,s,col,t){const bl=Math.sin(t/700+x)>.96;if(bl)return;ctx.shadowColor=col;ctx.shadowBlur=14*s;circ(x-14*s,y,7*s,col);circ(x+14*s,y,7*s,col);ctx.shadowBlur=0;circ(x-14*s,y,2.5*s,'#000');circ(x+14*s,y,2.5*s,'#000')}
+function rattle(x,y,s,t){ // toy-box creature on a spring
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  poly([[-70,0],[70,0],[60,-110],[-60,-110]],'#7d2433');ctx.fillStyle='#e3b33c';ctx.fillRect(-64,-110,128,14);ctx.fillRect(-56,-60,112,8);
+  ctx.strokeStyle='#c9c2a8';ctx.lineWidth=8;ctx.beginPath();for(let i=0;i<7;i++)ctx.lineTo((i%2?18:-18)+Math.sin(t/200)*4,-110-i*16);ctx.stroke();
+  ctx.strokeStyle='#888';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(70,-60);ctx.lineTo(100,-60);ctx.lineTo(100,-35);ctx.stroke();
+  circ(0,-240,58,'#d8d0b6');ctx.fillStyle='#b9ae8f';ctx.fillRect(-58,-246,116,6);
+  ctx.fillStyle='#1a1018';ctx.beginPath();ctx.ellipse(0,-205,30,12,0,0,Math.PI);ctx.fill();
+  for(let i=-24;i<=24;i+=12){ctx.fillStyle='#d8d0b6';ctx.fillRect(i-3,-205,6,7)}
+  eyes(0,-250,1.4,'#ff5a5a',t);ctx.restore()}
+function mopsy(x,y,s,t){ // mop creature with a bucket head
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  ctx.strokeStyle='#9a9384';ctx.lineWidth=7;for(let i=-60;i<=60;i+=10){ctx.beginPath();ctx.moveTo(i*.5,-150);ctx.quadraticCurveTo(i+Math.sin(t/300+i)*8,-70,i*1.1,0);ctx.stroke()}
+  ctx.fillStyle='#6b4b2e';ctx.fillRect(-6,-230,12,90);
+  poly([[-55,-300],[55,-300],[45,-215],[-45,-215]],'#3b6ea8');ctx.fillStyle='#5a8ccc';ctx.fillRect(-58,-306,116,12);
+  ctx.strokeStyle='#c9d6e8';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-300,60,Math.PI,0);ctx.stroke();
+  eyes(0,-258,1.2,'#ffe14d',t);ctx.restore()}
+function coat(st,t,bright){ // living coat in the closet
+  const g=bright?1:.55;ctx.save();ctx.globalAlpha=g;
+  const cx=480;
+  if(st>=1)eyes(cx,170,1.1,'#b8ff6a',t);
+  if(st>=2){ctx.fillStyle='#4f3f75';ctx.beginPath();ctx.moveTo(cx-40,200);ctx.quadraticCurveTo(cx-120,300,cx-150+Math.sin(t/250)*6,380);ctx.lineTo(cx-125,392);ctx.quadraticCurveTo(cx-90,310,cx-20,240);ctx.fill();
+    ctx.fillStyle='#e8e0d0';for(let i=0;i<4;i++)ctx.fillRect(cx-160+i*9+Math.sin(t/250)*6,382,6,22)}
+  if(st>=3){ctx.fillStyle='#4f3f75';ctx.beginPath();ctx.moveTo(cx+40,200);ctx.quadraticCurveTo(cx+130,300,cx+160,380);ctx.lineTo(cx+135,392);ctx.quadraticCurveTo(cx+100,310,cx+20,240);ctx.fill();
+    ctx.strokeStyle='#c0c0c0';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx,110);ctx.lineTo(cx,128);ctx.arc(cx-12,110,12,0,Math.PI,true);ctx.stroke();
+    poly([[cx-55,140],[cx+55,140],[cx+30,200],[cx-30,200]],'#3d3060')}
+  ctx.restore()}
+function nibbler(x,y,s,t){ctx.save();ctx.translate(x,y+Math.sin(t/180+x)*3);ctx.fillStyle='#8d8aa0';ctx.beginPath();for(let i=0;i<18;i++){const a=i/18*Math.PI*2,r=(i%2?22:30)*s;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.fill();eyes(0,-3*s,.55*s,'#fff',t);ctx.restore()}
+function darkness(lit,cx,cy){
+  ctx.fillStyle='rgba(3,2,10,.4)';ctx.fillRect(0,0,W,H);
+  if(lit){const g=ctx.createRadialGradient(cx,cy,20,cx,cy,330);g.addColorStop(0,'rgba(255,230,150,.30)');g.addColorStop(1,'rgba(255,230,150,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  const v=ctx.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,W*.65);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.75)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H)}
+
+function drawRoom(t){
+  poly([[0,0],[W,0],[W,H],[0,H]],'#211c36');poly([[0,400],[W,400],[W,H],[0,H]],'#2c2340');
+  for(let x=0;x<W;x+=60){ctx.fillStyle='rgba(255,255,255,.025)';ctx.fillRect(x,0,30,400)}
+  // window with moon
+  ctx.fillStyle='#132245';ctx.fillRect(620,70,110,100);circ(700,100,18,'#dfe8ff');ctx.strokeStyle='#4a3d66';ctx.lineWidth=6;ctx.strokeRect(620,70,110,100);ctx.beginPath();ctx.moveTo(675,70);ctx.lineTo(675,170);ctx.stroke();
+  // doors
+  for(const[k,sgn]of[['L',1],['R',-1]]){const x0=sgn>0?0:W,x1=sgn>0?150:W-150;
+    poly([[x0+sgn*20,60],[x1,110],[x1,420],[x0+sgn*20,470]],'#3a3052');poly([[x0+sgn*34,82],[x1-sgn*14,124],[x1-sgn*14,412],[x0+sgn*34,452]],'#050409');
+    if(S[k].st===2&&Math.sin(t/300)>.3)eyes(x1-sgn*50,230,.5,k==='L'?'#ff5a5a':'#ffe14d',t)}
+  // closet
+  const gap=8+S.C.st*16;poly([[360,90],[600,90],[600,380],[360,380]],'#3b2a22');
+  ctx.fillStyle='#050409';ctx.fillRect(480-gap/2,100,gap,272);
+  ctx.fillStyle='#5a4030';ctx.fillRect(370,100,110-gap/2,272);ctx.fillRect(480+gap/2,100,110-gap/2,272);
+  circ(470-gap/2,240,5,'#e3b33c');circ(490+gap/2,240,5,'#e3b33c');
+  if(S.C.st>=1)eyes(480,180,.45,'#b8ff6a',t);
+  // bed
+  poly([[230,430],[730,430],[780,H],[180,H]],'#5a3b2b');poly([[250,440],[710,440],[750,H],[210,H]],'#33509c');
+  for(let i=0;i<6;i++){ctx.fillStyle='rgba(255,255,255,.06)';ctx.fillRect(260+i*80,450,40,90)}
+  for(let i=0;i<S.B.n;i++)nibbler(330+i*120,480,.6,t);
+  darkness(false);
+}
+function drawDoor(k,t,lit){
+  ctx.save();if(k==='R'){ctx.translate(W,0);ctx.scale(-1,1)}
+  poly([[0,0],[W,0],[W,H],[0,H]],'#1d1830');
+  poly([[230,20],[730,20],[730,H],[230,H]],'#3a3052');
+  const hx=[270,690],far=[[430,200],[530,200],[530,320],[430,320]];
+  poly([[270,40],[690,40],[690,H],[270,H]],'#08070f');
+  poly([[270,40],[430,200],[430,320],[270,H]],'#120f1e');poly([[690,40],[530,200],[530,320],[690,H]],'#100d1b');
+  poly([[270,H],[430,320],[530,320],[690,H]],'#17121f');poly(far,'#030208');
+  ctx.restore();
+  const c=S[k];
+  if(lit){ctx.fillStyle='rgba(255,226,140,.12)';poly([[300,H],[440,230],[520,230],[660,H]],'rgba(255,226,140,.16)')}
+  if(c.st===1){if(lit)(k==='L'?rattle:mopsy)(480,330,.42,t);else if(Math.sin(t/500)>.6)eyes(480,250,.35,k==='L'?'#ff5a5a':'#ffe14d',t)}
+  // door leaf
+  ctx.save();if(k==='R'){ctx.translate(W,0);ctx.scale(-1,1)}
+  poly([[690,40],[760,20],[760,H],[690,H]],'#5a4030');ctx.restore();
+  darkness(lit,480,300);
+}
+function drawCloset(t,lit){
+  poly([[0,0],[W,0],[W,H],[0,H]],'#211c36');
+  const gap=20+S.C.st*70;
+  ctx.fillStyle='#030208';ctx.fillRect(250,30,460,510);
+  coat(S.C.st,t,lit);
+  ctx.fillStyle='#5a4030';ctx.fillRect(250,30,230-gap/2,510);ctx.fillRect(480+gap/2,30,230-gap/2,510);
+  ctx.strokeStyle='#3b2a22';ctx.lineWidth=6;ctx.strokeRect(270,60,190-gap/2,200);ctx.strokeRect(500+gap/2,60,190-gap/2,200);
+  circ(460-gap/2,300,9,'#e3b33c');circ(500+gap/2,300,9,'#e3b33c');
+  darkness(lit,480,260);
+  if(S.C.st===0){ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='600 22px Fredoka';ctx.textAlign='center';ctx.fillText('The closet is quiet.',480,515)}
+}
+function drawBed(t,lit){
+  poly([[0,0],[W,0],[W,H],[0,H]],'#1a1530');
+  poly([[120,120],[840,120],[930,H],[30,H]],'#5a3b2b');poly([[150,140],[810,140],[890,H],[70,H]],'#33509c');
+  for(let i=0;i<8;i++)poly([[170+i*82,150],[205+i*82,150],[230+i*95,H],[190+i*95,H]],'rgba(255,255,255,.05)');
+  ctx.fillStyle='#e9e4f5';ctx.beginPath();ctx.ellipse(480,170,150,38,0,0,7);ctx.fill();
+  const pos=[[300,330],[620,300],[460,430],[700,450]];
+  for(let i=0;i<S.B.n;i++){if(lit||Math.sin(t/400+i)>.2)nibbler(pos[i][0],pos[i][1],1.3,t)}
+  darkness(lit,480,340);
+}
+function draw(t){
+  ctx.setTransform(scale,0,0,scale,0,0);
+  const sh=S&&S.shake>0?S.shake*14:0;ctx.translate((Math.random()-.5)*sh,(Math.random()-.5)*sh);
+  const lit=input.flash&&S.bat>0&&S.view!=='room';
+  if(S.mode==='dead'&&S.killer){poly([[-20,-20],[W+20,-20],[W+20,H+20],[-20,H+20]],'#2a0610');
+    const k=S.killer,z=1+Math.min(1,S.shake);
+    if(k==='L')rattle(480,H+40,1.7*z,t);else if(k==='R')mopsy(480,H+80,1.5*z,t);else if(k==='C'){ctx.save();ctx.translate(480,270);ctx.scale(1.6,1.6);ctx.translate(-480,-270);coat(3,t,true);ctx.restore()}else nibbler(480,300,5*z,t);
+    return}
+  if(S.view==='room')drawRoom(t);else if(S.view==='C')drawCloset(t,lit);else if(S.view==='B')drawBed(t,lit);else drawDoor(S.view,t,lit);
+  if(S.listenT>0){ctx.strokeStyle='#9fc3ff';ctx.lineWidth=8;ctx.beginPath();ctx.arc(W/2,H/2,40,-Math.PI/2,-Math.PI/2+Math.PI*2*S.listenT/1.1);ctx.stroke();
+    ctx.fillStyle='#9fc3ff';ctx.font='600 20px Fredoka';ctx.textAlign='center';ctx.fillText('Listening…',W/2,H/2+75)}
+}
+
+// ---------- controls ----------
+const VIEWS={room:'Bedroom',L:'Left door',R:'Right door',C:'Closet',B:'Bed'};
+function go(v){if(S.mode!=='play')return;S.view=v;input.flash=input.listen=false;S.listenT=0;renderCtrl();
+  if(v==='C'&&S.C.st>0)closetQuiz()}
+function renderCtrl(){
+  const el=$('ctrl');
+  if(!S||S.mode==='menu'){el.innerHTML='';return}
+  if(S.view==='room')el.innerHTML='<button data-v="L">◀ Left door</button><button data-v="C">▲ Closet</button><button data-v="B">▼ Bed</button><button data-v="R">Right door ▶</button>';
+  else{let h='<button data-v="room">✕ Back</button>';
+    if(S.view==='L'||S.view==='R')h+='<button class="hold listen" data-h="listen">Hold: Listen</button>';
+    if(S.view!=='C')h+='<button class="hold" data-h="flash">Hold: Torch</button>';
+    el.innerHTML=h}
+  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+  el.querySelectorAll('[data-h]').forEach(b=>{const k=b.dataset.h;
+    b.addEventListener('pointerdown',e=>{e.preventDefault();setHold(k,true)});
+    ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>setHold(k,false)))});
+}
+function setHold(k,v){if(S.mode!=='play')v=false;if(k==='listen'&&!(S.view==='L'||S.view==='R'))v=false;if(k==='flash'&&(S.view==='room'||S.view==='C'))v=false;
+  input[k]=v;if(v&&k==='flash'){input.listen=false}if(v&&k==='listen'){input.flash=false}syncHold()}
+function syncHold(){document.querySelectorAll('#ctrl [data-h]').forEach(b=>b.classList.toggle('on',!!input[b.dataset.h]))}
+function hud(){$('clock').textContent=clockText();$('nightN').textContent=S.night;$('hearts').textContent='♥'.repeat(Math.max(0,S.hearts))+'♡'.repeat(3-Math.max(0,S.hearts));$('bat').style.width=Math.round(S.bat*38)+'px';$('bat').style.background=S.bat<.25?'var(--red)':'var(--torch)'}
+function menu(){S=S||fresh(1);S.mode='menu';$('end').hidden=true;$('quiz').hidden=true;$('menu').hidden=false;renderCtrl();
+  $('nights').innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}" class="${n>best?'lock':''}" ${n>best?'disabled':''}>Night ${n}</button>`).join('');
+  $('nights').querySelectorAll('button').forEach(b=>b.onclick=()=>startNight(+b.dataset.n))}
+function startNight(n){S=fresh(n);$('menu').hidden=true;$('end').hidden=true;$('quiz').hidden=true;renderCtrl();hud();tone(220,.4,'triangle',.05);sub('Night '+n+'. Survive until 6 AM.',2.6);try{speechSynthesis.getVoices()}catch(e){}}
+$('menuBtn').onclick=menu;$('replay').onclick=()=>{if(S.q&&S.q.say)whisper(S.q.say)};
+
+const KV={KeyA:'L',ArrowLeft:'L',KeyD:'R',ArrowRight:'R',KeyW:'C',ArrowUp:'C',KeyS:'B',ArrowDown:'B',KeyX:'room',Escape:'room',Backspace:'room'};
+addEventListener('keydown',e=>{
+  if(S.mode==='quiz'){if(/^Digit[1-4]$/.test(e.code))answer(+e.code[5]-1);if(e.code==='KeyR'&&S.q&&S.q.say)whisper(S.q.say);return}
+  if(S.mode!=='play')return;
+  if(KV[e.code]){e.preventDefault();const v=KV[e.code];if(v==='room'||S.view==='room')go(v);else if(S.view!==v&&v!=='C'&&v!=='B')go(v)}
+  if(e.code==='KeyF'||e.code==='Space'){e.preventDefault();setHold('flash',true)}
+  if(e.code==='KeyE'){e.preventDefault();setHold('listen',true)}
+});
+addEventListener('keyup',e=>{if(e.code==='KeyF'||e.code==='Space')setHold('flash',false);if(e.code==='KeyE')setHold('listen',false)});
+addEventListener('blur',()=>{input.flash=input.listen=false});
+
+function resize(){const w=stage.clientWidth,h=stage.clientHeight,cw=Math.max(200,Math.min(w,h*16/9)),ch=cw*9/16,d=window.devicePixelRatio||1;
+  cv.style.width=cw+'px';cv.style.height=ch+'px';cv.width=Math.round(cw*d);cv.height=Math.round(ch*d);scale=cv.width/W}
+const ro=new ResizeObserver(resize);ro.observe(stage);
+
+function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  if(S.mode==='play')update(dt);
+  if(S.mode==='quiz'&&S.q&&!S.q.done){S.q.left-=dt;$('qTime').style.width=Math.max(0,S.q.left/S.q.time*100)+'%';if(S.q.left<=0)answer(-1)}
+  if(S.shake>0)S.shake=Math.max(0,S.shake-dt);
+  if(subT>0){subT-=dt;if(subT<=0)$('sub').style.opacity=0}
+  draw(ts);requestAnimationFrame(frame)}
+
+function start(d){if(d&&d.best)best=Math.max(best,d.best);S=fresh(1);S.mode='menu';S.C.st=1;S.B.n=2;S.L.st=2;resize();menu();requestAnimationFrame(frame)}
+window.claude?.hot?.snapshot?.(()=>({best}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
