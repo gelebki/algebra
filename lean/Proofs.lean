@@ -19,3 +19,4 @@ import Proofs.Hua
 import Proofs.Minor
 import Proofs.Major
 import Proofs.SingularIntegral
+import Proofs.CompleteSums
