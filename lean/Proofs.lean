@@ -23,3 +23,4 @@ import Proofs.CompleteSums
 import Proofs.DivisorBound
 import Proofs.Transition
 import Proofs.Arcs
+import Proofs.Decomp
