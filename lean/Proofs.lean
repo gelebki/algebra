@@ -25,3 +25,4 @@ import Proofs.Transition
 import Proofs.Arcs
 import Proofs.Decomp
 import Proofs.MainTerm
+import Proofs.LocalDensity
