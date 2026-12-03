@@ -26,3 +26,4 @@ import Proofs.Arcs
 import Proofs.Decomp
 import Proofs.MainTerm
 import Proofs.LocalDensity
+import Proofs.SeriesVariance
