@@ -27,3 +27,4 @@ import Proofs.Decomp
 import Proofs.MainTerm
 import Proofs.LocalDensity
 import Proofs.SeriesVariance
+import Proofs.TailBound
