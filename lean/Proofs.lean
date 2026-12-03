@@ -30,3 +30,4 @@ import Proofs.SeriesVariance
 import Proofs.TailBound
 import Proofs.SeriesMost
 import Proofs.Multiplicative
+import Proofs.Factor
