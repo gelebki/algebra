@@ -31,3 +31,4 @@ import Proofs.TailBound
 import Proofs.SeriesMost
 import Proofs.Multiplicative
 import Proofs.Factor
+import Proofs.Factorize
