@@ -35,3 +35,8 @@ import Proofs.Factorize
 import Proofs.LocalLower
 import Proofs.SeriesMost2
 import Proofs.Assembly
+import Proofs.Assembly2
+import Proofs.Assembly3
+import Proofs.Assembly4
+import Proofs.Assembly5
+import Proofs.Assembly6
