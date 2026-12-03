@@ -42,3 +42,4 @@ import Proofs.Assembly5
 import Proofs.Assembly6
 import Proofs.Assembly5b
 import Proofs.AlmostFive
+import Proofs.ManyFour
