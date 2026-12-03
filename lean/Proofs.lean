@@ -29,3 +29,4 @@ import Proofs.LocalDensity
 import Proofs.SeriesVariance
 import Proofs.TailBound
 import Proofs.SeriesMost
+import Proofs.Multiplicative
