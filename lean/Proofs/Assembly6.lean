@@ -1,6 +1,8 @@
-import Proofs.Assembly5
+import Proofs.Assembly5b
 
 /-! # Assembly, step 6: few zeros of `r₅` in the window `[20t¹⁴⁴, 280t¹⁴⁴)` -/
+
+set_option linter.mathlibStandardSet false
 
 namespace Weyl
 

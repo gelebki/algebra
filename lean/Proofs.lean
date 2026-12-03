@@ -40,3 +40,5 @@ import Proofs.Assembly3
 import Proofs.Assembly4
 import Proofs.Assembly5
 import Proofs.Assembly6
+import Proofs.Assembly5b
+import Proofs.AlmostFive
