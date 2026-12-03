@@ -17,3 +17,4 @@ import Proofs.AlmostSeven
 import Proofs.Weyl
 import Proofs.Hua
 import Proofs.Minor
+import Proofs.Major
