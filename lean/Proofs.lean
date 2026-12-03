@@ -14,3 +14,4 @@ import Proofs.WatsonEight
 import Proofs.PollockFamilies
 import Proofs.LocalFour
 import Proofs.AlmostSeven
+import Proofs.Weyl
