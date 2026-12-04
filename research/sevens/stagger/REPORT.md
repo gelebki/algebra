@@ -1,5 +1,11 @@
 # Staggered pair centres: what they give, what blocks them
 
+> **Correction (round 2, see REPORT2.md §3).** The sieve requirement stated in §2.2 and §5 is too weak.
+> Iwaniec's semilinear sieve with the mod-4 parity device needs information at modulus ≍ K^{1/2}:
+> either level K^{1/2+η}, or level K^{1/2−η} *together with* a Brun–Titchmarsh-type upper bound at moduli K^{1/2±η}
+> (to control survivors with two prime factors ≡ 3 (mod 4) near √K). REPORT2.md also gives the corrected local
+> factor at p | r+δ (ν_p(n)/p, e.g. 3/7), and a level K^{1/4} result for a free-third-centre variant.
+
 **Status labels.**
 
 | Label | Meaning |
