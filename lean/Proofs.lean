@@ -59,3 +59,5 @@ import Proofs.LocalLower4
 import Proofs.SeriesMost4
 import Proofs.FourMajorant
 import Proofs.FourError
+import Proofs.StationaryPhase
+import Proofs.PointwiseS
