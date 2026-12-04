@@ -82,4 +82,4 @@ The divisor-bound losses D^{O(1)} must stay below t^{0.33}. Use divisor_bound wi
   - q|S|⁴ ≤ 8τ(q)⁴q^{−1/3}.
 - **Main term.** FourMain / FourSingular / FourMainE / FourMainS give r4 = Rw4 + Ew4, Rw4 ≈ SS4·J4w, and J4w ≥ c·t⁶.
 - **Window lemma.** FourWindow (`window_bad`).
-- **Remaining.** The parameter instantiation and asymptotics (window_four), and the density theorem (almost_all_four).
+- **Done.** FourParams, FourAsymp, FourErrFinal, FourWinFinal and AlmostFour give `Tetrahedral.almost_all_four`.
