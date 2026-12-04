@@ -69,3 +69,4 @@ import Proofs.FourSingular
 import Proofs.FourMainE
 import Proofs.FourMainS
 import Proofs.FourExplicit
+import Proofs.FourWindow
