@@ -61,3 +61,5 @@ import Proofs.FourMajorant
 import Proofs.FourError
 import Proofs.StationaryPhase
 import Proofs.PointwiseS
+import Proofs.NumSums
+import Proofs.FourBounds
