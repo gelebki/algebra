@@ -1,6 +1,7 @@
 import Proofs.BlockCert
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
 
 /-!
 # Staggered pair centres: a seven-term reduction
@@ -102,3 +103,36 @@ end Tetrahedral
 
 #print axioms Tetrahedral.seven_of_stagger_plus
 #print axioms Tetrahedral.seven_of_stagger_minus
+
+namespace Tetrahedral
+
+open Simplex
+
+/-- **Three free terms.** `n = Q(u) + Q(v) + Q(w) + 4Q(r) + r(x²+y²)` with `x, y ≤ r` (and arbitrary
+`u, v, w ≥ 0`, no parity condition) is a sum of at most seven tetrahedral numbers. -/
+theorem seven_of_three_free (n r u v w x y : ℕ) (hx : x ≤ r) (hy : y ≤ r)
+    (hn : n = (u + 1).choose 3 + (v + 1).choose 3 + (w + 1).choose 3 + 4 * (r + 1).choose 3
+      + r * (x ^ 2 + y ^ 2)) : SumOfAtMost 3 7 n := by
+  have px := pair_choose r x hx
+  have py := pair_choose r y hy
+  have hsum : n = ((u + 1).choose 3 + (v + 1).choose 3 + (w + 1).choose 3)
+      + ((r + x + 1).choose 3 + (r - x + 1).choose 3)
+      + ((r + y + 1).choose 3 + (r - y + 1).choose 3) := by
+    rw [px, py, hn]; ring
+  rw [hsum]
+  have two : ∀ a b : ℕ, SumOfAtMost 3 2 (a.choose 3 + b.choose 3) :=
+    fun a b => SumOfAtMost.add'' (one_choose a) (one_choose b)
+  have three : SumOfAtMost 3 3 ((u + 1).choose 3 + (v + 1).choose 3 + (w + 1).choose 3) :=
+    SumOfAtMost.add'' (two _ _) (one_choose _)
+  exact SumOfAtMost.add'' (SumOfAtMost.add'' three (two _ _)) (two _ _)
+
+/-- The free-centre form is the special case `u = c + z`, `v = c − z` (`z ≤ c`). -/
+theorem seven_of_centres' (n r c w x y z : ℕ) (hx : x ≤ r) (hy : y ≤ r) (hz : z ≤ c)
+    (hn : n = (w + 1).choose 3 + 4 * (r + 1).choose 3 + 2 * (c + 1).choose 3
+      + r * (x ^ 2 + y ^ 2) + c * z ^ 2) : SumOfAtMost 3 7 n :=
+  seven_of_three_free n r (c + z) (c - z) w x y hx hy (by have pz := pair_choose c z hz; rw [hn]; linarith)
+
+end Tetrahedral
+
+#print axioms Tetrahedral.seven_of_three_free
+#print axioms Tetrahedral.seven_of_centres'
