@@ -78,3 +78,4 @@ import Proofs.AlmostFour
 import Proofs.SevenRange
 import Proofs.FourPower
 import Proofs.Stagger
+import Proofs.BoundedSquares
