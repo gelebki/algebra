@@ -53,3 +53,7 @@ import Proofs.KusminLandau
 import Proofs.TwistedWeyl
 import Proofs.Approx
 import Proofs.MixedMoment
+import Proofs.Mordell8
+import Proofs.LocalDensity4
+import Proofs.LocalLower4
+import Proofs.SeriesMost4
