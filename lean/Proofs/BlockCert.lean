@@ -208,4 +208,42 @@ lemma liftOK_auto (base : ℕ) (js : List ℕ) : liftOK base (autoTerms base js)
 /-- All indices `0` and `3 … 1999` (the tetrahedral numbers `C(j,3)`, plus `0`). -/
 def allJ : List ℕ := (List.range 2000).filter (fun j => j = 0 ∨ 3 ≤ j)
 
+/-! ### Binary-tree tables (logarithmic lookup) -/
+
+/-- A binary tree of masks; `get` reads index bits from the least significant end. -/
+inductive BT where
+  | leaf (m : ℕ)
+  | node (l r : BT)
+
+def BT.get : BT → ℕ → ℕ
+  | .leaf m, k => if k = 0 then m else 0
+  | .node l r, k => if k % 2 = 0 then l.get (k / 2) else r.get (k / 2)
+
+/-- Every entry of `t` at position `k` is certified at block `c + st·k`. -/
+def BT.Good (s : ℕ) (t : BT) (c st : ℕ) : Prop := ∀ k, Cert s ((c + st * k) * BW) (t.get k)
+
+lemma BT.good_leaf {s m c st : ℕ} (h : Cert s (c * BW) m) : BT.Good s (.leaf m) c st := by
+  intro k
+  simp only [BT.get]
+  split_ifs with hk
+  · subst hk; simpa using h
+  · exact cert_zero _ _
+
+lemma BT.good_node {s c st : ℕ} {l r : BT} (hl : BT.Good s l c (2 * st))
+    (hr : BT.Good s r (c + st) (2 * st)) : BT.Good s (.node l r) c st := by
+  intro k
+  simp only [BT.get]
+  split_ifs with hk
+  · obtain ⟨q, rfl⟩ : ∃ q, k = 2 * q := ⟨k / 2, by omega⟩
+    rw [show 2 * q / 2 = q by omega]
+    have := hl q
+    rwa [show c + 2 * st * q = c + st * (2 * q) by ring] at this
+  · obtain ⟨q, rfl⟩ : ∃ q, k = 2 * q + 1 := ⟨k / 2, by omega⟩
+    rw [show (2 * q + 1) / 2 = q by omega]
+    have := hr q
+    rwa [show c + st + 2 * st * q = c + st * (2 * q + 1) by ring] at this
+
+lemma BT.cert_get {s : ℕ} {t : BT} (h : BT.Good s t 0 1) (k : ℕ) : Cert s (k * BW) (t.get k) := by
+  have := h k; simpa using this
+
 end Tetrahedral
