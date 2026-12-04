@@ -6,7 +6,7 @@
 
 For every ε > 0, **E₄(X) ≪_ε X^{1 − 2/375 + ε}**. The constants are effective (computable, astronomically large).
 
-**Closest prior results.** See §6 (literature audit). Classical: almost all n are sums of five values of an integer-valued cubic (Hua's method).
+**Closest prior results.** For cubic polynomial summands, Hua's lemma gives E₅ ≪ N^{1−δ} (folklore), and Hua proved G₃(f) ≤ 8. Brady (2016, Thm 1) proves every large n is a sum of 7 tetrahedral numbers. For four tetrahedral numbers the only candidate is a 1940 "almost all" result of Hua, cited by Salzer–Levine (1958) and **not yet consulted**; see §6.
 
 **The idea specific to Q.** For p ∤ 6D(n), with D(n) = n(243n² − 4)(243n² − 16), the affine threefold V_n : Σ_{i≤4}(x_i³ − x_i) = 6n is smooth with a smooth (Fermat) cubic surface at infinity. So Deligne gives |N_p(n) − p³| ≤ 10p^{3/2} + 8p. Two consequences:
 - the singular series is absolutely convergent;
@@ -97,7 +97,21 @@ The proof does **not** control exceptions inside specific translates n − Q(a) 
 
 ## 6. Literature
 
-(pending sub-agent audit; see priority_E4.md)
+Verdict of the audit (`priority_E4.md`): **no readable published theorem implies E₄ ≪ X^{1−δ} for Q, or even E₄ = o(X).**
+
+| Source | What it gives for Q |
+|---|---|
+| Kawada–Wooley (arXiv 1001.2495), Thms 1.1/7.1 | Bootstrap E_s → E_{s+1} only. Condition (7.2) fails for B = {Q(x)}, A = three-term sums. Thm 1.3 is for subsets of cubes |
+| Kawada–Wooley (arXiv 1004.2670) | Pure k-th powers only |
+| Brady (arXiv 1509.04316), Thm 1 | 7 for large n; no almost-all statement |
+| Ford, JLMS 61 (2000) | Abstract only, not read; no s = 4 exceptional-set statement found |
+| Recent arXiv tetrahedral papers (Basak et al. 2608.08019; Dong–Nguyen–Zaharescu 2608.03309, Remark 2.6) | No almost-all result for tetrahedral numbers |
+
+**Caveat.** Salzer–Levine, Math. Comp. 12 (1958) 141–144, attribute to Hua (their refs [15], [16], probably J. Indian Math. Soc. 4 (1940) and/or C. R. Acad. Sci. 210 (1940)) the result that "almost all" positive integers are expressible, most likely as sums of four tetrahedral numbers. Those sources were unreachable. Until they are read:
+- **E₄ = o(X) should not be claimed as new.**
+- Whether Hua had a power saving is unknown. A Davenport-1939-type argument could give one; Hua's 1940 tools (no Deligne, no pointwise bound for the singular series) make a uniform lower bound for it unlikely, but this is inference.
+- Suggested wording: *"No explicit power-saving bound for E₄ for tetrahedral numbers is known to us; Salzer–Levine (1958) attribute an almost-all result to Hua, which we could not consult."*
+
 
 ## Question for the professor
 
