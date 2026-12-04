@@ -57,3 +57,5 @@ import Proofs.Mordell8
 import Proofs.LocalDensity4
 import Proofs.LocalLower4
 import Proofs.SeriesMost4
+import Proofs.FourMajorant
+import Proofs.FourError
