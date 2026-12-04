@@ -76,3 +76,4 @@ import Proofs.FourErrFinal
 import Proofs.FourWinFinal
 import Proofs.AlmostFour
 import Proofs.SevenRange
+import Proofs.FourPower
