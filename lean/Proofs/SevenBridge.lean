@@ -20,7 +20,7 @@ import Proofs.Cert4.Four_full
 
 namespace Tetrahedral
 
-open Simplex
+open Simplex Weyl
 
 theorem four_upto_B (n : ℕ) (h1 : 343868 ≤ n) (h2 : n ≤ 248019763) : SumOfAtMost 3 4 n := by
   rcases Nat.lt_or_ge n 2000001 with h | h
@@ -77,8 +77,8 @@ lemma window_of_cubes (n m : ℕ) (h4 : 4 * n ≤ (2 * m + 1) ^ 3) (h113 : 113 *
   rw [show m + 1 + 1 = m + 2 by ring] at t2
   constructor
   · set k : ℕ := 2 * (2 * m + 1) / 3
-    have hk : 3 * k ≤ 2 * (2 * m + 1) := Nat.mul_div_le _ 3 |>.trans' (by omega) |> fun h => by
-      have := Nat.div_mul_le_self (2 * (2 * m + 1)) 3; simp only [k]; linarith
+    have hk : 3 * k ≤ 2 * (2 * m + 1) := by
+      have := Nat.div_mul_le_self (2 * (2 * m + 1)) 3; simp only [k]; omega
     have h6 := six_Q (k : ℤ)
     have hk3 : (27 : ℤ) * (k : ℤ) ^ 3 ≤ 8 * (2 * m + 1 : ℤ) ^ 3 := by
       have : (3 * (k : ℤ)) ≤ 2 * (2 * m + 1) := by exact_mod_cast hk

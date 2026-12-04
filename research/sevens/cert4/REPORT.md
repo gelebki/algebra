@@ -78,3 +78,17 @@ Extension constants: a = 22257, 1917205, 1532648420, reaching
 - 1837838050819 (five terms),
 - 1174505589742629639 (six terms),
 - 600034713267865034226469569 (seven terms).
+
+## Assembly (lean/Proofs/SevenBridge.lean): compiled
+
+- `Tetrahedral.four_upto_B : ∀ n, 343868 ≤ n → n ≤ 248019763 → SumOfAtMost 3 4 n`
+  - combines the existing `four_base` with `four_full`.
+- **`Tetrahedral.seven_below_6e26 : ∀ n, n < 6 * 10 ^ 26 → SumOfAtMost 3 7 n`**
+  - unconditional; axioms `[propext, Classical.choice, Quot.sound]`.
+- **`Tetrahedral.seven_all_of_splitPrime : SplitPrimeHyp → ∀ n, SumOfAtMost 3 7 n`**
+  - axioms `[propext, Classical.choice, Quot.sound]`.
+  - `SplitPrimeHyp`: for every n ≥ 6·10²⁶ that is not a single tetrahedral number, there is a prime p = 2m+1 ≥ 5 with `4n ≤ p³`, `113p³ ≤ 648n`, and three distinct roots of x³ − x ≡ 6n (mod p).
+  - That GRH implies `SplitPrimeHyp` is a **paper** result (research/sevens/grh/grh_bridge.md, via Grenié–Molteni Thm 1.1); it is not formalised.
+- **Measured cost:** SevenBridge took 6.7 s with a **peak RSS of 4362 MB**. The cause is the full-Mathlib import floor (≈ 3.9 GB) of `SevenRange`/`VietaSeven`; the file does no heavy checking. All certificate checking stayed ≤ 2026 MB. The `SevenRange` base bitmask (2·10⁶, inherited) also sits on the Mathlib floor.
+  - Fix if needed: move `extend`, `four_base` and `seven_of_prime` onto light imports.
+- **Build requirement.** SevenBridge depends on the generated (uncommitted) `lean/Proofs/Cert4/` files: run `python3 research/sevens/cert4/emit_full.py`, then `build_full.sh`. It is therefore not imported by `Proofs.lean`.
