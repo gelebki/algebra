@@ -63,3 +63,4 @@ import Proofs.StationaryPhase
 import Proofs.PointwiseS
 import Proofs.NumSums
 import Proofs.FourBounds
+import Proofs.FourMinor
