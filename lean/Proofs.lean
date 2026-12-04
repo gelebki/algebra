@@ -45,3 +45,4 @@ import Proofs.AlmostFive
 import Proofs.ManyFour
 import Proofs.SevensLocal
 import Proofs.Sevens
+import Proofs.VietaSeven
