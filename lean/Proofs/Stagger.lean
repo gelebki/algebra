@@ -136,3 +136,41 @@ end Tetrahedral
 
 #print axioms Tetrahedral.seven_of_three_free
 #print axioms Tetrahedral.seven_of_centres'
+
+namespace Tetrahedral
+
+open Simplex
+
+/-- **Three arbitrary centres** (the coupled-centre / ternary-form construction):
+`n = Q(w) + 2Q(A) + 2Q(B) + 2Q(C) + A x² + B y² + C z²` with `x ≤ A, y ≤ B, z ≤ C`
+is a sum of at most seven tetrahedral numbers (`Q(t) = C(t+1,3)`). With `A, B, C = c₁jH, c₂jH, c₃jH`
+this is `n = Q(w) + C₀ + jH·(c₁x² + c₂y² + c₃z²)`. -/
+theorem seven_of_three_centres (n A B C w x y z : ℕ) (hx : x ≤ A) (hy : y ≤ B) (hz : z ≤ C)
+    (hn : n = (w + 1).choose 3 + 2 * (A + 1).choose 3 + 2 * (B + 1).choose 3 + 2 * (C + 1).choose 3
+      + A * x ^ 2 + B * y ^ 2 + C * z ^ 2) : SumOfAtMost 3 7 n := by
+  have px := pair_choose A x hx
+  have py := pair_choose B y hy
+  have pz := pair_choose C z hz
+  have hsum : n = (w + 1).choose 3 + ((A + x + 1).choose 3 + (A - x + 1).choose 3)
+      + ((B + y + 1).choose 3 + (B - y + 1).choose 3)
+      + ((C + z + 1).choose 3 + (C - z + 1).choose 3) := by
+    rw [px, py, pz, hn]; ring
+  rw [hsum]
+  have two : ∀ a b : ℕ, SumOfAtMost 3 2 (a.choose 3 + b.choose 3) :=
+    fun a b => SumOfAtMost.add'' (one_choose a) (one_choose b)
+  exact SumOfAtMost.add'' (SumOfAtMost.add'' (SumOfAtMost.add'' (one_choose _) (two _ _))
+    (two _ _)) (two _ _)
+
+/-- Dyadic root uniqueness: `Q(2s) − Q(2t) = (s − t)(4(s²+st+t²) − 1)/3`, with an odd second factor. -/
+lemma Q_even_diff (s t : ℤ) :
+    ((2 * s) ^ 3 - 2 * s) - ((2 * t) ^ 3 - 2 * t) = 2 * (s - t) * (4 * (s ^ 2 + s * t + t ^ 2) - 1) := by
+  ring
+
+/-- Comb step: `6(Q(w+2h) − Q(w)) = 2h(3w² + 6wh + 4h² − 1)`; for even `w` the bracket is odd. -/
+lemma Q_comb_step (w h : ℤ) :
+    ((w + 2 * h) ^ 3 - (w + 2 * h)) - (w ^ 3 - w) = 2 * h * (3 * w ^ 2 + 6 * w * h + 4 * h ^ 2 - 1) := by
+  ring
+
+end Tetrahedral
+
+#print axioms Tetrahedral.seven_of_three_centres
