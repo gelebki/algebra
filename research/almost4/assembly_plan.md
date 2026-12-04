@@ -72,3 +72,14 @@ If r(n) = 0 and \|SS4\| ≥ c/4, then \|E(n)\| ≥ (c/8)·J(n). Chebyshev then g
 #bad ≤ (t^{41.5+o(1)} + …)/(t^{12}) + #(SS4 small) = o(t³⁰).
 
 The divisor-bound losses D^{O(1)} must stay below t^{0.33}. Use divisor_bound with a large m (about 1000).
+
+## Status (formalised, all with standard axioms only)
+
+- **Error term.** FourMajorant (`sum_Vgen_le`), FourError (`err_pointwise`, `err_total`), FourBounds (g_A majorants, `sum_W4_le`), FourMinor (`fA_minor`) and FourExplicit (`err_explicit`) are all done.
+- **Pointwise complete sums.**
+  - StationaryPhase / PointwiseS: S(q,a) = 0 if 3 | q or 8 | q.
+  - |S(p^k)| ≤ 2p^{−⌊k/2⌋}.
+  - q|S|⁴ ≤ 8τ(q)⁴q^{−1/3}.
+- **Main term.** FourMain / FourSingular / FourMainE / FourMainS give r4 = Rw4 + Ew4, Rw4 ≈ SS4·J4w, and J4w ≥ c·t⁶.
+- **Window lemma.** FourWindow (`window_bad`).
+- **Remaining.** The parameter instantiation and asymptotics (window_four), and the density theorem (almost_all_four).
