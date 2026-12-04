@@ -21,11 +21,11 @@ open Complex Finset
 lemma fA_eq_GQ (a₁ a₂ : ℤ) (α : ℝ) : fA a₁ a₂ α = GQ α a₁ a₂ := rfl
 
 /-- `F(α) = f_A(α)²·f_B(α)²`. -/
-noncomputable def F4 (a₁ a₂ : ℤ) (R : ℕ) (α : ℝ) : ℂ := fA a₁ a₂ α ^ 2 * fQ α R ^ 2
+noncomputable def Fmix (a₁ a₂ : ℤ) (R : ℕ) (α : ℝ) : ℂ := fA a₁ a₂ α ^ 2 * fQ α R ^ 2
 
 /-- The error term. -/
 noncomputable def Ew4 (a₁ a₂ : ℤ) (R N Λ₀ L n : ℕ) : ℂ :=
-  ∑ j ∈ range N, ((1 - wt N Λ₀ L j : ℝ) * F4 a₁ a₂ R ((j : ℝ) / N) / N) * e (-((j : ℝ) / N * n))
+  ∑ j ∈ range N, ((1 - wt N Λ₀ L j : ℝ) * Fmix a₁ a₂ R ((j : ℝ) / N) / N) * e (-((j : ℝ) / N * n))
 
 lemma Ew4_parseval (a₁ a₂ : ℤ) (R N Λ₀ L : ℕ) (hN : 0 < N) :
     ∑ n ∈ range N, ‖Ew4 a₁ a₂ R N Λ₀ L n‖ ^ 2 =
@@ -35,7 +35,7 @@ lemma Ew4_parseval (a₁ a₂ : ℤ) (R N Λ₀ L : ℕ) (hN : 0 < N) :
   rw [parseval N hN (range N) subset_rfl, mul_sum, mul_sum]
   refine sum_congr rfl fun j _ => ?_
   have hNr : (0 : ℝ) < N := by exact_mod_cast hN
-  rw [norm_div, norm_mul, Complex.norm_real, Complex.norm_natCast, Real.norm_eq_abs, F4, norm_mul,
+  rw [norm_div, norm_mul, Complex.norm_real, Complex.norm_natCast, Real.norm_eq_abs, Fmix, norm_mul,
     norm_pow, norm_pow, div_pow, mul_pow, sq_abs]
   field_simp
 

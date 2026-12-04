@@ -64,3 +64,7 @@ import Proofs.PointwiseS
 import Proofs.NumSums
 import Proofs.FourBounds
 import Proofs.FourMinor
+import Proofs.FourMain
+import Proofs.FourSingular
+import Proofs.FourMainE
+import Proofs.FourMainS
