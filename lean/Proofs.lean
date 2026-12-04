@@ -46,3 +46,4 @@ import Proofs.ManyFour
 import Proofs.SevensLocal
 import Proofs.Sevens
 import Proofs.VietaSeven
+import Proofs.Mordell
