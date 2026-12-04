@@ -70,3 +70,8 @@ import Proofs.FourMainE
 import Proofs.FourMainS
 import Proofs.FourExplicit
 import Proofs.FourWindow
+import Proofs.FourParams
+import Proofs.FourAsymp
+import Proofs.FourErrFinal
+import Proofs.FourWinFinal
+import Proofs.AlmostFour
