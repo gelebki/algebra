@@ -1,4 +1,5 @@
 import Mathlib
+import Proofs.SimplexCore
 
 /-!
 # Sums of simplex numbers (rows of the table)
@@ -20,12 +21,7 @@ This file provides:
 
 namespace Simplex
 
-/-- `x` is an entry of row `k`: `x = C(j, k)` for some `j ≥ k`. -/
-def IsEntry (k x : ℕ) : Prop := ∃ j, k ≤ j ∧ x = j.choose k
-
-/-- `n` is a sum of at most `s` entries of row `k`. -/
-def SumOfAtMost (k s n : ℕ) : Prop :=
-  ∃ l : List ℕ, l.length ≤ s ∧ (∀ x ∈ l, IsEntry k x) ∧ l.sum = n
+-- `IsEntry` and `SumOfAtMost` are defined in `Proofs.SimplexCore` (light imports).
 
 /-! ### A decision procedure -/
 
