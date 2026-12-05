@@ -82,3 +82,6 @@ import Proofs.BoundedSquares
 import Proofs.ThreeSquares.Legendre
 import Proofs.Form236
 import Proofs.Unconditional
+import Proofs.Uniform.Roots
+import Proofs.Uniform.Residue
+import Proofs.Uniform.Classify
