@@ -143,3 +143,22 @@ lemma tet_congr_odd (w ω b : ℕ) (hw : w % 2 = 1) (ho : ω % 2 = 1)
   linarith
 
 end Tetrahedral
+
+namespace Tetrahedral
+
+/-- `tet w mod 3^r` depends only on `w mod 3^(r+1)`. -/
+lemma tet_congr_three (w ω r : ℕ) (h : (3 : ℤ) ^ (r + 1) ∣ (w : ℤ) - ω) :
+    (3 : ℤ) ^ r ∣ (tet w : ℤ) - tet ω := by
+  obtain ⟨t, ht⟩ := h
+  have h1 := six_mul_tet_int w
+  have h2 := six_mul_tet_int ω
+  have e : 6 * ((tet w : ℤ) - tet ω) = ((w : ℤ) - ω) * ((w : ℤ) ^ 2 + w * ω + (ω : ℤ) ^ 2 - 1) := by
+    linear_combination h1 - h2
+  rw [ht, pow_succ] at e
+  have e2 : 2 * ((tet w : ℤ) - tet ω) = 3 ^ r * (t * ((w : ℤ) ^ 2 + w * ω + (ω : ℤ) ^ 2 - 1)) := by
+    linarith
+  have hc : IsCoprime ((3 : ℤ) ^ r) 2 := by
+    apply IsCoprime.pow_left; exact ⟨1, -1, by norm_num⟩
+  exact hc.dvd_of_dvd_mul_left ⟨_, e2⟩
+
+end Tetrahedral
