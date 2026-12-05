@@ -1,0 +1,4 @@
+distinct t^2 mod 256 rows: 44  multiplicities sum 1024
+grid p/4 theta/16, ext144=True: boxes 22400, distinct active sets 4719
+covered: 16271239680 / 23488102400 = 6355953/9175040 ~ 0.692744
+weakest strips: [(173.25, 0.450439453125), (173.5, 0.451873779296875), (172.25, 0.4522705078125), (171.75, 0.453887939453125)]

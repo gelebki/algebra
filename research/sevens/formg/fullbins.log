@@ -1,0 +1,6 @@
+n = 1 (mod 4): p-bins fully covered for every theta: 0 []; best minima [(0.876, 127.75), (0.876, 127.5), (0.8711, 127.25), (0.8711, 127.0), (0.8711, 126.75)]
+n = 3 (mod 4): p-bins fully covered for every theta: 0 []; best minima [(0.876, 127.75), (0.876, 127.5), (0.8711, 127.25), (0.8711, 127.0), (0.8711, 126.75)]
+n = 0 (mod 4): p-bins fully covered for every theta: 0 []; best minima [(0.8672, 53.0), (0.8672, 52.75), (0.8672, 52.5), (0.8633, 127.75), (0.8633, 127.5)]
+n = 2 (mod 4): p-bins fully covered for every theta: 0 []; best minima [(0.8525, 346.25), (0.8457, 52.5), (0.8428, 346.0), (0.8428, 345.75), (0.8428, 345.5)]
+
+[exited with code 0]
