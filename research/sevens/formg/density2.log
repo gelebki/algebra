@@ -1,0 +1,5 @@
+menu: dyadic d in [-2,2], 22 frames; boxes 22400
+covered residue-box pairs: 16126841088 / 23488102400  =  62995473/91750400  ~ 0.686596
+  per n:  covered >= num * (D/16) g^2 / 2^20  =  (num/den) * 350 g^3
+weakest p-strips: [(173.25, 0.4478), (173.5, 0.4492), (172.25, 0.4496), (171.75, 0.4512), (173.0, 0.4519), (170.5, 0.4524)]
+finite-g check at i=16: 1000 actual (t,S) in random boxes; model vs exact disagreements: 0

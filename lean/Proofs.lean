@@ -101,3 +101,4 @@ import Proofs.Uniform.FormG
 import Proofs.Uniform.DyadicSelect
 import Proofs.Uniform.Centres
 import Proofs.Uniform.Smooth
+import Proofs.Uniform.BandCount

@@ -1,0 +1,4 @@
+menu: dyadic d in [-2,2], 23 frames (+ (1,4,4) cap-3 extension); boxes 22400
+covered residue-box pairs: 16271239680 / 23488102400  =  6355953/9175040  ~ 0.692744
+  per n:  covered >= num * (D/16) g^2 / 2^20  =  (num/den) * 350 g^3
+weakest p-strips: [(173.25, 0.4504), (173.5, 0.4519), (172.25, 0.4523), (171.75, 0.4539), (173.0, 0.4546), (170.5, 0.4551)]

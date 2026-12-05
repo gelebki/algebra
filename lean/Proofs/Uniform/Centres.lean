@@ -199,3 +199,72 @@ theorem seven_regression_225 : SumOfAtMost 3 7 283360964966030604636901030857107
   norm_num at h7 ⊢; exact h7
 
 end Tetrahedral
+
+namespace Tetrahedral
+
+open Simplex
+
+lemma zmod4_one_odd : ∀ a b c : ZMod 4, a ^ 2 + b ^ 2 + c ^ 2 = 1 →
+    ((b = 0 ∨ b = 2) ∧ (c = 0 ∨ c = 2)) ∨ ((a = 0 ∨ a = 2) ∧ (c = 0 ∨ c = 2)) ∨
+    ((a = 0 ∨ a = 2) ∧ (b = 0 ∨ b = 2)) := by decide
+
+/-- **`x² + 4y² + 4z²`, class `0 mod 4`, with the small coordinate first**: `3x² ≤ m`. -/
+theorem rep_144_zero (m : ℕ) (h4 : 4 ∣ m) (hne : ∀ e l : ℕ, m ≠ 4 ^ e * (8 * l + 7)) :
+    ∃ x y z : ℤ, x ^ 2 + 4 * y ^ 2 + 4 * z ^ 2 = m ∧ 3 * x ^ 2 ≤ m := by
+  obtain ⟨a, b, c, h⟩ := ThreeSquares.legendre m hne
+  have hz : (a : ℤ) ^ 2 + (b : ℤ) ^ 2 + (c : ℤ) ^ 2 = m := by exact_mod_cast h
+  obtain ⟨w, hw⟩ := h4
+  have m4 : ((a : ℤ) : ZMod 4) ^ 2 + ((b : ℤ) : ZMod 4) ^ 2 + ((c : ℤ) : ZMod 4) ^ 2 = 0 := by
+    have := congrArg (Int.cast : ℤ → ZMod 4) hz
+    push_cast at this ⊢; rw [this, hw]; push_cast; rw [show (4 : ZMod 4) = 0 from rfl, zero_mul]
+  obtain ⟨ea, eb, ec⟩ := zmod4_even _ _ _ m4
+  obtain ⟨A, hA⟩ := two_dvd_of_zmod4 _ ea
+  obtain ⟨B, hB⟩ := two_dvd_of_zmod4 _ eb
+  obtain ⟨C, hC⟩ := two_dvd_of_zmod4 _ ec
+  -- put the smallest coordinate first
+  by_cases h1 : (a : ℤ) ^ 2 ≤ (b : ℤ) ^ 2 ∧ (a : ℤ) ^ 2 ≤ (c : ℤ) ^ 2
+  · exact ⟨a, B, C, by rw [← hz, hB, hC]; ring, by nlinarith [h1.1, h1.2]⟩
+  · by_cases h2 : (b : ℤ) ^ 2 ≤ (c : ℤ) ^ 2
+    · refine ⟨b, A, C, by rw [← hz, hA, hC]; ring, ?_⟩
+      push_neg at h1
+      by_cases h3 : (a : ℤ) ^ 2 ≤ (b : ℤ) ^ 2
+      · have := h1 h3; nlinarith
+      · nlinarith
+    · refine ⟨c, A, B, by rw [← hz, hA, hB]; ring, ?_⟩
+      push_neg at h1 h2
+      by_cases h3 : (a : ℤ) ^ 2 ≤ (b : ℤ) ^ 2
+      · have := h1 h3; nlinarith
+      · nlinarith
+
+/-- **`x² + 4y² + 4z²`, class `1 mod 4`** (the odd coordinate is `x`). -/
+theorem rep_144_one (m : ℕ) (h1 : m % 4 = 1) (hne : ∀ e l : ℕ, m ≠ 4 ^ e * (8 * l + 7)) :
+    ∃ x y z : ℤ, x ^ 2 + 4 * y ^ 2 + 4 * z ^ 2 = m := by
+  obtain ⟨a, b, c, h⟩ := ThreeSquares.legendre m hne
+  have hz : (a : ℤ) ^ 2 + (b : ℤ) ^ 2 + (c : ℤ) ^ 2 = m := by exact_mod_cast h
+  have m4 : ((a : ℤ) : ZMod 4) ^ 2 + ((b : ℤ) : ZMod 4) ^ 2 + ((c : ℤ) : ZMod 4) ^ 2 = 1 := by
+    have := congrArg (Int.cast : ℤ → ZMod 4) hz
+    push_cast at this ⊢; rw [this]
+    have : (m : ZMod 4) = ((m % 4 : ℕ) : ZMod 4) := (ZMod.natCast_mod m 4).symm
+    rw [this, h1]; rfl
+  rcases zmod4_one_odd _ _ _ m4 with ⟨eb, ec⟩ | ⟨ea, ec⟩ | ⟨ea, eb⟩
+  · obtain ⟨B, hB⟩ := two_dvd_of_zmod4 _ eb; obtain ⟨C, hC⟩ := two_dvd_of_zmod4 _ ec
+    exact ⟨a, B, C, by rw [← hz, hB, hC]; ring⟩
+  · obtain ⟨A, hA⟩ := two_dvd_of_zmod4 _ ea; obtain ⟨C, hC⟩ := two_dvd_of_zmod4 _ ec
+    exact ⟨b, A, C, by rw [← hz, hA, hC]; ring⟩
+  · obtain ⟨A, hA⟩ := two_dvd_of_zmod4 _ ea; obtain ⟨B, hB⟩ := two_dvd_of_zmod4 _ eb
+    exact ⟨c, A, B, by rw [← hz, hA, hB]; ring⟩
+
+/-- **Rule (1,4,4) with the tripled cap.** Centres `H, 4H, 4H`; `3r + 9H = 129H³ + 3Hm`;
+`4 ∣ m`, `m ≤ 3H²`, `m ≠ 4^e(8l+7)`. -/
+theorem six_rule_144 (H m r : ℕ) (hr : 3 * r + 9 * H = 129 * H ^ 3 + 3 * H * m) (hm : m ≤ 3 * H ^ 2)
+    (h4 : 4 ∣ m) (hne : ∀ e l : ℕ, m ≠ 4 ^ e * (8 * l + 7)) : SumOfAtMost 3 6 r := by
+  obtain ⟨X, Y, Z, hXYZ, hX⟩ := rep_144_zero m h4 hne
+  have hmz : (m : ℤ) ≤ 3 * (H : ℤ) ^ 2 := by exact_mod_cast hm
+  refine six_of_centres r H 1 4 4 X Y Z ?_ ?_ ?_ ?_
+  · exact natAbs_le_of_sq' X _ (by push_cast; nlinarith)
+  · exact natAbs_le_of_sq' Y _ (by push_cast; nlinarith [sq_nonneg X, sq_nonneg Z])
+  · exact natAbs_le_of_sq' Z _ (by push_cast; nlinarith [sq_nonneg X, sq_nonneg Y])
+  · have hrz : (3 * r + 9 * H : ℤ) = 129 * H ^ 3 + 3 * H * m := by exact_mod_cast hr
+    push_cast; linear_combination hrz - 3 * (H : ℤ) * hXYZ
+
+end Tetrahedral
