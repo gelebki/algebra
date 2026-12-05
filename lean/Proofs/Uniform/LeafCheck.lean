@@ -1,4 +1,4 @@
-import Mathlib
+import Proofs.Uniform.Classify
 
 /-!
 # Computational leaf checks (mirror of `research/sevens/cover/replay.py`)
@@ -207,5 +207,61 @@ theorem mres_spec (f Sc s : Nat) (U : Int) (om ω : Nat) (m : Int)
     (Int.mod_modEq _ M).mul_right iv
   show m % M = ((((3 ^ f * Sc - X) % M) * iv) % M).toNat
   rw [Int.toNat_of_nonneg (Int.emod_nonneg _ hMpos.ne'), h7, h8, mul_comm iv]
+
+end Tetrahedral.LeafCheck
+
+namespace Tetrahedral.LeafCheck
+
+theorem goodS3_def : ∀ (fuel r s : Nat), goodS3 fuel r s = true → Tetrahedral.defS3 r s = true := by
+  intro fuel
+  induction fuel with
+  | zero => intro r s h; simp [goodS3] at h
+  | succ fuel ih =>
+    intro r s h
+    match s, h with
+    | 0, h => simp [goodS3] at h
+    | 1, h => simp [goodS3] at h
+    | s + 2, h =>
+      simp only [goodS3, show ¬ (s + 2 < 2) by omega, if_false] at h
+      simp only [Tetrahedral.defS3]
+      by_cases h0 : r % 4 = 0
+      · rw [if_pos h0] at h ⊢
+        by_cases hz : r % 2 ^ (s + 2) = 0
+        · rw [if_pos hz] at h; exact absurd h (by simp)
+        · rw [if_neg hz] at h ⊢
+          exact ih _ _ (by simpa using h)
+      · rw [if_neg h0] at h ⊢
+        by_cases h12 : r % 4 = 1 ∨ r % 4 = 2
+        · rw [if_pos h12]
+        · rw [if_neg h12] at h ⊢
+          simp only [Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+          exact ⟨by omega, h.2⟩
+
+theorem good112_def : ∀ (fuel r s : Nat), good112 fuel r s = true → Tetrahedral.def112 r s = true := by
+  intro fuel
+  induction fuel with
+  | zero => intro r s h; simp [good112] at h
+  | succ fuel ih =>
+    intro r s h
+    match s, h with
+    | 0, h => simp [good112] at h
+    | 1, h => simp [good112] at h
+    | s + 2, h =>
+      simp only [good112, show ¬ (s + 2 < 2) by omega, if_false] at h
+      simp only [Tetrahedral.def112]
+      by_cases h0 : r % 4 = 0
+      · rw [if_pos h0] at h ⊢
+        by_cases hz : r % 2 ^ (s + 2) = 0
+        · rw [if_pos hz] at h; exact absurd h (by simp)
+        · rw [if_neg hz] at h ⊢
+          exact ih _ _ (by simpa using h)
+      · rw [if_neg h0] at h ⊢
+        by_cases h13 : r % 4 = 1 ∨ r % 4 = 3
+        · rw [if_pos h13]
+        · rw [if_neg h13] at h ⊢
+          simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+          rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+          · exact Or.inl ⟨by omega, h2⟩
+          · exact Or.inr ⟨by omega, h2⟩
 
 end Tetrahedral.LeafCheck
