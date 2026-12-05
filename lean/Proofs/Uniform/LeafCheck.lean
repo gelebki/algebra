@@ -51,3 +51,50 @@ def residueOK (rule f Sc s : Nat) (U : Int) (om : Nat) (even : Bool) : Bool :=
   ruleRes rule m s
 
 end Tetrahedral.LeafCheck
+
+namespace Tetrahedral.LeafCheck
+
+/-- Upper window test, integers: with `W_hi = (nh + B·2^eF)/2^eF`, `τ₁ = T1/2^eT`, `g = S3/3`,
+`j3 = j³` (an integer), checks `W_hi³/6 ≤ τ₁ − S3·j³/3 − 2^(-40)` after clearing denominators. -/
+def upperOK (nh B eF T1 eT S3 j3 : Nat) : Bool :=
+  decide (((nh + B * 2 ^ eF : Nat) : Int) ^ 3 * 2 ^ eT * 2 ^ 40
+    ≤ ((6 * T1 * 2 ^ 40 : Nat) - (2 * S3 * j3 * 2 ^ (eT + 40) : Nat) - (6 * 2 ^ eT : Nat) : Int) * 2 ^ (3 * eF))
+
+theorem upperOK_sound (nh B eF T1 eT S3 j3 : Nat) (h : upperOK nh B eF T1 eT S3 j3 = true) :
+    (((nh + B * 2 ^ eF : Nat) : ℚ) / 2 ^ eF) ^ 3 / 6 ≤ (T1 : ℚ) / 2 ^ eT - S3 * j3 / 3 := by
+  simp only [upperOK, decide_eq_true_eq] at h
+  have hF : (0 : ℚ) < 2 ^ eF := by positivity
+  have hT : (0 : ℚ) < 2 ^ eT := by positivity
+  have h' : (((nh + B * 2 ^ eF : Nat) : ℚ)) ^ 3 * 2 ^ eT * 2 ^ 40
+      ≤ ((6 * T1 * 2 ^ 40 : ℚ) - 2 * S3 * j3 * 2 ^ (eT + 40) - 6 * 2 ^ eT) * 2 ^ (3 * eF) := by
+    have := (Int.cast_le (R := ℚ)).mpr h
+    push_cast at this ⊢
+    linarith
+  set A : ℚ := ((nh + B * 2 ^ eF : Nat) : ℚ)
+  set P : ℚ := 2 ^ eF
+  set Tq : ℚ := 2 ^ eT
+  have hE : (0 : ℚ) < 2 ^ 40 := by positivity
+  have e1 : (2 : ℚ) ^ (3 * eF) = P ^ 3 := by rw [pow_mul, ← pow_mul, mul_comm, pow_mul]
+  have e2 : (2 : ℚ) ^ (eT + 40) = Tq * 2 ^ 40 := pow_add 2 eT 40
+  rw [e1, e2] at h'
+  have hP3 : 0 < P ^ 3 := by positivity
+  have key : A ^ 3 * (Tq * 2 ^ 40) ≤ (6 * T1 * 2 ^ 40 - 2 * S3 * j3 * (Tq * 2 ^ 40)) * P ^ 3 := by
+    have e3 : (6 * T1 * 2 ^ 40 - 2 * S3 * j3 * (Tq * 2 ^ 40) - 6 * Tq) * P ^ 3
+        = (6 * T1 * 2 ^ 40 - 2 * S3 * j3 * (Tq * 2 ^ 40)) * P ^ 3 - 6 * (Tq * P ^ 3) := by ring
+    have e4 : A ^ 3 * Tq * 2 ^ 40 = A ^ 3 * (Tq * 2 ^ 40) := by ring
+    have hp := mul_pos hT hP3
+    rw [e3, e4] at h'
+    linarith
+  have lhs : (A / P) ^ 3 / 6 = A ^ 3 / (6 * P ^ 3) := by rw [div_pow]; ring
+  have rhs : (T1 : ℚ) / Tq - S3 * j3 / 3
+      = (6 * T1 * 2 ^ 40 - 2 * S3 * j3 * (Tq * 2 ^ 40)) / (6 * (Tq * 2 ^ 40)) := by
+    have : Tq ≠ 0 := hT.ne'
+    field_simp
+    ring
+  rw [lhs, rhs, div_le_div_iff₀ (by positivity) (by positivity)]
+  have k6 := mul_le_mul_of_nonneg_left key (by norm_num : (0 : ℚ) ≤ 6)
+  calc A ^ 3 * (6 * (Tq * 2 ^ 40)) = 6 * (A ^ 3 * (Tq * 2 ^ 40)) := by ring
+    _ ≤ 6 * ((6 * T1 * 2 ^ 40 - 2 * S3 * j3 * (Tq * 2 ^ 40)) * P ^ 3) := k6
+    _ = (6 * T1 * 2 ^ 40 - 2 * S3 * j3 * (Tq * 2 ^ 40)) * (6 * P ^ 3) := by ring
+
+end Tetrahedral.LeafCheck

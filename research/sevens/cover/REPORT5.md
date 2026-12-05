@@ -86,7 +86,23 @@ The two curves cross at τ* ≈ 936.761. For τ > τ* there is a wedge where nei
 
 ## 4. Certificate status for 4 | n, 935·8^a ≤ n ≤ 936.5·8^a, all a ≥ 26
 
-FILLED IN BELOW.
+**Search status** [exact search with the base menu; zero failures everywhere it finished]:
+
+| Cells | Nodes | Leaves | Failures | Independent replay |
+|---|---|---|---|---|
+| 0–1535 | 148,056 | 83,064 | 0 | **OK** (`replay.py`) |
+| 1536–2047, except three | 12,334,971 | 6,162,285 | 0 | running |
+| 1999, 2000, 2031 (I₀ ∈ {30, 31}, g = cs = 2) | >3·10⁶ each at timeout | — | — | uncapped runs in progress |
+
+**Pending.** The three heavy cells need to finish, and the chunk-3 replay needs to complete. Once both are in, the statement
+
+> for all a ≥ 26 and 4 | n with 935·8^a ≤ n ≤ (1873/2)·8^a, n is a sum of at most seven tetrahedral numbers
+
+becomes a computer-verified result [replay]. It rests on:
+- the Lean lemmas of §5 for all paper steps;
+- the replay for the finite case analysis.
+
+It is **not yet a Lean theorem**: the reflective checker has not been written, and the certificate (~1.2·10⁷ nodes) is too large for kernel checking without compression.
 
 ## 5. Lean infrastructure added (all standard axioms)
 

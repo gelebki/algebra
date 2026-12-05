@@ -35,3 +35,11 @@ Goal: Lean theorem `∀ n, Simplex.SumOfAtMost 3 7 n` (standard axioms). Finite 
     w = 62259519224899954945, m/h² = 0.1152.  (Also n at τ ≈ 939–940, a = 38: 2-power menu fails, 9H (1,1,1) A111 covers.)
   - model extended with centres 9H and H/2, 3H/2, 9H/2 (e = −1; one geometric bit β = [f ≥ 1/2]); validated exactly.
 - [ ] Lean checker: stored split choices + leaf candidate index; soundness = Roots + Residue + Classify + Window.
+
+### Round 2 status (resume here)
+- Interval target: 4 | n, τ = n/8^a ∈ [935, 936.5] (avoids the crossing τ* ≈ 936.761 where depth-0 has realizable gaps).
+- Certificate pickles in cover/: h_0.pkl, h_512.pkl, h_1024.pkl (cells 0–1535, base menu, 0 failures, replay OK:
+  83064 leaves).  Cells 1536–2047: h_3.log run + uncapped one_1999/2000/2031 (largest cells, 10^6+ nodes).
+- Replay: `python3 replay.py 935 1873/2 h_0.pkl h_512.pkl h_1024.pkl h_1536.pkl one_*.pkl` (needs all cells).
+- Lean: Uniform/{Roots,ThreeRoots,Residue,Classify,Window,Apply,LeafCheck}.lean; kernel decide ≈ 1.4 ms/leaf (20k bench).
+- Next: compress heavy cells (signature sharing / geometry-before-3-adic order), then reflective checker + soundness.
