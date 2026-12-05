@@ -23,6 +23,7 @@ def certify(F,m,h,mode='paper',lemmas=('A','B','L122','L112','F236')):
     if F==(1,2,2):
         if not s3: return False
         if 'A' in lemmas and m<=h2: return True
+        if 'L122a' in lemmas: return (m%4 in (0,3) and m<=3*h2)
         if 'L122' in lemmas: return (m%4 in (0,3) and m<=3*h2) or (m%4 in (1,2) and m%3!=1 and 2*m<=3*h2)
         return False
     if F==(1,1,2):
