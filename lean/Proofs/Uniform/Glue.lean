@@ -1,6 +1,7 @@
 import Proofs.Uniform.Window
 import Proofs.Uniform.LeafCheck
 import Proofs.Uniform.Comb
+import Proofs.Uniform.Apply
 
 /-!
 # Leaf glue: integer checks ⟹ size facts about `m`
@@ -93,5 +94,58 @@ theorem leaf_lower (H j S3 Sc C n w T2 eT nl nh B eF ln ld : ℕ) (hH : 0 < H) (
       field_simp] at this
     linarith
   exact_mod_cast k3
+
+end Tetrahedral
+
+namespace Tetrahedral
+
+open LeafCheck
+
+lemma three_C_111 (h : ℕ) : 3 * (6 * tet h) + 3 * h = 3 * h ^ 3 := by
+  have := six_mul_tet_int h
+  have : ((3 * (6 * tet h) + 3 * h : ℕ) : ℤ) = ((3 * h ^ 3 : ℕ) : ℤ) := by push_cast; linarith
+  exact_mod_cast this
+
+/-- **A complete leaf, form (1,1,1), rule A111, centre `h = 2^b`.**
+From: `m ≥ 0` (`hup`), `m ≤ h²` (`hlow`, λ = 1), divisibility `2^b ∣ n − 6 tet h − tet w`,
+and the residue facts (`hres`, `hom`, checker `residueOK2`-type data with rule code 0),
+conclude that `n` is a sum of at most seven tetrahedral numbers. -/
+theorem leaf_A111 (n w b s Sc0 : ℕ) (U : ℤ) (om ω : ℕ)
+    (hup : tet w + 6 * tet (2 ^ b) ≤ n)
+    (hlow : n ≤ 6 * tet (2 ^ b) + tet w + (2 ^ b) ^ 3)
+    (hdiv : (2 : ℤ) ^ b ∣ (n : ℤ) - 6 * tet (2 ^ b) - tet w)
+    (hSc : Sc0 = 3)
+    (hinv : ((3 : Int) ^ (0 + 1) * (inv3pow (0 + 1) s : Int)) % 2 ^ s = 1)
+    (hev : (U * (3 * (om : Int) ^ 2 - 1)) % 2 = 0)
+    (hres : ∀ m : ℤ, (2 : ℤ) ^ b * m = n - 6 * tet (2 ^ b) - tet w →
+      (2 : Int) ^ (s + 1) ∣ 6 * 3 ^ 0 * m - (2 * 3 ^ 0 * Sc0 - U * (3 * (ω : Int) ^ 2 - 1)))
+    (hom : (2 : Int) ^ (s + 1) ∣ (ω : Int) - om)
+    (hrule : ruleRes 0 (mres 0 Sc0 s U om) s = true) :
+    Simplex.SumOfAtMost 3 7 n := by
+  obtain ⟨mz, hmz⟩ := hdiv
+  have hb : (0 : ℤ) < 2 ^ b := by positivity
+  have hmz0 : 0 ≤ mz := by
+    have : (0 : ℤ) ≤ (n : ℤ) - 6 * tet (2 ^ b) - tet w := by
+      have : ((tet w + 6 * tet (2 ^ b) : ℕ) : ℤ) ≤ n := by exact_mod_cast hup
+      push_cast at this; linarith
+    rw [hmz] at this; exact nonneg_of_mul_nonneg_right (by linarith) hb
+  obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hmz0
+  have hn : n = (w + 1).choose 3 + 6 * (2 ^ b + 1).choose 3 + 2 ^ b * m := by
+    have : (n : ℤ) = tet w + 6 * tet (2 ^ b) + 2 ^ b * (m : ℤ) := by linarith
+    have : n = tet w + 6 * tet (2 ^ b) + 2 ^ b * m := by exact_mod_cast this
+    simpa [tet] using this
+  have hm2 : m ≤ (2 ^ b) ^ 2 := by
+    have h1 : (2 : ℤ) ^ b * m ≤ (2 ^ b) ^ 3 := by
+      have : ((n : ℕ) : ℤ) ≤ ((6 * tet (2 ^ b) + tet w + (2 ^ b) ^ 3 : ℕ) : ℤ) := by exact_mod_cast hlow
+      push_cast at this; linarith
+    have h2 : (2 : ℤ) ^ b * m ≤ 2 ^ b * (2 ^ b) ^ 2 := by nlinarith
+    have := le_of_mul_le_mul_left h2 hb
+    exact_mod_cast this
+  have hr := mres_spec 0 Sc0 s U om ω (m : ℤ) hinv hev (hres m hmz.symm) hom
+  have hmod : m % 2 ^ s = mres 0 Sc0 s U om := by
+    have : ((m % 2 ^ s : ℕ) : ℤ) = (mres 0 Sc0 s U om : ℤ) := by push_cast; exact hr
+    exact_mod_cast this
+  have hd : defS3 (mres 0 Sc0 s U om) s = true := goodS3_def 8 _ _ (by simpa [ruleRes] using hrule)
+  exact apply_A111 n (2 ^ b) w m s _ hmod hd hm2 hn
 
 end Tetrahedral
