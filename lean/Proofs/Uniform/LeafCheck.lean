@@ -98,3 +98,52 @@ theorem upperOK_sound (nh B eF T1 eT S3 j3 : Nat) (h : upperOK nh B eF T1 eT S3 
     _ = (6 * T1 * 2 ^ 40 - 2 * S3 * j3 * (Tq * 2 ^ 40)) * (6 * P ^ 3) := by ring
 
 end Tetrahedral.LeafCheck
+
+namespace Tetrahedral.LeafCheck
+
+/-- Lower window test: `W_lo³/6 ≥ τ₂ − (S3/3 + ln/ld)·j³ + 2^(-40)`, denominators cleared. -/
+def lowerOK (nl B eF T2 eT S3 j3 ln ld : Nat) : Bool :=
+  decide ((((6 * ld * T2 * 2 ^ 40 : Nat) : Int) - ((2 * S3 * ld + 6 * ln) * j3 * 2 ^ (eT + 40) : Nat)
+      + (6 * ld * 2 ^ eT : Nat)) * 2 ^ (3 * eF)
+    ≤ ((nl + B * 2 ^ eF : Nat) : Int) ^ 3 * ld * 2 ^ eT * 2 ^ 40)
+
+theorem lowerOK_sound (nl B eF T2 eT S3 j3 ln ld : Nat) (hld : 0 < ld)
+    (h : lowerOK nl B eF T2 eT S3 j3 ln ld = true) :
+    (T2 : ℚ) / 2 ^ eT - (S3 / 3 + (ln : ℚ) / ld) * j3 + 1 / 2 ^ 40
+      ≤ (((nl + B * 2 ^ eF : Nat) : ℚ) / 2 ^ eF) ^ 3 / 6 := by
+  simp only [lowerOK, decide_eq_true_eq] at h
+  have h' : ((6 * ld * T2 * 2 ^ 40 : ℚ) - (2 * S3 * ld + 6 * ln) * j3 * 2 ^ (eT + 40)
+      + 6 * ld * 2 ^ eT) * 2 ^ (3 * eF)
+      ≤ (((nl + B * 2 ^ eF : Nat) : ℚ)) ^ 3 * ld * 2 ^ eT * 2 ^ 40 := by
+    have := (Int.cast_le (R := ℚ)).mpr h
+    push_cast at this ⊢
+    linarith
+  set A : ℚ := ((nl + B * 2 ^ eF : Nat) : ℚ)
+  set P : ℚ := 2 ^ eF
+  set Tq : ℚ := 2 ^ eT
+  have hP : 0 < P := by positivity
+  have hT : 0 < Tq := by positivity
+  have hE : (0 : ℚ) < 2 ^ 40 := by positivity
+  have hL : (0 : ℚ) < ld := by exact_mod_cast hld
+  have e1 : (2 : ℚ) ^ (3 * eF) = P ^ 3 := by rw [pow_mul, ← pow_mul, mul_comm, pow_mul]
+  have e2 : (2 : ℚ) ^ (eT + 40) = Tq * 2 ^ 40 := pow_add 2 eT 40
+  rw [e1, e2] at h'
+  have hP3 : 0 < P ^ 3 := by positivity
+  have lhs : (T2 : ℚ) / Tq - (S3 / 3 + (ln : ℚ) / ld) * j3 + 1 / 2 ^ 40
+      = ((6 * ld * T2 * 2 ^ 40 : ℚ) - (2 * S3 * ld + 6 * ln) * j3 * (Tq * 2 ^ 40) + 6 * ld * Tq)
+        / (6 * ld * Tq * 2 ^ 40) := by
+    have : Tq ≠ 0 := hT.ne'
+    have : (ld : ℚ) ≠ 0 := hL.ne'
+    field_simp
+    ring
+  have rhs : (A / P) ^ 3 / 6 = A ^ 3 / (6 * P ^ 3) := by rw [div_pow]; ring
+  rw [lhs, rhs, div_le_div_iff₀ (by positivity) (by positivity)]
+  have k6 := mul_le_mul_of_nonneg_left h' (by norm_num : (0 : ℚ) ≤ 6)
+  calc ((6 * ld * T2 * 2 ^ 40 : ℚ) - (2 * S3 * ld + 6 * ln) * j3 * (Tq * 2 ^ 40) + 6 * ld * Tq)
+        * (6 * P ^ 3)
+      = 6 * (((6 * ld * T2 * 2 ^ 40 : ℚ) - (2 * S3 * ld + 6 * ln) * j3 * (Tq * 2 ^ 40)
+        + 6 * ld * Tq) * P ^ 3) := by ring
+    _ ≤ 6 * (A ^ 3 * ld * Tq * 2 ^ 40) := k6
+    _ = A ^ 3 * (6 * ld * Tq * 2 ^ 40) := by ring
+
+end Tetrahedral.LeafCheck
