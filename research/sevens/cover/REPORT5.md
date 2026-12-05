@@ -86,23 +86,32 @@ The two curves cross at τ* ≈ 936.761. For τ > τ* there is a wedge where nei
 
 ## 4. Certificate status for 4 | n, 935·8^a ≤ n ≤ 936.5·8^a, all a ≥ 26
 
-**Search status** [exact search with the base menu; zero failures everywhere it finished]:
+**Result [replay]:**
 
-| Cells | Nodes | Leaves | Failures | Independent replay |
-|---|---|---|---|---|
-| 0–1535 | 148,056 | 83,064 | 0 | **OK** (`replay.py`) |
-| 1536–2047, except three | 12,334,971 | 6,162,285 | 0 | running |
-| 1999, 2000, 2031 (I₀ ∈ {30, 31}, g = cs = 2) | >3·10⁶ each at timeout | — | — | uncapped runs in progress |
+> For every a ≥ 26 and every n with 4 | n and 935·8^a ≤ n ≤ (1873/2)·8^a, n is a sum of at most seven
+> tetrahedral numbers, each certified by a centre h = 2^e·3^f·2^a (e ≤ 4, f ≤ 1) and one of the seven
+> Lean rule theorems.
 
-**Pending.** The three heavy cells need to finish, and the chunk-3 replay needs to complete. Once both are in, the statement
+**Certificate.** 2048 root cells, 1,336,322 leaves, 793,555 residue splits, 494,673 geometry bisections, 546 empty boxes.
 
-> for all a ≥ 26 and 4 | n with 935·8^a ≤ n ≤ (1873/2)·8^a, n is a sum of at most seven tetrahedral numbers
+**Replay.** `replay_all.py` reruns `replay.py` over all of it: **FULL REPLAY OK** in 87 s. The replay checks four things independently of the search code:
+- the root-cell enumeration;
+- every split, by regenerating its children;
+- emptiness of the empty boxes;
+- every leaf's window inequalities (exact rationals, ε = 2^−40) and residue status (independent integer code).
 
-becomes a computer-verified result [replay]. It rests on:
-- the Lean lemmas of §5 for all paper steps;
-- the replay for the finite case analysis.
+**What turns the case analysis into the statement** [paper, with the cited Lean lemmas]:
+- `three_roots` supplies the roots and their sum relation, which fix the cell (g, cs, I) and the digits Z;
+- `tet_congr_*` give h | n − C − tet w at the leaf's comb point;
+- `m_residue` gives m mod 2^s;
+- the windows give 0 ≤ m ≤ λh², with a ≥ 26 ensuring 6εH² ≥ 2Σc·j + W;
+- the rule theorem finishes.
 
-It is **not yet a Lean theorem**: the reflective checker has not been written, and the certificate (~1.2·10⁷ nodes) is too large for kernel checking without compression.
+**The three largest cells** (1999, 2000, 2031; over 3·10⁶ nodes each when searched plainly) shrink to 32k–53k nodes when the geometry is pre-split 4×4 before the joint search.
+
+**Still missing for a Lean theorem:**
+- the reflective checker and its soundness proof (§6);
+- a compact certificate, which is being regenerated with geometry pre-splits.
 
 ## 5. Lean infrastructure added (all standard axioms)
 
