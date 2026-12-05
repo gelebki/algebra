@@ -1,0 +1,2 @@
+[class, mu<=32] 4!|n, n=2,3 mod 5: samples 1200; miss at scale g alone 163 (0.136); miss at scales g*2^[0, -1, 1, -2, 2, -3, -4] 0 (0.000)
+first full misses: []

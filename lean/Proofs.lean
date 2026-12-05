@@ -98,3 +98,4 @@ import Proofs.Uniform.Rule27
 import Proofs.Uniform.SixScales
 import Proofs.Uniform.FixedForms
 import Proofs.Uniform.FormG
+import Proofs.Uniform.DyadicSelect

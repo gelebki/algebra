@@ -1,0 +1,4 @@
+[exact, mu<=12] 4!|n, n=2,3 mod 5: samples 446; miss at scale g alone 53 (0.119); miss at scales g*2^[0, -1, 1, -2, 2] 4 (0.009)
+[exact, mu<=12] 4!|n, other: samples 675; miss at scale g alone 39 (0.058); miss at scales g*2^[0, -1, 1, -2, 2] 0 (0.000)
+[exact, mu<=12] 4|n: samples 379; miss at scale g alone 0 (0.000); miss at scales g*2^[0, -1, 1, -2, 2] 0 (0.000)
+first full misses: [281241419392683385256310160034837396658, 156509596679350052333167065094002435997, 284439983226418469666085854055759551043]

@@ -10,36 +10,10 @@ reports the covered fraction; also the pure geometric union of windows."""
 import json, sys
 from math import gcd
 from fractions import Fraction as F
-rules=json.load(open('rules.json'))
-base=[dict(B=(1,1,5),c=(1,1,5),lam=1,det=1,K=64,forced=list(range(64))),
-      dict(B=(1,1,1),c=(1,1,1),lam=1,det=1,K=64,forced=list(range(64)))]
 MUS=range(1,int(sys.argv[1]) if len(sys.argv)>1 else 7)
+from rulecert import build
 def lcm(a,b): return a*b//gcd(a,b)
-def nonexc_decided(N,K2):
-    """N = value mod 2^a (K2=2^a). True if every integer = N mod 2^a is NOT 4^e(8l+7)."""
-    v=0; NN=N%K2
-    if NN==0: return False
-    while NN%4==0 and v+2<=__import__('math').log2(K2): NN//=4; v+=2
-    a=int(__import__('math').log2(K2))
-    if a-v<3: return False
-    return NN%8!=7
-R=[]
-for r in base+[dict(x,B=tuple(x['B']),c=tuple(x['c'])) for x in rules]:
-    for mu in MUS:
-        c=tuple(mu*x for x in r['c']); K=r['K']*mu
-        K2=1
-        while K%(2*K2)==0: K2*=2
-        cert=set()
-        for M in range(K):
-            if M%mu: continue
-            Mp=(M//mu)
-            rho=(r['lam']*Mp)%r['K']
-            if rho not in r['forced']: continue
-            val=(5 if r['B']==(1,1,5) else 1)*r['lam']*Mp
-            if nonexc_decided(val%K2 if K2>1 else 0,K2//mu if (K2//mu)>=8 else 1): cert.add(M)
-        if not cert: continue
-        lo=F(sum(x**3 for x in c),3); hi=lo+min(c)**3
-        R.append(dict(c=c,mu=mu,K=K,cert=cert,lo=lo,hi=hi,src=str(r['B'])+str(r['c'])))
+R=build('rules.json',MUS)
 L=1
 for r in R: L=lcm(L,r['K'])
 odd=L
