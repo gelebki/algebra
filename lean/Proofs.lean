@@ -85,3 +85,5 @@ import Proofs.Unconditional
 import Proofs.Uniform.Roots
 import Proofs.Uniform.Residue
 import Proofs.Uniform.Classify
+import Proofs.Uniform.Window
+import Proofs.Uniform.ThreeRoots
