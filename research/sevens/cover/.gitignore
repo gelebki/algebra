@@ -1,0 +1,6 @@
+# run logs and superseded (pre-precision-fix) certificate artifacts
+*.log
+*.pkl
+cert_cells/
+cert_cells2/
+replayed2.txt
