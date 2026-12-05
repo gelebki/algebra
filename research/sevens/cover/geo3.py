@@ -14,6 +14,8 @@ def Xs(G):
     if fm[0]>fm[1] or fm[1]<=0 or fm[0]>=1: return None
     I=G['I']
     return [(I[0]+a0,I[0]+b0),(I[1]+ap,I[1]+bp),(I[2]+fm[0],I[2]+fm[1])]
+ALLOWED=[None]
+ALLOWED_RULES=[None]
 def avail3(G):
     X=Xs(G)
     if X is None: return None
@@ -21,6 +23,7 @@ def avail3(G):
     for i in range(3):
         xl,xh=X[i]; I=G['I'][i]; fl=xl-I; fh=xh-I
         for e,f in CENTRES:
+            if ALLOWED[0] is not None and (e,f) not in ALLOWED[0]: continue
             d=1 if i==0 else 0; ed=e+d; j=Fr(2)**e*3**f
             if ed>=0:
                 D=Fr(2)**ed; base=I%(2**ed); beta=0; fl2,fh2=fl,fh
@@ -33,6 +36,7 @@ def avail3(G):
             for F in FORMS:
                 gF=Fr(sum(c**3 for c in F),3)
                 for rule in RL[F]:
+                    if ALLOWED_RULES[0] is not None and rule[0] not in ALLOWED_RULES[0]: continue
                     lam=rule[2]; k=0
                     while True:
                         Wl=fl2+base+k*D; Wh=fh2+base+k*D

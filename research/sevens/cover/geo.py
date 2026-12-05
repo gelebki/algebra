@@ -23,13 +23,16 @@ def dsolve_cached(av,g,cs):
 MIN=Fr(1,2**12)
 def gsolve(G,depth=0):
     GST['cells']+=1
-    av,unc=avail(G)
-    if av is None: return ('empty',)
+    lo,hi=Xint(G,2)
+    if hi<=0 or lo>=32: return ('empty',)
+    if lo<0 or hi>32: return gsplitX(G,2,depth)
     # integer parts must be fixed for all three roots
     for i in range(3):
         xl,xh=Xint(G,i)
         if int(xl)!=int(xh) and xh!=int(xh) or (xh-xl>=1):
             return gsplitX(G,i,depth)
+    av,unc=avail(G)
+    if av is None: return ('empty',)
     I=[int(Xint(G,i)[0]) for i in range(3)]
     cs=32*G['g']-sum(I)
     if cs not in (1,2):

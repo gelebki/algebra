@@ -7,7 +7,8 @@ from tree3 import status, dsplit, root_state
 from geo3 import avail3, roots_cells
 AVC={}
 def av(G):
-    key=(G['T'],G['f'],G['g'],G['cs'],G['I'])
+    import geo3
+    key=(G['T'],G['f'],G['g'],G['cs'],G['I'],None if geo3.ALLOWED[0] is None else tuple(geo3.ALLOWED[0]),None if geo3.ALLOWED_RULES[0] is None else tuple(geo3.ALLOWED_RULES[0]))
     if key not in AVC: AVC[key]=avail3(G)
     return AVC[key]
 MIN=Fr(1,2**12)
