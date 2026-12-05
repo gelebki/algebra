@@ -16,3 +16,11 @@ if __name__=="__main__":
         if L111(m,h):
             if not bounded_search((1,1,1),m,h): print("L111 counterexample",m,h)
     print("L122 checked on",tested,"cases; counterexamples:",bad)
+
+def rule112(m):
+    k=m
+    while k>0 and k%4==0: k//=4
+    return k%16!=14
+def L112(m,h):
+    """(1,1,2) bounded, m even: m = x^2+y^2+2z^2, |x|,|y|<=h, |z|<=2h when m even, m != 4^e(16l+14), 2m <= 3h^2. [paper]"""
+    return m%2==0 and rule112(m) and 2*m<=3*h*h
