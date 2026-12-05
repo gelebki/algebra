@@ -82,3 +82,30 @@ theorem C_dvd (C S3 Sc h b : ℤ) (hb : 0 ≤ b) (hC : 3 * C = S3 * h ^ 3 - Sc *
   exact dvd_sub (dvd_mul_of_dvd_right (dvd_pow hh (by norm_num)) _) (dvd_mul_of_dvd_right hh _)
 
 end Tetrahedral
+
+namespace Tetrahedral
+
+/-- Position bounds of a comb point from the box bounds on `λ = ω mod H`. -/
+theorem comb_pos_bounds (ω a t k E plo phi : ℕ) (ht : t ≤ 5)
+    (hlo : (plo : ℚ) / 2 ^ E * 2 ^ a ≤ (ω % 2 ^ a : ℕ))
+    (hhi : ((ω % 2 ^ a : ℕ) : ℚ) ≤ (phi : ℚ) / 2 ^ E * 2 ^ a) :
+    let B := (ω / 2 ^ a) % 32 % 2 ^ t + k * 2 ^ t
+    let w := ω % (2 ^ a * 2 ^ t) + k * (2 ^ a * 2 ^ t)
+    ((plo + B * 2 ^ E : ℕ) : ℚ) / 2 ^ E * 2 ^ a ≤ (w : ℚ) ∧
+      (w : ℚ) ≤ ((phi + B * 2 ^ E : ℕ) : ℚ) / 2 ^ E * 2 ^ a := by
+  intro B w
+  have hw : w = ω % 2 ^ a + 2 ^ a * B := by
+    show ω % (2 ^ a * 2 ^ t) + k * (2 ^ a * 2 ^ t) = _
+    rw [comb_mod ω a t ht]; ring
+  have hE : (0 : ℚ) < 2 ^ E := by positivity
+  rw [hw]
+  push_cast
+  constructor
+  · have : ((plo : ℚ) + B * 2 ^ E) / 2 ^ E * 2 ^ a = (plo : ℚ) / 2 ^ E * 2 ^ a + 2 ^ a * B := by
+      field_simp
+    rw [this]; linarith
+  · have : ((phi : ℚ) + B * 2 ^ E) / 2 ^ E * 2 ^ a = (phi : ℚ) / 2 ^ E * 2 ^ a + 2 ^ a * B := by
+      field_simp
+    rw [this]; linarith
+
+end Tetrahedral

@@ -113,16 +113,19 @@ The two curves cross at τ* ≈ 936.761. For τ > τ* there is a wedge where nei
 - the reflective checker and its soundness proof (§6);
 - a compact certificate, which is being regenerated with geometry pre-splits.
 
-## 5. Lean infrastructure added (all standard axioms)
+## 5. Lean infrastructure added (all compile, standard axioms, imported from `lean/Proofs.lean`)
 
 | File | Contents |
 |---|---|
-| `Uniform/Roots.lean` | Hensel lifting (`odd_root`, `even_root`); `tet_congr_even` / `tet_congr_odd` |
-| `Uniform/ThreeRoots.lean` | the three roots and their sum relation for 4 \| n |
-| `Uniform/Residue.lean` | `m_residue`: 2^t \| 6m − (2Sc − U(3ω²−1)), generic in the scale |
-| `Uniform/Classify.lean` | `defS3`, `def112` with soundness `notExc_of_defS3`, `notExc2_of_def112` |
-| `Uniform/Window.lean` | rational window inequalities with the ε-margin |
-| `Uniform/Apply.lean` | rule wrappers |
+| `Uniform/Roots.lean` | Hensel lifting `odd_root` / `even_root`; `tet_congr_even`, `tet_congr_odd`, `tet_congr_three` |
+| `Uniform/ThreeRoots.lean` | `three_roots` (ω₀ ≡ 0 mod 8, ω₊ ≡ 1 mod 4, ω₋ ≡ 3 mod 4, sum relation); `lowroot_even` / `lowroot_odd` |
+| `Uniform/Cells.lean` | `root_cell`: cs, g ∈ {1,2}; Σλ = cs·H; cs + ΣI = 32g; 2^{K−a−5} \| g + ΣZ |
+| `Uniform/Comb.lean` | `comb_mod`, `comb_div` (comb points via I, Z); `comb_dvd_even` / `comb_dvd_odd`; `C_dvd` |
+| `Uniform/Residue.lean` | `m_residue` |
+| `Uniform/Window.lean` | `window_upper` / `window_lower` in ℚ |
+| `Uniform/LeafCheck.lean` | kernel-evaluable `goodS3`, `good112`, `residueOK`; integer `upperOK` / `lowerOK` with soundness `upperOK_sound` / `lowerOK_sound` |
+| `Uniform/Classify.lean` | `defS3` / `def112` ⇒ NotExc |
+| `Uniform/Apply.lean` | `apply_A111` … `apply_F236` |
 
 ## 6. What is missing for the interval theorem in Lean
 
