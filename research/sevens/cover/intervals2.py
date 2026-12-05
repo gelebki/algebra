@@ -31,28 +31,20 @@ def roots_mod_h(c,h):
     R3=[w for w in range(p3) if (Q(w)-c)%(3**f)==0]
     inv=pow(p2,-1,p3)
     return [a2+p2*(((a3-a2)*inv)%p3) for a2 in R2 for a3 in R3], p2*p3
-def lam_and_status(F,m0,lemmas,s=S_BITS):
-    """m0 = representative of m mod (3*2^s) (residues fixed by the class).  Returns (lambda, status) for the best
-    certificate whose residue conditions hold; status from the sound classifier."""
-    r2=m0%(2**s); r3=m0%3; r4=m0%4
-    if F==(1,1,2):
-        st=classify(r2,s,'s112'); lam=Fr(1)
-        if 'L112' in lemmas and r2%2==0: lam=Fr(3,2)
-        return lam,st
-    st=classify(r2,s,'s3')
-    if F==(1,1,1):
-        lam=Fr(1)
-        if 'B' in lemmas and r3!=1: lam=Fr(6,5)
-        return lam,st
-    if F==(1,2,2):
-        lam=Fr(1)
-        if 'L122' in lemmas:
-            if r4 in (0,3): lam=Fr(3)
-            elif r3!=1: lam=Fr(3,2)
-        return lam,st
-    if F==(2,3,6):
-        if 'F236' not in lemmas or r3==1: return None,'bad'
-        return Fr(8),st
+def lam_and_status(F,m0,lemmas=None,s=S_BITS):
+    """Uses the single rule table rules.RULES (Lean-exported theorems only; L122 branch m%4 in {1,2} absent).
+    Returns (lambda, status) of the best rule whose residue status is not 'bad': status 'def' preferred."""
+    from rules import RULES, rule_status
+    r2=m0%(2**s); r3=m0%3
+    best=None
+    for name,FF,lam,_,_ in RULES:
+        if FF!=F: continue
+        st=rule_status(name,r2,s,r3)
+        if st=='bad': continue
+        key=(st=='def',lam)
+        if best is None or key>best[0]: best=(key,lam,st)
+    if best is None: return None,'bad'
+    return best[1],best[2]
 def cover_class(nref,H,dmax,lemmas=('A','B','L122','L112','F236'),forms=FORMS_ALL,band=(512,4096)):
     L,hs=period(H,dmax)
     lo_band=band[0]*H**3; hi_band=band[1]*H**3-1

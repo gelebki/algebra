@@ -87,3 +87,4 @@ import Proofs.Uniform.Residue
 import Proofs.Uniform.Classify
 import Proofs.Uniform.Window
 import Proofs.Uniform.ThreeRoots
+import Proofs.Uniform.Apply
