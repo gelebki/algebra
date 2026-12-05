@@ -92,3 +92,4 @@ import Proofs.Uniform.LeafCheck
 import Proofs.Uniform.Cells
 import Proofs.Uniform.Comb
 import Proofs.Uniform.Glue
+import Proofs.Uniform.SixBand
