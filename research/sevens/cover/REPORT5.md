@@ -1,7 +1,7 @@
 # Round: a uniform interval for 4 | n — certificate search, Lean infrastructure, first realizable gaps
 
-**Status: PARTIAL.** No Lean theorem yet covers a whole interval at every dyadic scale. The final goal
-`∀ n, Simplex.SumOfAtMost 3 7 n` is not met.
+**Status: PARTIAL.** No Lean theorem, and no complete replayed certificate, yet covers a whole interval at
+every dyadic scale. The final goal `∀ n, Simplex.SumOfAtMost 3 7 n` is not met.
 
 Status labels:
 
@@ -87,16 +87,28 @@ The two curves cross at τ* ≈ 936.761. For τ > τ* there is a wedge where nei
 ## 4. Certificate status for 4 | n, 935·8^a ≤ n ≤ 936.5·8^a, all a ≥ 26
 
 **CORRECTION (supersedes an earlier version of this section).**
-- **The bug.** An earlier version claimed a full replay of the interval [935, 936.5]. That certificate and the replay shared a soundness bug.
-  - For the even root, U = 2·(k − Ival − 2^{sh}·Z), so U/2, and hence m, is known only modulo 2^{sh+nz}.
-  - The search and the replay both used precision 2^{1+sh+nz}.
-  - 48,688 of its 1,336,322 leaves (3.6%) relied on the unjustified bit (`bugcheck.py`).
-- **How it was found.** While writing the Lean residue glue (`mres_spec` needs U modulo 2^{s+1}).
-- **Why validation missed it.** Point-state validation knew every digit, so it could not detect the error.
-- **New test.** `validate_partial.py` truncates Z and ℓ to random precisions and requires every 'ok' verdict to hold for the actual n.
-  - It flags the old model (20 unsound verdicts in 35k checks).
-  - It passes the corrected model (0 unsound in 89k checks).
-- **Status.** The certificate is being regenerated with the corrected model (`compact.py`). **No interval result is claimed until that certificate passes the corrected replay.**
+- **The bug.** An earlier version claimed a full replay. That certificate and the replay shared a soundness bug.
+  - For the even root, U/2 is known only modulo 2^{sh+nz}, not 2^{1+sh+nz}.
+  - 48,688 of its 1,336,322 leaves relied on the unjustified bit.
+- **How it was found.** While writing the Lean residue glue.
+- **The fix.** Both the search model (`tree3.py`) and the replay (`replay.py`) are corrected.
+- **New tests.**
+  - `validate_partial.py` / `validate_partial_replay.py` truncate the 2-adic and 3-adic data to random precisions and require every 'ok' verdict to hold for the actual n.
+  - They flag the old model (20 unsound in 35k checks).
+  - They pass the corrected model and the replay spec: 0 unsound in more than 400k checks, at a = 28…37.
+
+**Regenerated certificate.** Two tiers: the base menu with geometry limit 2^−7, then failure leaves patched with the extended menu (adds 9H, H/2, 3H/2, 9H/2) at 2^−12.
+
+| | Cells | Nodes | Unresolved failures | Corrected replay |
+|---|---|---|---|---|
+| Finished | 1326 of 2048 | 975,796 | 0 | **OK** (541,108 leaves) |
+| Not finished | 722 | — | — | — |
+
+The 722 unfinished cells are much heavier after the fix:
+- in cell 602 the base menu yields tens of thousands of failure leaves even at the coarse limit;
+- with the extended menu from the root there are 0 failures within 120 s, but more than 180k nodes without finishing.
+
+**Status: NO interval result is claimed.** The interval [935, 936.5]·8^a for 4 | n is not yet covered, either by replay or in Lean.
 
 ## 5. Lean infrastructure added (all compile, standard axioms, imported from `lean/Proofs.lean`)
 
@@ -111,8 +123,17 @@ The two curves cross at τ* ≈ 936.761. For τ > τ* there is a wedge where nei
 | `Uniform/LeafCheck.lean` | kernel-evaluable `goodS3`, `good112`, `residueOK`; integer `upperOK` / `lowerOK` with soundness `upperOK_sound` / `lowerOK_sound` |
 | `Uniform/Classify.lean` | `defS3` / `def112` ⇒ NotExc |
 | `Uniform/Apply.lean` | `apply_A111` … `apply_F236` |
+| `Uniform/Glue.lean` | `leaf_upper`, `leaf_lower` (integer window checks plus box bounds give 0 ≤ m ≤ λh²); **`leaf_A111`**: a complete leaf from checker facts to `SumOfAtMost 3 7 n` |
+| `Uniform/LeafCheck.lean` (additions) | `mres` / `residueOK2` with `mres_spec` (computed m mod 2^s is the true residue); `goodS3_def`, `good112_def` |
 
 ## 6. What is missing for the interval theorem in Lean
+
+**Next steps, in order:**
+1. **A smaller certificate.** The corrected model needs a smarter argument: lemma-level handling of the 3-adic admissibility, or a better menu. Brute-force trees are 10⁶–10⁷ nodes.
+2. **Leaf theorems for the remaining cases.** `leaf_A111` exists; the other rules, the forms (1,2,2), (1,1,2), (2,3,6), and the f = 1 centres still need theorems. For f = 1 the 3-adic glue uses `tet_congr_three`.
+3. **The tree checker and its exhaustiveness proof.** `root_cell` is already proved, as are the low-root lemmas and `comb_mod` / `comb_div`.
+
+**Earlier notes on this section:**
 
 **A reflective checker.** It has to:
 - consume the encoded tree;
