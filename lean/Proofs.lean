@@ -99,3 +99,5 @@ import Proofs.Uniform.SixScales
 import Proofs.Uniform.FixedForms
 import Proofs.Uniform.FormG
 import Proofs.Uniform.DyadicSelect
+import Proofs.Uniform.Centres
+import Proofs.Uniform.Smooth
