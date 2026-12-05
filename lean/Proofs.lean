@@ -94,3 +94,4 @@ import Proofs.Uniform.Comb
 import Proofs.Uniform.Glue
 import Proofs.Uniform.SixBand
 import Proofs.Uniform.SixWitness
+import Proofs.Uniform.Rule27
