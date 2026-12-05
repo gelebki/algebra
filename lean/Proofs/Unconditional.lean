@@ -176,6 +176,117 @@ theorem seven_122 (n h w m : ℕ) (hm : NotExc m) (h4 : m % 4 = 0 ∨ m % 4 = 3)
     exact_mod_cast e
   rw [hn, ← hsq]; ring
 
+/-! ### Small-size adapters (`m ≤ h²`) for the forms (1,1,2) and (1,2,2) -/
+
+lemma par_two : ∀ a b c : ZMod 4, a ^ 2 + b ^ 2 + c ^ 2 = 0 ∨ a ^ 2 + b ^ 2 + c ^ 2 = 2 →
+    (2 * (a - b) = 0 ∧ 2 * c = 0) ∨ (2 * (a - c) = 0 ∧ 2 * b = 0) ∨ (2 * (b - c) = 0 ∧ 2 * a = 0) := by
+  decide
+
+lemma two_dvd_of_z4 (A : ℤ) (h : ((2 * A : ℤ) : ZMod 4) = 0) : (2 : ℤ) ∣ A := by
+  have h4 : (4 : ℤ) ∣ 2 * A := by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd _ 4).mp h
+  omega
+
+/-- Core of the (1,1,2) small adapter: `A ≡ B (mod 2)`, `E` even. -/
+lemma s112_core (m h : ℕ) (A B E : ℤ) (hm : A ^ 2 + B ^ 2 + E ^ 2 = 2 * (m : ℤ))
+    (hb : m ≤ h ^ 2) (hAB : (2 : ℤ) ∣ A - B) (hE : (2 : ℤ) ∣ E) :
+    ∃ x y z : ℤ, x ^ 2 + y ^ 2 + 2 * z ^ 2 = m ∧ x ^ 2 ≤ (h : ℤ) ^ 2 ∧ y ^ 2 ≤ (h : ℤ) ^ 2
+      ∧ z ^ 2 ≤ ((2 * h : ℕ) : ℤ) ^ 2 := by
+  obtain ⟨d, hd⟩ := hAB
+  obtain ⟨e, rfl⟩ := hE
+  have hA : A = B + 2 * d := by linarith
+  subst hA
+  have hbZ : (m : ℤ) ≤ (h : ℤ) ^ 2 := by exact_mod_cast hb
+  have id : 2 * (B + d) ^ 2 + 2 * d ^ 2 + 4 * e ^ 2 = 2 * (m : ℤ) := by linear_combination hm
+  have q1 := sq_nonneg (B + d)
+  have q2 := sq_nonneg d
+  have q3 := sq_nonneg e
+  refine ⟨B + d, d, e, by linarith, by linarith, by linarith, ?_⟩
+  have e2 : (((2 * h : ℕ) : ℤ)) ^ 2 = 4 * (h : ℤ) ^ 2 := by push_cast; ring
+  rw [e2]; linarith [sq_nonneg (h : ℤ)]
+
+lemma s112 (m h : ℕ) (hm : NotExc (2 * m)) (hb : m ≤ h ^ 2) :
+    ∃ x y z : ℤ, x ^ 2 + y ^ 2 + 2 * z ^ 2 = m ∧ x ^ 2 ≤ (h : ℤ) ^ 2 ∧ y ^ 2 ≤ (h : ℤ) ^ 2
+      ∧ z ^ 2 ≤ ((2 * h : ℕ) : ℤ) ^ 2 := by
+  obtain ⟨A, B, E, hABE⟩ := three_sq_int (2 * m) hm
+  push_cast at hABE
+  have h0 : ((A ^ 2 + B ^ 2 + E ^ 2 : ℤ) : ZMod 4) = 0 ∨ ((A ^ 2 + B ^ 2 + E ^ 2 : ℤ) : ZMod 4) = 2 := by
+    rw [hABE]
+    rcases Nat.even_or_odd m with ⟨k, hk⟩ | ⟨k, hk⟩
+    · left; rw [ZMod.intCast_zmod_eq_zero_iff_dvd]; exact ⟨k, by rw [hk]; push_cast; ring⟩
+    · right
+      have : ((2 * (m : ℤ) : ℤ) : ZMod 4) = ((2 : ℤ) : ZMod 4) := by
+        rw [ZMod.intCast_eq_intCast_iff']; rw [hk]; push_cast; omega
+      rw [this]; rfl
+  push_cast at h0
+  rcases par_two _ _ _ h0 with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · exact s112_core m h A B E hABE hb (two_dvd_of_z4 _ (by push_cast; exact h1))
+      (two_dvd_of_z4 _ (by push_cast; exact h2))
+  · exact s112_core m h A E B (by linarith) hb (two_dvd_of_z4 _ (by push_cast; exact h1))
+      (two_dvd_of_z4 _ (by push_cast; exact h2))
+  · exact s112_core m h B E A (by linarith) hb (two_dvd_of_z4 _ (by push_cast; exact h1))
+      (two_dvd_of_z4 _ (by push_cast; exact h2))
+
+/-- **(1,1,2), small size:** centres `h,h,2h`, `m ≤ h²`, `NotExc (2m)` (any parity of `m`). -/
+theorem seven_112_small (n h w m : ℕ) (hm : NotExc (2 * m)) (hb : m ≤ h ^ 2)
+    (hn : n = (w + 1).choose 3 + 4 * (h + 1).choose 3 + 2 * (2 * h + 1).choose 3 + h * m) :
+    SumOfAtMost 3 7 n := by
+  obtain ⟨x, y, z, hxyz, bx, by', bz⟩ := s112 m h hm hb
+  refine seven_of_three_centres n h h (2 * h) w x.natAbs y.natAbs z.natAbs
+    (natAbs_le_of_sq x h bx) (natAbs_le_of_sq y h by') (natAbs_le_of_sq z (2 * h) bz) ?_
+  have hsq : h * x.natAbs ^ 2 + h * y.natAbs ^ 2 + 2 * h * z.natAbs ^ 2 = h * m := by
+    have e : ((h * x.natAbs ^ 2 + h * y.natAbs ^ 2 + 2 * h * z.natAbs ^ 2 : ℕ) : ℤ)
+        = ((h * m : ℕ) : ℤ) := by
+      push_cast [Int.natCast_natAbs, sq_abs]; rw [← hxyz]; ring
+    exact_mod_cast e
+  rw [hn, ← hsq]; ring
+
+lemma par_any : ∀ a b c : ZMod 2, a = b ∨ a = c ∨ b = c := by decide
+
+lemma two_dvd_sub_of_z2 (A B : ℤ) (h : (A : ZMod 2) = B) : (2 : ℤ) ∣ A - B := by
+  have := (ZMod.intCast_eq_intCast_iff_dvd_sub A B 2).mp h
+  rw [dvd_sub_comm] at this
+  exact_mod_cast this
+
+/-- Core of the (1,2,2) small adapter: `B ≡ C (mod 2)`. -/
+lemma s122_core (m h : ℕ) (A B C : ℤ) (hm : A ^ 2 + B ^ 2 + C ^ 2 = (m : ℤ))
+    (hb : m ≤ h ^ 2) (hBC : (2 : ℤ) ∣ B - C) :
+    ∃ x y z : ℤ, x ^ 2 + 2 * y ^ 2 + 2 * z ^ 2 = m ∧ x ^ 2 ≤ (h : ℤ) ^ 2
+      ∧ y ^ 2 ≤ ((2 * h : ℕ) : ℤ) ^ 2 ∧ z ^ 2 ≤ ((2 * h : ℕ) : ℤ) ^ 2 := by
+  obtain ⟨d, hd⟩ := hBC
+  have hB : B = C + 2 * d := by linarith
+  subst hB
+  have hbZ : (m : ℤ) ≤ (h : ℤ) ^ 2 := by exact_mod_cast hb
+  have id : A ^ 2 + 2 * (C + d) ^ 2 + 2 * d ^ 2 = (m : ℤ) := by linear_combination hm
+  have q1 := sq_nonneg (C + d)
+  have q2 := sq_nonneg d
+  have q3 := sq_nonneg A
+  have e2 : (((2 * h : ℕ) : ℤ)) ^ 2 = 4 * (h : ℤ) ^ 2 := by push_cast; ring
+  have q4 := sq_nonneg (h : ℤ)
+  refine ⟨A, C + d, d, by linarith, by linarith, by rw [e2]; linarith, by rw [e2]; linarith⟩
+
+lemma s122 (m h : ℕ) (hm : NotExc m) (hb : m ≤ h ^ 2) :
+    ∃ x y z : ℤ, x ^ 2 + 2 * y ^ 2 + 2 * z ^ 2 = m ∧ x ^ 2 ≤ (h : ℤ) ^ 2
+      ∧ y ^ 2 ≤ ((2 * h : ℕ) : ℤ) ^ 2 ∧ z ^ 2 ≤ ((2 * h : ℕ) : ℤ) ^ 2 := by
+  obtain ⟨A, B, C, hABC⟩ := three_sq_int m hm
+  rcases par_any (A : ZMod 2) B C with h1 | h1 | h1
+  · exact s122_core m h C A B (by linarith) hb (two_dvd_sub_of_z2 _ _ h1)
+  · exact s122_core m h B A C (by linarith) hb (two_dvd_sub_of_z2 _ _ h1)
+  · exact s122_core m h A B C hABC hb (two_dvd_sub_of_z2 _ _ h1)
+
+/-- **(1,2,2), small size:** centres `h,2h,2h`, `m ≤ h²`, `NotExc m`. -/
+theorem seven_122_small (n h w m : ℕ) (hm : NotExc m) (hb : m ≤ h ^ 2)
+    (hn : n = (w + 1).choose 3 + 2 * (h + 1).choose 3 + 4 * (2 * h + 1).choose 3 + h * m) :
+    SumOfAtMost 3 7 n := by
+  obtain ⟨x, y, z, hxyz, bx, by', bz⟩ := s122 m h hm hb
+  refine seven_of_three_centres n h (2 * h) (2 * h) w x.natAbs y.natAbs z.natAbs
+    (natAbs_le_of_sq x h bx) (natAbs_le_of_sq y (2 * h) by') (natAbs_le_of_sq z (2 * h) bz) ?_
+  have hsq : h * x.natAbs ^ 2 + 2 * h * y.natAbs ^ 2 + 2 * h * z.natAbs ^ 2 = h * m := by
+    have e : ((h * x.natAbs ^ 2 + 2 * h * y.natAbs ^ 2 + 2 * h * z.natAbs ^ 2 : ℕ) : ℤ)
+        = ((h * m : ℕ) : ℤ) := by
+      push_cast [Int.natCast_natAbs, sq_abs]; rw [← hxyz]; ring
+    exact_mod_cast e
+  rw [hn, ← hsq]; ring
+
 end Tetrahedral
 
 #print axioms Tetrahedral.seven_A
@@ -183,3 +294,5 @@ end Tetrahedral
 #print axioms Tetrahedral.seven_236
 #print axioms Tetrahedral.seven_112
 #print axioms Tetrahedral.seven_122
+#print axioms Tetrahedral.seven_112_small
+#print axioms Tetrahedral.seven_122_small
