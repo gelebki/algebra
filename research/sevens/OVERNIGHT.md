@@ -11,5 +11,9 @@ Goal: Lean theorem `∀ n, Simplex.SumOfAtMost 3 7 n` (standard axioms). Finite 
 - [x] **Legendre three-square theorem in Lean**: `lean/Proofs/ThreeSquares/Legendre.lean`, `ThreeSquares.legendre`
       (n ≠ 4^e(8l+7) ⇒ sum of three squares), Ankeny's proof extended to squarefree m ≡ 1,2 (mod 4) with coefficient a = q.
       Std axioms; 29 s, 4.2 GB. ⇒ every "paper Legendre" dependency (6/5 lemma, L122, L112, (2,3,6)) can be made unconditional.
+- [x] `lean/Proofs/Unconditional.lean`: seven_A (m≤h²), seven_B (6/5), seven_236, seven_112 (L112), seven_122 (L122 branch m≡0,3 mod 4),
+      all with hypotheses NotExc m (no three-square hypothesis), std axioms. L122 branch m≡1,2 (mod 4) still paper.
+- Literature: Brady, arXiv:1509.04316, Thm 2 covers Q(t) (a=1,b=c=0,p=3): seven values for n > effective constant;
+      constant for octahedral case is e^(10^7) — far beyond B ≈ 6·10^26; no feasible finite bridge from that route.
 - [ ] 3. uniform cover attempt (all four classes mod 4)
 - [ ] backups A–E as evidence dictates
