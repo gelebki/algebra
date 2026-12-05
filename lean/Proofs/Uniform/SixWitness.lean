@@ -1,6 +1,7 @@
 import Proofs.Stagger
 import Proofs.Watson
 import Proofs.Uniform.SixBand
+import Proofs.Unconditional
 
 /-!
 # The three-centre six-term certificate, and the selection implication
@@ -168,6 +169,64 @@ theorem centred_u_exists (a : ℕ) (r b d : ℤ) (hb : b % 2 = 1) (hd : d % 2 = 
     · obtain ⟨c, hc'⟩ := hcong
       exact ⟨c + b * d, by rw [hr4, hMa] at *; linear_combination 4 * hc'⟩
 
+/-- Core: from `M = A² + B² + C²` with `B ≡ C (mod 2)` and `M ≤ h²`, a six-term certificate
+with centres `h−b, h, h+b`, offsets `u, y, u` (`d = 0`). -/
+lemma six_of_divisor_core (r h M : ℕ) (A B C : ℤ) (hM : A ^ 2 + B ^ 2 + C ^ 2 = (M : ℤ))
+    (hBC : (2 : ℤ) ∣ B - C) (hMh : M ≤ h ^ 2) (hr : (r : ℤ) = 6 * tet h + h * M) :
+    SumOfAtMost 3 6 r := by
+  obtain ⟨t, ht⟩ := hBC
+  set u : ℤ := C + t with hu
+  set b' : ℤ := t with hb'
+  have hBv : B = C + 2 * t := by linarith
+  have hid : (M : ℤ) = A ^ 2 + 2 * u ^ 2 + 2 * b' ^ 2 := by rw [← hM, hBv, hu, hb']; ring
+  have hMz : (M : ℤ) ≤ (h : ℤ) ^ 2 := by exact_mod_cast hMh
+  have qA := sq_nonneg A
+  have qu := sq_nonneg u
+  have qb := sq_nonneg b'
+  -- |A| ≤ h
+  have hy : A.natAbs ≤ h := natAbs_le_of_sq A h (by nlinarith)
+  -- |u| + |b'| ≤ h
+  have hsum : (|u| + |b'|) ^ 2 ≤ (h : ℤ) ^ 2 := by
+    have h1 : (|u| + |b'|) ^ 2 ≤ 2 * (u ^ 2 + b' ^ 2) := by
+      nlinarith [sq_abs u, sq_abs b', sq_nonneg (|u| - |b'|)]
+    nlinarith
+  have hsum' : |u| + |b'| ≤ (h : ℤ) := by
+    by_contra hc
+    push_neg at hc
+    have h0 : (0 : ℤ) ≤ h := by positivity
+    nlinarith [abs_nonneg u, abs_nonneg b']
+  set b := b'.natAbs
+  have hbz : (b : ℤ) = |b'| := Int.natCast_natAbs b'
+  have hbh : b ≤ h := by have := abs_nonneg u; omega
+  refine six_of_witness r h b 0 A.natAbs u hbh hy ?_ ?_ ?_
+  · -- |u - 0| ≤ h - b
+    have : (u - ((0 : ℕ) : ℤ)).natAbs = u.natAbs := by simp
+    rw [this]
+    have h2 : (u.natAbs : ℤ) ≤ (h : ℤ) - b := by rw [Int.natCast_natAbs]; linarith
+    omega
+  · have : (u + ((0 : ℕ) : ℤ)).natAbs = u.natAbs := by simp
+    rw [this]
+    have h2 : (u.natAbs : ℤ) ≤ (h : ℤ) + b := by rw [Int.natCast_natAbs]; linarith [abs_nonneg b']
+    omega
+  · have hA : ((A.natAbs : ℕ) : ℤ) ^ 2 = A ^ 2 := by rw [Int.natCast_natAbs, sq_abs]
+    have hb2 : ((b : ℕ) : ℤ) ^ 2 = b' ^ 2 := by rw [hbz, sq_abs]
+    push_cast
+    rw [sq_abs, hb2]
+    linear_combination hr + (h : ℤ) * hid
+
+/-- **Forced six-term witness on the divisor subclass.** If `h ∣ r` and
+`M = r/h − h² + 1` satisfies `0 ≤ M ≤ h²` and `M ≠ 4^e(8l+7)`, then `r` is a sum of at most six
+tetrahedral numbers. (Stated with `r = 6·tet h + h·M`, i.e. `r = h³ − h + hM`.) -/
+theorem six_of_divisor (r h M : ℕ) (hMh : M ≤ h ^ 2) (hM : NotExc M)
+    (hr : r = 6 * tet h + h * M) : SumOfAtMost 3 6 r := by
+  obtain ⟨A, B, C, hABC⟩ := three_sq_int M hM
+  have hrz : (r : ℤ) = 6 * tet h + h * M := by exact_mod_cast hr
+  rcases par_any (A : ZMod 2) B C with h1 | h1 | h1
+  · -- A ≡ B: use (C, A, B)
+    exact six_of_divisor_core r h M C A B (by rw [← hABC]; ring) (two_dvd_sub_of_z2 _ _ h1) hMh hrz
+  · exact six_of_divisor_core r h M B A C (by rw [← hABC]; ring) (two_dvd_sub_of_z2 _ _ h1) hMh hrz
+  · exact six_of_divisor_core r h M A B C hABC (two_dvd_sub_of_z2 _ _ h1) hMh hrz
+
 end Tetrahedral
 
 #print axioms Tetrahedral.six_of_witness
@@ -175,3 +234,4 @@ end Tetrahedral
 #print axioms Tetrahedral.six_regression
 #print axioms Tetrahedral.centred_Y_bounds
 #print axioms Tetrahedral.centred_u_exists
+#print axioms Tetrahedral.six_of_divisor
