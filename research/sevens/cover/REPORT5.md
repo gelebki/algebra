@@ -86,32 +86,17 @@ The two curves cross at τ* ≈ 936.761. For τ > τ* there is a wedge where nei
 
 ## 4. Certificate status for 4 | n, 935·8^a ≤ n ≤ 936.5·8^a, all a ≥ 26
 
-**Result [replay]:**
-
-> For every a ≥ 26 and every n with 4 | n and 935·8^a ≤ n ≤ (1873/2)·8^a, n is a sum of at most seven
-> tetrahedral numbers, each certified by a centre h = 2^e·3^f·2^a (e ≤ 4, f ≤ 1) and one of the seven
-> Lean rule theorems.
-
-**Certificate.** 2048 root cells, 1,336,322 leaves, 793,555 residue splits, 494,673 geometry bisections, 546 empty boxes.
-
-**Replay.** `replay_all.py` reruns `replay.py` over all of it: **FULL REPLAY OK** in 87 s. The replay checks four things independently of the search code:
-- the root-cell enumeration;
-- every split, by regenerating its children;
-- emptiness of the empty boxes;
-- every leaf's window inequalities (exact rationals, ε = 2^−40) and residue status (independent integer code).
-
-**What turns the case analysis into the statement** [paper, with the cited Lean lemmas]:
-- `three_roots` supplies the roots and their sum relation, which fix the cell (g, cs, I) and the digits Z;
-- `tet_congr_*` give h | n − C − tet w at the leaf's comb point;
-- `m_residue` gives m mod 2^s;
-- the windows give 0 ≤ m ≤ λh², with a ≥ 26 ensuring 6εH² ≥ 2Σc·j + W;
-- the rule theorem finishes.
-
-**The three largest cells** (1999, 2000, 2031; over 3·10⁶ nodes each when searched plainly) shrink to 32k–53k nodes when the geometry is pre-split 4×4 before the joint search.
-
-**Still missing for a Lean theorem:**
-- the reflective checker and its soundness proof (§6);
-- a compact certificate, which is being regenerated with geometry pre-splits.
+**CORRECTION (supersedes an earlier version of this section).**
+- **The bug.** An earlier version claimed a full replay of the interval [935, 936.5]. That certificate and the replay shared a soundness bug.
+  - For the even root, U = 2·(k − Ival − 2^{sh}·Z), so U/2, and hence m, is known only modulo 2^{sh+nz}.
+  - The search and the replay both used precision 2^{1+sh+nz}.
+  - 48,688 of its 1,336,322 leaves (3.6%) relied on the unjustified bit (`bugcheck.py`).
+- **How it was found.** While writing the Lean residue glue (`mres_spec` needs U modulo 2^{s+1}).
+- **Why validation missed it.** Point-state validation knew every digit, so it could not detect the error.
+- **New test.** `validate_partial.py` truncates Z and ℓ to random precisions and requires every 'ok' verdict to hold for the actual n.
+  - It flags the old model (20 unsound verdicts in 35k checks).
+  - It passes the corrected model (0 unsound in 89k checks).
+- **Status.** The certificate is being regenerated with the corrected model (`compact.py`). **No interval result is claimed until that certificate passes the corrected replay.**
 
 ## 5. Lean infrastructure added (all compile, standard axioms, imported from `lean/Proofs.lean`)
 

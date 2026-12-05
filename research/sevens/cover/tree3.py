@@ -80,7 +80,7 @@ def status(c,S,g,cs):
             assert num%(3**f)==0,(num,f)
             r3=((num//3**f)*(bb%3))%3
         if r3==1: return ('dead',None)
-    q_U=d+sh+nz
+    q_U=sh+nz        # U/2^d = k - Ival - 2^sh Z is known mod 2^(sh+nz); for the even root U = 2*(that)
     q_p=0 if L<3 else ((L+1) if i==0 else (L-1))
     s=min(q_U,q_p,SMAX)
     if s<=0: return ('need',('Z',i) if q_U<=q_p else 'ell')

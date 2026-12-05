@@ -76,7 +76,7 @@ def residues_ok(G,S,e,f,F,i,k,rule):
     if i==0: cand=[x for x in R if x%2==0]; q=L+1
     else:
         cand=sorted(set(x%2**L for x in R if x%4==(1 if i==1 else 3))); q=L
-    sU=d+sh+nz; sP=q if i==0 else q-1
+    sU=sh+nz; sP=q if i==0 else q-1      # m known mod 2^(sh+nz) (U/2^d known mod 2^(sh+nz))
     s=min(sU,sP,12)
     if s<1: return False
     Sc=sum(F); M=2**s
