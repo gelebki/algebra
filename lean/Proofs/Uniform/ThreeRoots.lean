@@ -137,3 +137,22 @@ theorem three_roots (n : ℕ) (h4 : 4 ∣ n) (K : ℕ) (hK : 3 ≤ K) :
     linarith
 
 end Tetrahedral
+
+namespace Tetrahedral
+
+/-- The low part of an even root solves the congruence the checker enumerates. -/
+lemma lowroot_even (ω n L K : ℕ) (hLK : L ≤ K) (h : (2 : ℤ) ^ K ∣ (tet ω : ℤ) - n) :
+    (2 : ℤ) ^ L ∣ (tet (ω % 2 ^ (L + 1)) : ℤ) - n := by
+  have h1 := tet_mod_reduce_even ω L
+  have h2 : (2 : ℤ) ^ L ∣ (tet ω : ℤ) - n := dvd_trans (pow_dvd_pow 2 hLK) h
+  have := dvd_add h1 h2; simpa using this
+
+/-- The low part of an odd root solves the congruence the checker enumerates. -/
+lemma lowroot_odd (ω n L K : ℕ) (hL : 1 ≤ L) (hLK : L ≤ K) (hω : ω % 2 = 1)
+    (h : (2 : ℤ) ^ K ∣ (tet ω : ℤ) - n) :
+    (2 : ℤ) ^ L ∣ (tet (ω % 2 ^ L) : ℤ) - n := by
+  have h1 := tet_mod_reduce_odd ω L hL hω
+  have h2 : (2 : ℤ) ^ L ∣ (tet ω : ℤ) - n := dvd_trans (pow_dvd_pow 2 hLK) h
+  have := dvd_add h1 h2; simpa using this
+
+end Tetrahedral

@@ -90,3 +90,4 @@ import Proofs.Uniform.ThreeRoots
 import Proofs.Uniform.Apply
 import Proofs.Uniform.LeafCheck
 import Proofs.Uniform.Cells
+import Proofs.Uniform.Comb
