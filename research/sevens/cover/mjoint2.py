@@ -9,7 +9,8 @@ from tree3 import status, dsplit, root_state, CENTRES
 from masks2 import two_adic
 from masks3 import mask_leaf
 BASE=[(e,f) for f in (0,1) for e in range(5)]
-TIER={0:(BASE,27),1:(list(CENTRES),81)}
+from tree3 import DEPTH2
+TIER={0:(BASE,27),1:(list(CENTRES)+DEPTH2,81)}
 AVC={}
 def av(G,tier):
     key=(G['T'],G['f'],G['g'],G['cs'],G['I'],tier)

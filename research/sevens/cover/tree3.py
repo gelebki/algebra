@@ -14,6 +14,7 @@ from tree2 import lowroots, inv3, SMAX, EPS
 FORMS=[(1,1,1),(1,2,2),(1,1,2),(2,3,6)]
 RL={F:[r for r in RULES if r[1]==F] for F in FORMS}
 CENTRES=[(e,f) for f in (0,1) for e in range(5)]+[(0,2),(-1,0),(-1,1),(-1,2)]
+DEPTH2=[(-2,f) for f in range(4)]
 def Hmod(S,M):
     """2^a mod M if determined by S['aa'], else None.  M in {3,9,27,81}"""
     v,k=S['aa']    # a mod (2*3^k) known as v, k=-1 means unknown
@@ -47,7 +48,7 @@ def status(c,S,g,cs):
     ell,L=S['ell']; sh=5-e-d
     Sc=sum(F)
     if ed>=0: D=2**ed; posn=((I%D)+k*D); posd=1; Ival=I>>ed
-    else: posn=(k-beta); posd=2; Ival=2*I+beta     # ed = -1
+    else: posd=2**(-ed); posn=(k-beta); Ival=I*posd+beta     # ed < 0: positions mod H/2^(-ed)
     def POS(M): return (posn*pow(posd,-1,M))%M
     # 3-adic admissibility (f>=1):  tet w = n - C (mod 3^f),  C = -3^(f-1) 2^b Sc (mod 3^(f+1))
     if f>=1:

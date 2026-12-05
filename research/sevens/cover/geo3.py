@@ -22,21 +22,20 @@ def avail3(G):
     T1,T2=G['T']; out=[]
     for i in range(3):
         xl,xh=X[i]; I=G['I'][i]; fl=xl-I; fh=xh-I
-        for e,f in CENTRES:
-            if ALLOWED[0] is not None and (e,f) not in ALLOWED[0]: continue
+        for e,f in (ALLOWED[0] if ALLOWED[0] is not None else CENTRES):
             d=1 if i==0 else 0; ed=e+d; j=Fr(2)**e*3**f
             if ed>=0:
                 D=Fr(2)**ed; base=I%(2**ed); beta=0; fl2,fh2=fl,fh
             else:
-                D=Fr(1,2)
-                if fh<=Fr(1,2): beta=0
-                elif fl>=Fr(1,2): beta=1
-                else: continue
-                base=0; fl2,fh2=fl-beta*Fr(1,2),fh-beta*Fr(1,2)
+                P=2**(-ed); D=Fr(1,P)
+                beta=int(fl*P)
+                if fh>Fr(beta+1,P): continue          # box straddles a 1/P boundary
+                base=0; fl2,fh2=fl-beta*D,fh-beta*D
             for F in FORMS:
                 gF=Fr(sum(c**3 for c in F),3)
                 for rule in RL[F]:
                     if ALLOWED_RULES[0] is not None and rule[0] not in ALLOWED_RULES[0]: continue
+                    if f>=3 and rule[0] in ('B111','F236'): continue     # would need w mod 243
                     lam=rule[2]; k=0
                     while True:
                         Wl=fl2+base+k*D; Wh=fh2+base+k*D

@@ -2,7 +2,8 @@
 import random, sys
 from fractions import Fraction as Fr
 from validate3 import point, exact
-import geo3
+import geo3, tree3
+geo3.ALLOWED[0]=list(tree3.CENTRES)+tree3.DEPTH2
 from tree3 import status
 rng=random.Random(int(sys.argv[1])); a=int(sys.argv[2]); H=2**a
 bad=0; okc=0; tot=0

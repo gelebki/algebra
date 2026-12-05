@@ -6,7 +6,8 @@ from validate3 import point
 from tree3 import status
 from masks3 import three_mask
 from masks2 import two_adic
-geo3.ALLOWED[0]=None
+import tree3
+geo3.ALLOWED[0]=list(tree3.CENTRES)+tree3.DEPTH2
 def state81(S,i,rho,nn,aa,cs):
     Hm=pow(2,aa,81)
     if i==0: r=((rho,4),(0,4))

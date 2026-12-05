@@ -8,7 +8,7 @@ MOD=27
 def _pos(c):
     e,f,F,i,k,rule,I,beta=c; d=1 if i==0 else 0; ed=e+d
     if ed>=0: return ((I%(2**ed))+k*2**ed),1
-    return (k-beta),2
+    return (k-beta),2**(-ed)
 @lru_cache(maxsize=None)
 def three_mask(c,nn,aa):
     """bitmask over rho in Z/27 of 3-adic acceptability of candidate c (nn = n mod 9, aa = a mod 18)."""
@@ -48,7 +48,7 @@ def two_adic(c,S,g):
     else: nz,zi=np_,zp
     ell,L=S['ell']; sh=5-e-d
     Sc=sum(F)
-    Ival=(I>>ed) if ed>=0 else 2*I+beta
+    Ival=(I>>ed) if ed>=0 else I*2**(-ed)+beta
     q_U=sh+nz
     q_p=0 if L<3 else ((L+1) if i==0 else (L-1))
     s=min(q_U,q_p,SMAX)
