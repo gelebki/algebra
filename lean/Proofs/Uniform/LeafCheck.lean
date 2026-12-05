@@ -147,3 +147,65 @@ theorem lowerOK_sound (nl B eF T2 eT S3 j3 ln ld : Nat) (hld : 0 < ld)
     _ = A ^ 3 * (6 * ld * Tq * 2 ^ 40) := by ring
 
 end Tetrahedral.LeafCheck
+
+namespace Tetrahedral.LeafCheck
+
+/-- The computed residue of `m` mod `2^s`. -/
+def mres (f Sc s : Nat) (U : Int) (om : Nat) : Nat :=
+  let M : Int := 2 ^ s
+  let X : Int := (U * (3 * (om : Int) ^ 2 - 1)) / 2
+  (((((3 : Int) ^ f * Sc - X) % M) * (inv3pow (f + 1) s : Int)) % M).toNat
+
+/-- 2-adic residue check with its own inverse and parity verification. -/
+def residueOK2 (rule f Sc s : Nat) (U : Int) (om : Nat) : Bool :=
+  decide (((3 : Int) ^ (f + 1) * (inv3pow (f + 1) s : Int)) % 2 ^ s = 1) &&
+  decide ((U * (3 * (om : Int) ^ 2 - 1)) % 2 = 0) &&
+  ruleRes rule (mres f Sc s U om) s
+
+theorem mres_spec (f Sc s : Nat) (U : Int) (om ω : Nat) (m : Int)
+    (hinv : ((3 : Int) ^ (f + 1) * (inv3pow (f + 1) s : Int)) % 2 ^ s = 1)
+    (hev : (U * (3 * (om : Int) ^ 2 - 1)) % 2 = 0)
+    (hres : (2 : Int) ^ (s + 1) ∣ 6 * 3 ^ f * m - (2 * 3 ^ f * Sc - U * (3 * (ω : Int) ^ 2 - 1)))
+    (hom : (2 : Int) ^ (s + 1) ∣ (ω : Int) - om) :
+    m % 2 ^ s = (mres f Sc s U om : Int) := by
+  set M : Int := 2 ^ s with hM
+  have hMpos : 0 < M := by positivity
+  set iv : Int := (inv3pow (f + 1) s : Int)
+  set X : Int := (U * (3 * (om : Int) ^ 2 - 1)) / 2
+  have hX : U * (3 * (om : Int) ^ 2 - 1) = 2 * X := by
+    have := Int.mul_ediv_add_emod (U * (3 * (om : Int) ^ 2 - 1)) 2
+    rw [hev] at this; linarith
+  obtain ⟨q, hq⟩ := hom
+  have hD : (2 : Int) ^ (s + 1) ∣ U * (3 * (ω : Int) ^ 2 - 1) - U * (3 * (om : Int) ^ 2 - 1) := by
+    refine ⟨U * 3 * q * ((ω : Int) + om), ?_⟩
+    have : (ω : Int) = om + 2 ^ (s + 1) * q := by linarith
+    rw [this]; ring
+  have h2 : (2 : Int) ^ (s + 1) ∣ 2 * (3 ^ (f + 1) * m - (3 ^ f * Sc - X)) := by
+    have := dvd_sub hres hD
+    have e : 6 * 3 ^ f * m - (2 * 3 ^ f * Sc - U * (3 * (ω : Int) ^ 2 - 1))
+        - (U * (3 * (ω : Int) ^ 2 - 1) - U * (3 * (om : Int) ^ 2 - 1))
+        = 2 * (3 ^ (f + 1) * m - (3 ^ f * Sc - X)) := by rw [pow_succ]; linear_combination hX
+    rwa [e] at this
+  have h3 : M ∣ 3 ^ (f + 1) * m - (3 ^ f * Sc - X) := by
+    obtain ⟨c, hc⟩ := h2
+    refine ⟨c, ?_⟩
+    have : (2 : Int) * (3 ^ (f + 1) * m - (3 ^ f * Sc - X)) = 2 * (M * c) := by
+      rw [hc, hM, pow_succ]; ring
+    linarith
+  have h4 : M ∣ iv * (3 ^ (f + 1) * m) - iv * (3 ^ f * Sc - X) := by
+    have := dvd_mul_of_dvd_right h3 iv; rw [mul_sub] at this; exact this
+  have h5 : M ∣ iv * 3 ^ (f + 1) - 1 := by
+    have := Int.mul_ediv_add_emod (3 ^ (f + 1) * iv) M
+    rw [hinv] at this
+    exact ⟨(3 ^ (f + 1) * iv) / M, by linarith [mul_comm iv ((3 : Int) ^ (f + 1))]⟩
+  have h6 : M ∣ m - iv * (3 ^ f * Sc - X) := by
+    have e : m - iv * (3 ^ f * Sc - X)
+        = (iv * (3 ^ (f + 1) * m) - iv * (3 ^ f * Sc - X)) - (iv * 3 ^ (f + 1) - 1) * m := by ring
+    rw [e]; exact dvd_sub h4 (dvd_mul_of_dvd_left h5 m)
+  have h7 : m % M = (iv * (3 ^ f * Sc - X)) % M := ((Int.modEq_iff_dvd).mpr h6).symm
+  have h8 : ((3 ^ f * Sc - X) % M * iv) % M = ((3 ^ f * Sc - X) * iv) % M :=
+    (Int.mod_modEq _ M).mul_right iv
+  show m % M = ((((3 ^ f * Sc - X) % M) * iv) % M).toNat
+  rw [Int.toNat_of_nonneg (Int.emod_nonneg _ hMpos.ne'), h7, h8, mul_comm iv]
+
+end Tetrahedral.LeafCheck
