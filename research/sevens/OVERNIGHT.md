@@ -43,3 +43,14 @@ Goal: Lean theorem `∀ n, Simplex.SumOfAtMost 3 7 n` (standard axioms). Finite 
 - Replay: `python3 replay.py 935 1873/2 h_0.pkl h_512.pkl h_1024.pkl h_1536.pkl one_*.pkl` (needs all cells).
 - Lean: Uniform/{Roots,ThreeRoots,Residue,Classify,Window,Apply,LeafCheck}.lean; kernel decide ≈ 1.4 ms/leaf (20k bench).
 - Next: compress heavy cells (signature sharing / geometry-before-3-adic order), then reflective checker + soundness.
+
+### Round 2, late status (supersedes the 'replay OK' line above — that certificate had a precision bug)
+- BUG FIXED: even-root residue precision (U/2 known mod 2^(sh+nz), not 2^(1+sh+nz)); 48,688 leaves of the old
+  certificate relied on it.  Tests: cover/validate_partial.py, cover/validate_partial_replay.py (0 unsound after fix).
+- Regeneration (two-tier: base menu with geometry limit 2^-7, failures patched with extended menu at 2^-12):
+  `cd research/sevens/cover; for c in 0 1 2 3; do python3 compact_cell2.py $((c*512)) $((c*512+512)) 13000 & done`
+  (resumable; one pickle per cell in cert_cells2/).  Replay finished cells: `python3 replay_cells.py 560`
+  (appends to replayed2.txt).  Status at writing: 1326/2048 cells done and replayed OK, 0 unresolved failures.
+- NOTE: the container throttles background jobs while the session is idle; keep a foreground job running.
+- Lean: complete leaf chain for (1,1,1)/A111 at centre 2^b (Uniform/Glue.lean, leaf_A111); remaining: other
+  rule/form/f instances, 3-adic glue (tet_congr_three available), tree checker + exhaustiveness (root_cell available).

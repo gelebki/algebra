@@ -186,6 +186,8 @@ def check(t,G,S):
         STAT['leaves']+=1; return
     if kind=='empty':
         assert fm_box(G) is None, ('nonempty',G); STAT['empty']+=1; return
+    if kind=='tier':
+        return check(t[2],G,S)
     if kind=='d':
         var=t[1]; kids=refine(S,var); assert len(kids)==len(t[2])
         STAT['d']+=1
