@@ -95,3 +95,5 @@ import Proofs.Uniform.Glue
 import Proofs.Uniform.SixBand
 import Proofs.Uniform.SixWitness
 import Proofs.Uniform.Rule27
+import Proofs.Uniform.SixScales
+import Proofs.Uniform.FixedForms
