@@ -15,10 +15,10 @@ def point(n,a,nz=20,L=14):
     f=[x-int(x) for x in X]
     G=dict(T=(Fr(n,H**3),)*2,f=((f[0],f[0]),(f[1],f[1])),g=g,cs=cs,I=tuple(I))
     S=dict(Z=(((ws[0]>>(a+5))%2**nz,nz),((ws[1]>>(a+5))%2**nz,nz)),ell=(n%2**L,L),
-           nn=(n%9,2),aa=(a%18,2),rho=(((ws[0]%H)%27,3),((ws[1]%H)%27,3)))
+           nn=(n%27,3),aa=(a%54,3),rho=(((ws[0]%H)%81,4),((ws[1]%H)%81,4)))
     return G,S,ws
 def exact(n,a,c,ws):
-    e,f,F,i,k,rule,I=c; H=2**a; h=2**(a+e)*3**f; d=1 if i==0 else 0
+    e,f,F,i,k,rule,I,beta=c; H=2**a; h=2**(a+e)*3**f; d=1 if i==0 else 0
     w=ws[i]%(2**(a+e+d))+k*2**(a+e+d)
     C=sum(2*Q(x*h) for x in F); M=n-C-Q(w)
     if M<0 or M%h: return False

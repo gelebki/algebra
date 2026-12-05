@@ -13,15 +13,15 @@ import tree2
 from tree2 import lowroots, inv3, SMAX, EPS
 FORMS=[(1,1,1),(1,2,2),(1,1,2),(2,3,6)]
 RL={F:[r for r in RULES if r[1]==F] for F in FORMS}
-CENTRES=[(e,f) for f in (0,1) for e in range(5)]
+CENTRES=[(e,f) for f in (0,1) for e in range(5)]+[(0,2),(-1,0),(-1,1),(-1,2)]
 def Hmod(S,M):
-    """2^a mod M if determined by S['aa'], else None.  M in {3,9,27}"""
+    """2^a mod M if determined by S['aa'], else None.  M in {3,9,27,81}"""
     v,k=S['aa']    # a mod (2*3^k) known as v, k=-1 means unknown
-    need={3:0,9:1,27:2}[M]
+    need={3:0,9:1,27:2,81:3}[M]
     if k<need: return None
     return pow(2,v,M)
 def rho(S,i,M,cs):
-    r={3:1,9:2,27:3}[M]
+    r={3:1,9:2,27:3,81:4}[M]
     if i<2:
         v,ri=S['rho'][i]
         return v%M if ri>=r else None
@@ -32,60 +32,67 @@ def tetmod(w,M):   # tet(w) mod M from w mod 3M (M power of 3)
     return ((w**3-w)//6)%M
 def need3(S,i,M,cs):
     """which 3-adic variable to refine to know rho_i mod M and 2^a mod M"""
-    r={3:1,9:2,27:3}[M]; need={3:0,9:1,27:2}[M]
+    r={3:1,9:2,27:3,81:4}[M]; need={3:0,9:1,27:2,81:3}[M]
     if S['aa'][1]<need: return 'aa'
     for j in ([i] if i<2 else [0,1]):
         if S['rho'][j][1]<r: return ('rho',j)
     return None
 def status(c,S,g,cs):
-    e,f,F,i,k,rule,I=c; name=rule[0]; d=1 if i==0 else 0; D=2**(e+d)
+    e,f,F,i,k,rule,I,beta=c; name=rule[0]; d=1 if i==0 else 0
+    ed=e+d
     (z0,n0),(zp,np_)=S['Z']
     if i==2: nz=min(n0,np_); zi=(-g-z0-zp)%(2**nz) if nz>0 else 0
     elif i==0: nz,zi=n0,z0
     else: nz,zi=np_,zp
     ell,L=S['ell']; sh=5-e-d
     Sc=sum(F)
-    pos=(I%D)+k*D
-    # 3-adic admissibility (f=1)
-    if f==1:
-        nd=need3(S,i,9,cs)
+    if ed>=0: D=2**ed; posn=((I%D)+k*D); posd=1; Ival=I>>ed
+    else: posn=(k-beta); posd=2; Ival=2*I+beta     # ed = -1
+    def POS(M): return (posn*pow(posd,-1,M))%M
+    # 3-adic admissibility (f>=1):  tet w = n - C (mod 3^f),  C = -3^(f-1) 2^b Sc (mod 3^(f+1))
+    if f>=1:
+        M=3**f
+        nd=need3(S,i,3*M,cs)
         if nd: return ('need',nd)
-        if S['nn'][1]<1: return ('need','nn')
-        w9=(rho(S,i,9,cs)+Hmod(S,9)*pos)%9
-        if (tetmod(w9,3)-(S['nn'][0]+Hmod(S,3)*pow(2,e,3)*Sc))%3!=0: return ('dead',None)
+        if S['nn'][1]<f: return ('need','nn')
+        wM=(rho(S,i,3*M,cs)+Hmod(S,3*M)*POS(3*M))%(3*M)
+        b3=(Hmod(S,3)*pow(2,e,3))%3
+        if (tetmod(wM,M)-(S['nn'][0]+3**(f-1)*b3*Sc))%M!=0: return ('dead',None)
     # m mod 3 when the rule needs it
     r3=None
     if name in ('B111','F236'):
-        M=3 if f==0 else 9
-        nd=need3(S,i,3*M,cs)
-        if nd: return ('need',nd)
-        if S['nn'][1]<(1 if f==0 else 2): return ('need','nn')
-        wM=(rho(S,i,3*M,cs)+Hmod(S,3*M)*pos)%(3*M)
-        hb=(Hmod(S,M)*pow(2,e,M))%M          # 2^(a+e) mod M
         if f==0:
+            nd=need3(S,i,9,cs)
+            if nd: return ('need',nd)
+            if S['nn'][1]<1: return ('need','nn')
+            w9=(rho(S,i,9,cs)+Hmod(S,9)*POS(9))%9
             h9=(Hmod(S,9)*pow(2,e,9))%9
             C3=sum((((c**3*h9**3-c*h9)%9)//3) for c in F)%3
-            r3=((S['nn'][0]-C3-tetmod(wM,3))*(h9%3))%3
+            r3=((S['nn'][0]-C3-tetmod(w9,3))*(h9%3))%3
         else:
-            # C = 9 S3 2^(3b) - Sc 2^b = -Sc 2^b (mod 9);  m = (n - C - tet w)/(3 2^b)
-            num=(S['nn'][0]%9+Sc*hb-tetmod(wM,9))%9
-            assert num%3==0
-            r3=((num//3)*(hb%3))%3
+            M1=3**(f+1)
+            nd=need3(S,i,3*M1,cs)
+            if nd: return ('need',nd)
+            if S['nn'][1]<f+1: return ('need','nn')
+            wM=(rho(S,i,3*M1,cs)+Hmod(S,3*M1)*POS(3*M1))%(3*M1)
+            bb=(Hmod(S,9)*pow(2,e,9))%9
+            num=(S['nn'][0]+3**(f-1)*bb*Sc-tetmod(wM,M1))%M1
+            assert num%(3**f)==0,(num,f)
+            r3=((num//3**f)*(bb%3))%3
         if r3==1: return ('dead',None)
     q_U=d+sh+nz
     q_p=0 if L<3 else ((L+1) if i==0 else (L-1))
     s=min(q_U,q_p,SMAX)
     if s<=0: return ('need',('Z',i) if q_U<=q_p else 'ell')
     M2=2**s
-    Uv=(2**d*(k-(I>>(e+d))-2**sh*zi))%(2**(s+1))
+    Uv=(2**d*(k-Ival-2**sh*zi))%(2**(s+1))
     w0,wp,wm=lowroots(ell,L)
     if i==0: t=(Uv//2)*((3*w0*w0-1)*inv3(s))      # = U(3w^2-1)/6 ... handled below
     if i==0: X=(Uv//2)*(3*w0*w0-1)                # U(3w^2-1)/2
     else:
         wi=wp if i==1 else wm; X=Uv*((3*wi*wi-1)//2)
-    # f=0: 3m = Sc - X ; f=1: 9m = 3Sc - X   (mod 2^s)
-    if f==0: m=((Sc-X)*inv3(s))%M2
-    else: m=((3*Sc-X)*inv3(s)*inv3(s))%M2
+    # 3^(f+1) m = 3^f Sc - X   (mod 2^s)
+    m=((3**f*Sc-X)*pow(inv3(s),f+1,M2))%M2
     st=rule_status(name,m,s,r3 if r3 is not None else 0)
     if st=='bad': return ('dead',None)
     if st=='def': return ('ok',None)

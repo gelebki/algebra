@@ -19,22 +19,29 @@ def avail3(G):
     if X is None: return None
     T1,T2=G['T']; out=[]
     for i in range(3):
-        xl,xh=X[i]; I=G['I'][i]
+        xl,xh=X[i]; I=G['I'][i]; fl=xl-I; fh=xh-I
         for e,f in CENTRES:
-            d=1 if i==0 else 0; D=2**(e+d); j=2**e*3**f
+            d=1 if i==0 else 0; ed=e+d; j=Fr(2)**e*3**f
+            if ed>=0:
+                D=Fr(2)**ed; base=I%(2**ed); beta=0; fl2,fh2=fl,fh
+            else:
+                D=Fr(1,2)
+                if fh<=Fr(1,2): beta=0
+                elif fl>=Fr(1,2): beta=1
+                else: continue
+                base=0; fl2,fh2=fl-beta*Fr(1,2),fh-beta*Fr(1,2)
             for F in FORMS:
                 gF=Fr(sum(c**3 for c in F),3)
-                base=I%D
                 for rule in RL[F]:
                     lam=rule[2]; k=0
                     while True:
-                        Wl=xl-I+base+k*D; Wh=xh-I+base+k*D
+                        Wl=fl2+base+k*D; Wh=fh2+base+k*D
                         if Wl**3/6>T2-gF*j**3+EPS: break
                         if (Wh**3/6<=T1-gF*j**3-EPS) and (Wl**3/6>=T2-(gF+lam)*j**3+EPS):
-                            out.append((e,f,F,i,k,rule,I))
+                            out.append((e,f,F,i,k,rule,I,beta))
                         k+=1
     return out
-def sig(av,g,cs): return (g,cs,tuple(sorted((c[0],c[1],c[2],c[3],c[4],c[5][0],c[6]) for c in av)))
+def sig(av,g,cs): return (g,cs,tuple(sorted((c[0],c[1],c[2],c[3],c[4],c[5][0],c[6],c[7]) for c in av)))
 def dsolve_cached(av,g,cs):
     key=sig(av,g,cs)
     if key not in DCACHE:

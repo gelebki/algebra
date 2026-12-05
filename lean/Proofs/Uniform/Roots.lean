@@ -109,3 +109,37 @@ theorem even_root (n : ℤ) : ∀ K : ℕ, ∃ w : ℕ, w % 2 = 0 ∧ (2 : ℤ) 
       rw [pow_succ]; omega
 
 end Tetrahedral
+
+namespace Tetrahedral
+
+lemma tet_congr_even (w ω b : ℕ) (h : (2 : ℤ) ^ (b + 1) ∣ (w : ℤ) - ω) :
+    (2 : ℤ) ^ b ∣ (tet w : ℤ) - tet ω := by
+  obtain ⟨t, ht⟩ := h
+  have h1 := six_mul_tet_int w
+  have h2 := six_mul_tet_int ω
+  apply pow_dvd_of_three_mul
+  refine ⟨t * ((w : ℤ) ^ 2 + w * ω + (ω : ℤ) ^ 2 - 1), ?_⟩
+  have : 6 * ((tet w : ℤ) - tet ω) = ((w : ℤ) - ω) * ((w : ℤ) ^ 2 + w * ω + (ω : ℤ) ^ 2 - 1) := by
+    linear_combination h1 - h2
+  rw [ht, pow_succ] at this
+  linarith
+
+lemma tet_congr_odd (w ω b : ℕ) (hw : w % 2 = 1) (ho : ω % 2 = 1)
+    (h : (2 : ℤ) ^ b ∣ (w : ℤ) - ω) : (2 : ℤ) ^ b ∣ (tet w : ℤ) - tet ω := by
+  obtain ⟨t, ht⟩ := h
+  have h1 := six_mul_tet_int w
+  have h2 := six_mul_tet_int ω
+  obtain ⟨u, hu⟩ : ∃ u, w = 2 * u + 1 := ⟨w / 2, by omega⟩
+  obtain ⟨v, hv⟩ : ∃ v, ω = 2 * v + 1 := ⟨ω / 2, by omega⟩
+  apply pow_dvd_of_three_mul
+  refine ⟨t * (2 * (u : ℤ) ^ 2 + 2 * u + 2 * u * v + u + v + 2 * (v : ℤ) ^ 2 + 2 * v + 1), ?_⟩
+  have : 6 * ((tet w : ℤ) - tet ω) = ((w : ℤ) - ω) * ((w : ℤ) ^ 2 + w * ω + (ω : ℤ) ^ 2 - 1) := by
+    linear_combination h1 - h2
+  rw [ht] at this
+  have e : ((w : ℤ) ^ 2 + w * ω + (ω : ℤ) ^ 2 - 1)
+      = 2 * (2 * (u : ℤ) ^ 2 + 2 * u + 2 * u * v + u + v + 2 * (v : ℤ) ^ 2 + 2 * v + 1) := by
+    rw [hu, hv]; push_cast; ring
+  rw [e] at this
+  linarith
+
+end Tetrahedral

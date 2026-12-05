@@ -17,3 +17,21 @@ Goal: Lean theorem `∀ n, Simplex.SumOfAtMost 3 7 n` (standard axioms). Finite 
       constant for octahedral case is e^(10^7) — far beyond B ≈ 6·10^26; no feasible finite bridge from that route.
 - [ ] 3. uniform cover attempt (all four classes mod 4)
 - [ ] backups A–E as evidence dictates
+
+## Round 2 (interval theorem, 4 | n, τ near 936)
+- [x] Small-size adapters `seven_112_small`, `seven_122_small` [Lean]; rule table `cover/rules.py` ↔ Lean theorem names
+      (A111→seven_A, B111→seven_B, A122→seven_122_small, L122a→seven_122, A112→seven_112_small, L112→seven_112, F236→seven_236).
+- [x] Lean infrastructure `lean/Proofs/Uniform/`: Roots (2-adic lifting), Residue (m mod 2^t generic in a),
+      Classify (defS3/def112 → NotExc), Window (rational window inequalities, ε-margin for a ≥ 26).
+- [x] State model (tree3/geo3/joint2): X_i = f_i + (Ω_i mod 32), ΣX = 32g; Z_i = Ω_i>>5, ΣZ = −g; ell = n mod 2^L;
+      3-adic: ρ_i mod 27, n mod 9, a mod 18.  Validated exactly vs integer checker at a = 30, 31, 33.
+- [x] Pure 2-power centres FAIL: n = 1157506780619235437905293507368 (τ ≈ 935.027, 4 | n), realised in a min-width
+      failure box; rescued by centres 6H ((1,1,2) A112/L112, B111) and 9H.
+- Joint tree (joint3: lookahead over discrete + geometry splits) on τ ∈ [935, 937]:
+  - centres f ≤ 1: failures concentrated at a boundary crossing (e=3 even point vs 6H even point, τ* ≈ 936.761);
+  - **depth-0 3-smooth menu has realizable gaps inside [935,937], 4 | n**:
+    n = 91897758008814146030577021456759926905370629836495115985664 (a = 62 ≡ 8 mod 54, τ ≈ 936.9701): exact depth-0
+    checker (all 3-smooth j ≤ 16, all formal rules) finds no certificate; depth 1 covers it: h = 9H/2, (1,2,2), A122/L122a,
+    w = 62259519224899954945, m/h² = 0.1152.  (Also n at τ ≈ 939–940, a = 38: 2-power menu fails, 9H (1,1,1) A111 covers.)
+  - model extended with centres 9H and H/2, 3H/2, 9H/2 (e = −1; one geometric bit β = [f ≥ 1/2]); validated exactly.
+- [ ] Lean checker: stored split choices + leaf candidate index; soundness = Roots + Residue + Classify + Window.
