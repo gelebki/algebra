@@ -104,3 +104,4 @@ import Proofs.Uniform.Smooth
 import Proofs.Uniform.BandCount
 import Proofs.Uniform.OddSelect
 import Proofs.Uniform.BandCount2
+import Proofs.Uniform.BandCount3
