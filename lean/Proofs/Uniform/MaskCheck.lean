@@ -1,5 +1,6 @@
 import Proofs.Uniform.BoxSound
 import Proofs.Uniform.StripCount
+import Proofs.Uniform.Popcount
 
 /-!
 # Bitmask strip checker
@@ -144,7 +145,7 @@ lemma foldl_lor_bit (M : ℕ × ℕ × ℕ → ℕ) (ws : List (ℕ × ℕ × �
 def sqCnt (r : ℕ) : ℕ := (rowL.lookup r).getD 0
 
 def cellCount (ws : List (ℕ × ℕ × ℕ)) : ℕ :=
-  ((List.range 256).map fun r => if sqCnt r = 0 then 0 else sqCnt r * pcF 1024 (uMask ws r)).sum
+  ((List.range 256).map fun r => if sqCnt r = 0 then 0 else sqCnt r * pcS (uMask ws r)).sum
 
 def chunkOK (q0 q1 : ℕ) (L : List (List (ℕ × ℕ × ℕ))) : Bool :=
   (List.range 16).all fun τ => (L.getD τ []).all (wOK q0 q1 τ)
@@ -191,7 +192,7 @@ lemma cell_count_eq (ws : List (ℕ × ℕ × ℕ)) (hws : ∀ w ∈ ws, w.1 < 9
   intro r _
   by_cases h0 : sqCnt r = 0
   · simp [h0]
-  · rw [if_neg h0, pcF_eq]
+  · rw [if_neg h0, pcS_eq]
     have : (range 1024).filter (fun b => (ws.any fun w => (wMask r w).testBit b) = true)
         = (range 1024).filter (fun i => (uMask ws r).testBit i = true) :=
       Finset.filter_congr (fun b _ => by simp only [uMask, foldl_lor_bit, Nat.zero_testBit, Bool.false_or])
