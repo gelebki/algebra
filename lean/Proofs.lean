@@ -152,3 +152,5 @@ import Proofs.Uniform.Broad99
 import Proofs.Uniform.PoolObstruction
 import Proofs.Uniform.Rule456
 import Proofs.Uniform.Window123
+import Proofs.Uniform.Window123Even
+import Proofs.Uniform.Assembly
