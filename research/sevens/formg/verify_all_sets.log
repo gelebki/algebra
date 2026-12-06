@@ -1,1 +1,2 @@
 distinct t^2 mod 256 rows: 44  multiplicities sum 1024
+distinct active sets 4415 (ext144=False): compressed vs original mismatches 0
