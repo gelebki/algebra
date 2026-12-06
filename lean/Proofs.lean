@@ -138,3 +138,4 @@ import Proofs.Uniform.PrimeQuotient
 import Proofs.Uniform.SixScaleClass122
 import Proofs.Uniform.SevenClass122
 import Proofs.Uniform.GapRegression
+import Proofs.Uniform.SevenCountDyadic
