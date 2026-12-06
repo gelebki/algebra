@@ -121,3 +121,5 @@ import Proofs.Uniform.StripCount4
 import Proofs.Uniform.Popcount
 import Proofs.Uniform.Popcount4
 import Proofs.Uniform.MaskCheck4
+import Proofs.Uniform.Rule445Odd
+import Proofs.Uniform.Pair445
