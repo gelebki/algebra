@@ -134,7 +134,9 @@ lemma rowL4_cnt (r : ℕ) (hr : r < 1024) : ((range 4096).filter (fun a => a ^ 2
   simp only [zero_add] at this
   rw [show (4096 : ℕ) = 512 * 8 by norm_num, this]
 
-lemma rowL4_lt : ∀ x ∈ rowL4, x.1 < 1024 := by decide
+lemma rowL4_lt : ∀ x ∈ rowL4, x.1 < 1024 := by
+  have : (rowL4.all fun x => Nat.blt x.1 1024) = true := by decide +kernel
+  simpa [List.all_eq_true] using this
 
 lemma sum_list_ite (N : ℕ) (L : List (ℕ × ℕ)) (hL : ∀ x ∈ L, x.1 < N) (f : ℕ → ℕ) :
     ∑ r ∈ range N, (L.map fun x => if x.1 = r then x.2 else 0).sum * f r = (L.map fun x => x.2 * f x.1).sum := by
@@ -168,7 +170,7 @@ lemma cell_count_eq4 (ws : List (ℕ × ℕ × ℕ)) :
       = cellCount4 ws := by
   rw [rows_sum4 (fun r => ((range 4096).filter (fun b => (ws.any fun w => (wMask4 r w).testBit b) = true)).card),
     cellCount4]
-  congr 1
+  refine congrArg List.sum ?_
   apply List.map_congr_left
   intro x _
   rw [pcS4_eq]
