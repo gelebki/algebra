@@ -141,3 +141,7 @@ import Proofs.Uniform.GapRegression
 import Proofs.Uniform.SevenCountDyadic
 import Proofs.Uniform.FSelect
 import Proofs.Uniform.BlindRecovery
+import Proofs.Uniform.SecondMoment
+import Proofs.Uniform.PoolCore
+import Proofs.Uniform.Pool99
+import Proofs.Uniform.Narrow99
