@@ -131,3 +131,4 @@ import Proofs.Uniform.Ternary445
 import Proofs.Uniform.BoxSound12
 import Proofs.Uniform.StripCount3
 import Proofs.Uniform.MaskCheck12
+import Proofs.Uniform.SixScaleClass
