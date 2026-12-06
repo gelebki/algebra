@@ -268,3 +268,112 @@ theorem six_rule_144 (H m r : ℕ) (hr : 3 * r + 9 * H = 129 * H ^ 3 + 3 * H * m
     push_cast; linear_combination hrz - 3 * (H : ℤ) * hXYZ
 
 end Tetrahedral
+
+namespace Tetrahedral
+
+open Simplex
+
+lemma zmod4_G_even : ∀ x y z : ZMod 4, x ^ 2 + y ^ 2 + 5 * z ^ 2 = 0 → (x = 0 ∨ x = 2) ∧ (y = 0 ∨ y = 2) := by decide
+
+/-- **`4X² + 4Y² + 5Z²`**: `4 ∣ m` and `5m ≠ 4^e(8l+7)`. -/
+theorem rep_445 (m : ℕ) (h4 : 4 ∣ m) (hne : ∀ e l : ℕ, 5 * m ≠ 4 ^ e * (8 * l + 7)) :
+    ∃ X Y Z : ℤ, 4 * X ^ 2 + 4 * Y ^ 2 + 5 * Z ^ 2 = m := by
+  obtain ⟨x, y, z, hG⟩ := G_rep m hne
+  obtain ⟨w, hw⟩ := h4
+  have m4 : ((x : ZMod 4)) ^ 2 + (y : ZMod 4) ^ 2 + 5 * (z : ZMod 4) ^ 2 = 0 := by
+    have := congrArg (Int.cast : ℤ → ZMod 4) hG
+    push_cast at this; rw [this, hw]; push_cast; rw [show (4 : ZMod 4) = 0 from rfl, zero_mul]
+  obtain ⟨ex, ey⟩ := zmod4_G_even _ _ _ m4
+  obtain ⟨X, hX⟩ := two_dvd_of_zmod4 x ex
+  obtain ⟨Y, hY⟩ := two_dvd_of_zmod4 y ey
+  exact ⟨X, Y, z, by rw [← hG, hX, hY]; ring⟩
+
+/-- **Rule (4,4,5).** Centres `4H, 4H, 5H`; `3r + 13H = 253H³ + 3Hm`; `4 ∣ m ≤ 64H²`, `5m ≠ 4^e(8l+7)`. -/
+theorem six_rule_445 (H m r : ℕ) (hr : 3 * r + 13 * H = 253 * H ^ 3 + 3 * H * m) (hm : m ≤ 64 * H ^ 2)
+    (h4 : 4 ∣ m) (hne : ∀ e l : ℕ, 5 * m ≠ 4 ^ e * (8 * l + 7)) : SumOfAtMost 3 6 r := by
+  obtain ⟨X, Y, Z, hXYZ⟩ := rep_445 m h4 hne
+  have hmz : (m : ℤ) ≤ 64 * (H : ℤ) ^ 2 := by exact_mod_cast hm
+  refine six_of_centres r H 4 4 5 X Y Z ?_ ?_ ?_ ?_
+  · exact natAbs_le_of_sq' X _ (by push_cast; nlinarith [sq_nonneg Y, sq_nonneg Z])
+  · exact natAbs_le_of_sq' Y _ (by push_cast; nlinarith [sq_nonneg X, sq_nonneg Z])
+  · exact natAbs_le_of_sq' Z _ (by push_cast; nlinarith [sq_nonneg X, sq_nonneg Y])
+  · have hrz : (3 * r + 13 * H : ℤ) = 253 * H ^ 3 + 3 * H * m := by exact_mod_cast hr
+    push_cast; linear_combination hrz - 3 * (H : ℤ) * hXYZ
+
+end Tetrahedral
+
+namespace Tetrahedral
+
+open Simplex
+
+lemma zmod2_pair : ∀ a b c : ZMod 2, (a ^ 2 + b ^ 2 + c ^ 2 = 0 → (a = b ∧ c = 0) ∨ (a = c ∧ b = 0) ∨ (b = c ∧ a = 0)) := by
+  decide
+
+lemma zmod2_same : ∀ a b c : ZMod 2, a = b ∨ a = c ∨ b = c := by decide
+
+lemma dvd2_of_zmod2 (t : ℤ) (h : (t : ZMod 2) = 0) : 2 ∣ t := (ZMod.intCast_zmod_eq_zero_iff_dvd t 2).mp h
+
+lemma half_sum (a b : ℤ) (h : ((a : ZMod 2)) = (b : ZMod 2)) : ∃ u v : ℤ, a = u + v ∧ b = u - v := by
+  have : ((a - b : ℤ) : ZMod 2) = 0 := by push_cast; rw [h]; ring
+  obtain ⟨k, hk⟩ := dvd2_of_zmod2 _ this
+  exact ⟨b + k, k, by omega, by omega⟩
+
+/-- **`x² + y² + 2z²`**: whenever `2m ≠ 4^e(8l+7)`. -/
+theorem rep_112 (m : ℕ) (hne : ∀ e l : ℕ, 2 * m ≠ 4 ^ e * (8 * l + 7)) :
+    ∃ X Y Z : ℤ, X ^ 2 + Y ^ 2 + 2 * Z ^ 2 = m := by
+  obtain ⟨a, b, c, h⟩ := ThreeSquares.legendre (2 * m) hne
+  have hz : (a : ℤ) ^ 2 + (b : ℤ) ^ 2 + (c : ℤ) ^ 2 = 2 * m := by exact_mod_cast h
+  have h2 : ((a : ℤ) : ZMod 2) ^ 2 + ((b : ℤ) : ZMod 2) ^ 2 + ((c : ℤ) : ZMod 2) ^ 2 = 0 := by
+    have := congrArg (Int.cast : ℤ → ZMod 2) hz
+    push_cast at this ⊢; rw [this, show (2 : ZMod 2) = 0 from rfl, zero_mul]
+  have fin : ∀ A B C : ℤ, A ^ 2 + B ^ 2 + C ^ 2 = 2 * m → (A : ZMod 2) = (B : ZMod 2) → (C : ZMod 2) = 0 →
+      ∃ X Y Z : ℤ, X ^ 2 + Y ^ 2 + 2 * Z ^ 2 = m := by
+    intro A B C hABC hAB hC
+    obtain ⟨u, v, rfl, rfl⟩ := half_sum A B hAB
+    obtain ⟨w, rfl⟩ := dvd2_of_zmod2 C hC
+    exact ⟨u, v, w, by linarith [hABC]⟩
+  rcases zmod2_pair _ _ _ h2 with ⟨e1, e2⟩ | ⟨e1, e2⟩ | ⟨e1, e2⟩
+  · exact fin a b c hz e1 e2
+  · exact fin a c b (by linarith) e1 e2
+  · exact fin b c a (by linarith) e1 e2
+
+/-- **`x² + 2y² + 2z²`**: whenever `m ≠ 4^e(8l+7)`. -/
+theorem rep_122 (m : ℕ) (hne : ∀ e l : ℕ, m ≠ 4 ^ e * (8 * l + 7)) :
+    ∃ X Y Z : ℤ, X ^ 2 + 2 * Y ^ 2 + 2 * Z ^ 2 = m := by
+  obtain ⟨a, b, c, h⟩ := ThreeSquares.legendre m hne
+  have hz : (a : ℤ) ^ 2 + (b : ℤ) ^ 2 + (c : ℤ) ^ 2 = m := by exact_mod_cast h
+  have fin : ∀ A B C : ℤ, A ^ 2 + B ^ 2 + C ^ 2 = m → (B : ZMod 2) = (C : ZMod 2) →
+      ∃ X Y Z : ℤ, X ^ 2 + 2 * Y ^ 2 + 2 * Z ^ 2 = m := by
+    intro A B C hABC hBC
+    obtain ⟨u, v, rfl, rfl⟩ := half_sum B C hBC
+    exact ⟨A, u, v, by linarith [hABC]⟩
+  rcases zmod2_same (a : ZMod 2) (b : ZMod 2) (c : ZMod 2) with e | e | e
+  · exact fin c a b (by linarith) (by exact_mod_cast e)
+  · exact fin b a c (by linarith) (by exact_mod_cast e)
+  · exact fin a b c hz (by exact_mod_cast e)
+
+/-- **Rule (1,1,2).** Centres `H, H, 2H`; `3r + 4H = 10H³ + 3Hm`; `m ≤ H²`; `2m ≠ 4^e(8l+7)`. -/
+theorem six_rule_112 (H m r : ℕ) (hr : 3 * r + 4 * H = 10 * H ^ 3 + 3 * H * m) (hm : m ≤ H ^ 2)
+    (hne : ∀ e l : ℕ, 2 * m ≠ 4 ^ e * (8 * l + 7)) : SumOfAtMost 3 6 r := by
+  obtain ⟨X, Y, Z, hXYZ⟩ := rep_112 m hne
+  have hmz : (m : ℤ) ≤ (H : ℤ) ^ 2 := by exact_mod_cast hm
+  refine six_of_centres r H 1 1 2 X Y Z ?_ ?_ ?_ ?_
+  · exact natAbs_le_of_sq' X _ (by push_cast; nlinarith [sq_nonneg Y, sq_nonneg Z])
+  · exact natAbs_le_of_sq' Y _ (by push_cast; nlinarith [sq_nonneg X, sq_nonneg Z])
+  · exact natAbs_le_of_sq' Z _ (by push_cast; nlinarith [sq_nonneg X, sq_nonneg Y])
+  · have hrz : (3 * r + 4 * H : ℤ) = 10 * H ^ 3 + 3 * H * m := by exact_mod_cast hr
+    push_cast; linear_combination hrz - 3 * (H : ℤ) * hXYZ
+
+/-- **Rule (1,2,2).** Centres `H, 2H, 2H`; `3r + 5H = 17H³ + 3Hm`; `m ≤ H²`; `m ≠ 4^e(8l+7)`. -/
+theorem six_rule_122 (H m r : ℕ) (hr : 3 * r + 5 * H = 17 * H ^ 3 + 3 * H * m) (hm : m ≤ H ^ 2)
+    (hne : ∀ e l : ℕ, m ≠ 4 ^ e * (8 * l + 7)) : SumOfAtMost 3 6 r := by
+  obtain ⟨X, Y, Z, hXYZ⟩ := rep_122 m hne
+  have hmz : (m : ℤ) ≤ (H : ℤ) ^ 2 := by exact_mod_cast hm
+  refine six_of_centres r H 1 2 2 X Y Z ?_ ?_ ?_ ?_
+  · exact natAbs_le_of_sq' X _ (by push_cast; nlinarith [sq_nonneg Y, sq_nonneg Z])
+  · exact natAbs_le_of_sq' Y _ (by push_cast; nlinarith [sq_nonneg X, sq_nonneg Z])
+  · exact natAbs_le_of_sq' Z _ (by push_cast; nlinarith [sq_nonneg X, sq_nonneg Y])
+  · have hrz : (3 * r + 5 * H : ℤ) = 17 * H ^ 3 + 3 * H * m := by exact_mod_cast hr
+    push_cast; linear_combination hrz - 3 * (H : ℤ) * hXYZ
+
+end Tetrahedral
