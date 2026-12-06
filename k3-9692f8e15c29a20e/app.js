@@ -1,0 +1,1049 @@
+/* Kolokwium 3 (zadania z kolokwium) — interfejs: listy, zadania, wzory, przykłady (bez XP, rankingu i statystyk) */
+(function () {
+  'use strict';
+  const A = window.AQ;
+  const $ = (s, el = document) => el.querySelector(s);
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'html') el.innerHTML = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const k of kids.flat()) if (k != null && k !== false) el.append(k.nodeType ? k : document.createTextNode(k));
+    return el;
+  };
+
+  /* ---------------- ikony ---------------- */
+  const IC = {
+    star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>',
+    solved: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg>',
+    flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3.5 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.4 1.2-4 2.5-5 .1 1.6.8 2.7 2 3.2C10.6 8.6 11 5 12 2z"/></svg>',
+    sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+    mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+    bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/></svg>',
+    dice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>',
+    flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
+    kbd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>',
+    next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  };
+  const logoSVG = '<svg viewBox="0 0 32 32" fill="none"><rect x="1" y="1" width="30" height="30" rx="9" fill="var(--brand)"/><path d="M6 16h20M16 6v20" stroke="var(--brand-ink)" stroke-opacity=".45" stroke-width="1.6"/><circle cx="16" cy="16" r="7.5" stroke="var(--brand-ink)" stroke-width="2"/><path d="M16 16l5.3-5.3" stroke="var(--brand-ink)" stroke-width="2" stroke-linecap="round"/><circle cx="21.3" cy="10.7" r="2.4" fill="var(--xp)"/></svg>';
+
+  /* ---------------- stan ---------------- */
+  const KEY = 'kolokwium-kol3-v1';
+  const blank = () => ({ practice: {}, items: {}, parts: {}, pc: {}, sound: true });
+  let S = blank();
+  try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) { /* bez pamięci */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignoruj */ } };
+
+  /* ---------------- dźwięk (WebAudio) ---------------- */
+  let AC = null;
+  const ac = () => { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } } if (AC && AC.state === 'suspended') AC.resume(); return AC; };
+  function tone(freq, t0, dur, type = 'sine', gain = 0.12, slide = 0) {
+    const c = ac(); if (!c || !S.sound) return;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, c.currentTime + t0);
+    if (slide) o.frequency.exponentialRampToValueAtTime(freq * slide, c.currentTime + t0 + dur);
+    g.gain.setValueAtTime(0.0001, c.currentTime + t0);
+    g.gain.exponentialRampToValueAtTime(gain, c.currentTime + t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t0 + dur);
+    o.connect(g).connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + 0.05);
+  }
+  const SFX = {
+    click: () => tone(880, 0, 0.05, 'triangle', 0.04),
+    key: () => tone(1200 + Math.random() * 200, 0, 0.035, 'sine', 0.03),
+    correct: () => { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => { tone(f, i * 0.075, 0.32, 'triangle', 0.11); tone(f * 2, i * 0.075, 0.18, 'sine', 0.03); }); },
+    wrong: () => { tone(392, 0, 0.18, 'sine', 0.05); tone(330, 0.1, 0.26, 'sine', 0.045); },
+    star: () => { [1318.5, 1568, 2093].forEach((f, i) => tone(f, i * 0.09, 0.25, 'sine', 0.07)); },
+    level: () => { [392, 523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => { tone(f, i * 0.09, 0.45, 'triangle', 0.1); }); tone(1568, 0.6, 0.8, 'sine', 0.06); },
+    hint: () => { tone(660, 0, 0.12, 'sine', 0.06); tone(990, 0.08, 0.16, 'sine', 0.05); },
+    whoosh: () => tone(300, 0, 0.18, 'sine', 0.04, 2.5),
+  };
+
+  /* ---------------- konfetti ---------------- */
+  let fxCanvas = null, parts = [], fxRun = false;
+  const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function confetti(n = 60, x = innerWidth / 2, y = innerHeight / 2.2, spread = 1, pal) {
+    if (reduced()) return;
+    if (!fxCanvas) { fxCanvas = h('canvas', { class: 'fx' }); document.body.append(fxCanvas); }
+    const cs = getComputedStyle(document.documentElement);
+    const bcs = getComputedStyle(document.body);
+    const cols = pal === 'gold' ? ['--g3', '--g2', '--g2', '--g1', '--g4', '--xp'].map(v => bcs.getPropertyValue(v).trim() || '#fc0') : ['--xp', '--l1', '--l2', '--l3', '--brand', '--ok'].map(v => cs.getPropertyValue(v).trim() || '#fc0');
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, s = (4 + Math.random() * 8) * spread;
+      parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 6 * spread, r: 3 + Math.random() * 5, c: cols[i % cols.length], rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, life: 90 + Math.random() * 50, sh: Math.random() < 0.3 ? 1 : 0 });
+    }
+    if (!fxRun) { fxRun = true; requestAnimationFrame(fxStep); }
+  }
+  function fxStep() {
+    const c = fxCanvas, dpr = devicePixelRatio || 1;
+    if (c.width !== innerWidth * dpr) { c.width = innerWidth * dpr; c.height = innerHeight * dpr; }
+    const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.life > 0);
+    for (const p of parts) {
+      p.vy += 0.32; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life--;
+      g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.globalAlpha = Math.min(1, p.life / 30); g.fillStyle = p.c;
+      if (p.sh) { g.beginPath(); g.arc(0, 0, p.r * 0.7, 0, 7); g.fill(); } else g.fillRect(-p.r, -p.r / 2.5, p.r * 2, p.r / 1.25);
+      g.restore();
+    }
+    if (parts.length) requestAnimationFrame(fxStep); else { fxRun = false; g.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  function toast(title, sub, icon = 'trophy') {
+    const t = h('div', { class: 'toast' }, h('span', { html: IC[icon] }), h('div', {}, h('b', {}, title), sub ? h('small', {}, typeof sub === 'string' && sub.includes('$') ? md(sub) : sub) : ''));
+    $('#toasts').append(t); setTimeout(() => { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 3600);
+  }
+
+  /* ---------------- matematyka ---------------- */
+  let mjReady = false; const texCache = new Map();
+  function texNode(tex, display) {
+    const key = (display ? 'D' : 'I') + tex;
+    if (mjReady) {
+      let svg = texCache.get(key);
+      if (!svg) {
+        try { const node = MathJax.tex2svg(tex, { display: !!display }); svg = node.outerHTML; } catch (e) { svg = null; }
+        if (svg && /data-mjx-error|merror/.test(svg)) { console.warn('TeX error', tex); }
+        texCache.set(key, svg);
+      }
+      if (svg) { const t = document.createElement('template'); t.innerHTML = svg; return t.content.firstChild; }
+    }
+    return h('span', { class: 'tex-fallback' }, tex);
+  }
+  // \begin{wrap}…\end{wrap}: długi wzór łamany na telefonie w wiersze, na szerokim ekranie w jednej linijce
+  const wideScreen = () => { try { return innerWidth >= 760; } catch (e) { return true; } };
+  function wrapTex(tex) {
+    if (!/\\begin\{wrap\}/.test(tex)) return tex;
+    // szeroki ekran: jedna linijka — usuwamy tylko \\ i & najwyższego poziomu (nie te w macierzach/wyznacznikach w środku)
+    const flat = inner => { let out = '', d = 0; for (let i = 0; i < inner.length; i++) {
+      if (inner.startsWith('\\begin{', i)) d++; else if (inner.startsWith('\\end{', i)) d--;
+      if (d === 0 && inner.startsWith('\\\\', i)) { out += ' '; i++; continue; }
+      if (d === 0 && inner[i] === '&') continue;
+      out += inner[i]; } return out.replace(/\\qquad/g, ''); };
+    return tex.replace(/\\begin\{wrap\}([\s\S]*?)\\end\{wrap\}/g, (m, inner) => wideScreen() ? flat(inner) : '\\begin{aligned}' + inner + '\\end{aligned}');
+  }
+  // kosmetyka zapisu z generatorów: 1x → x, −1i → −i, +0y → (nic), 0a+… → …, (…)^{1} → (…)
+  function tidyTex(tex) {
+    let t = tex;
+    t = t.replace(/(^|[=+\-(,{&\s]|\\\\|\\begin\{cases\})1(?=[a-zA-Z])(?!(?:cdot|ldots|quad|frac|left|right|mid|equiv|pmod|in|to|sqrt|text)\b)/g, '$1');
+    t = t.replace(/[+-]0(?:[a-zA-Z](?:_\{?\d+\}?)?)(?![a-zA-Z0-9^{])/g, '');
+    t = t.replace(/(^|[=(&{]|\\\\|\\begin\{cases\})(\s*)0[a-zA-Z](?:_\{?\d+\}?)?(?![a-zA-Z0-9^])\s*\+/g, '$1$2').replace(/(^|[=(&{]|\\\\|\\begin\{cases\})(\s*)0[a-zA-Z](?:_\{?\d+\}?)?(?![a-zA-Z0-9^])\s*-/g, '$1$2-');
+    t = t.replace(/=0\+(?=[0-9a-z(\\])/g, '=');
+    t = t.replace(/(\)|\\right\))\^\{1\}(?![0-9])/g, '$1');
+    return t;
+  }
+  A.tidyTex = tidyTex;
+  function md(markup) {
+    const frag = document.createDocumentFragment();
+    for (const p of A.mdToTexParts(String(markup))) {
+      if (p.text !== undefined) { const s = h('span', { html: p.text }); frag.append(s); }
+      else frag.append(texNode(wrapTex(tidyTex(p.tex)), p.display));
+    }
+    return frag;
+  }
+  const mdEl = (tag, markup, attrs = {}) => { const el = h(tag, attrs); el.append(md(markup)); return el; };
+
+  /* ---------------- dane pomocnicze ---------------- */
+  const LISTS = A.lists;
+  const itemKey = (t, i) => t.id + '#' + i;
+  LISTS.forEach(L => { if (!L.subject) L.subject = 'alg'; });
+  const SUBJ = [{ id: 'alg', name: 'Liczby zespolone, układy, geometria', short: 'Kolokwium', color: '#f0b65a' }];
+  const tid = t => t.no || String(t.id).replace(/^[PE]/, '');
+  const lhash = i => LISTS[i].id;
+  const subjOf = i => (LISTS[i] && LISTS[i].subject) || 'alg';
+  const subjLists = sid => LISTS.map((L, i) => (L.subject === sid ? i : -1)).filter(i => i >= 0);
+  const subjProgress = sid => subjLists(sid).reduce((a, i) => { const p = listProgress(LISTS[i]); a.solved += p.solved; a.total += p.total; return a; }, { solved: 0, total: 0 });
+  const curSubj = () => (V.view === 'list' || V.view === 'task' ? subjOf(V.list) : (S.subj || subjOf(V.list)));
+  function taskProgress(t) {
+    let solved = 0, practiced = 0, practicable = 0;
+    t.items.forEach((it, i) => { const k = itemKey(t, i); if (S.items[k]) solved++; if (!['order', 'guided'].includes(it.type || 'fields')) { practicable++; if ((S.practice || {})[k] >= 1) practiced++; } });
+    const total = t.items.length;
+    return { solved, total, done: solved === total, practiced, practicable };
+  }
+  function listProgress(L) {
+    let s = 0, t = 0, done = 0;
+    for (const task of L.tasks) { const p = taskProgress(task); s += p.solved; t += p.total; if (p.done) done++; }
+    return { solved: s, total: t, done, tasks: L.tasks.length };
+  }
+  // żółty pasek postępu zadania; prev — poprzedni ułamek (do animacji przyrostu)
+  function pbarEl(solved, total, opts = {}) {
+    const f = total ? solved / total : 0, full = solved >= total && total > 0;
+    const i = h('i', { style: 'width:' + (100 * (opts.from != null ? opts.from : f)) + '%' });
+    const el = h('div', { class: 'pbar' + (full && !opts.burst ? ' full' : '') + (opts.cls ? ' ' + opts.cls : ''), role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(solved), 'aria-label': solved + ' z ' + total + ' podpunktów' }, i);
+    if (opts.from != null && opts.from !== f) requestAnimationFrame(() => requestAnimationFrame(() => { i.style.width = (100 * f) + '%'; }));
+    if (opts.burst) setTimeout(() => barBurst(el, total === 1 ? 'GOTOWE!' : 'KOMPLET!'), total === 1 ? 250 : 550);
+    return el;
+  }
+  function barBurst(el, label = 'KOMPLET!') {
+    if (!el.isConnected) return;
+    el.classList.add('full', 'burst');
+    const r = el.getBoundingClientRect(), x = r.right - 4, y = r.top + r.height / 2;
+    const small = label !== 'KOMPLET!';
+    if (small) SFX.star(); else SFX.level();
+    confetti(small ? 45 : 110, x, y, small ? 0.8 : 1.1, 'gold');
+    if (!reduced()) {
+      const flash = h('div', { class: 'barflash', style: `left:${r.left - 12}px;top:${r.top - 12}px;width:${r.width + 24}px;height:${r.height + 24}px` });
+      const ring = h('div', { class: 'shock', style: `left:${x}px;top:${y}px` });
+      document.body.append(flash, ring);
+      for (let k = 0; k < 22; k++) {
+        const a = Math.PI * 2 * k / 22 + Math.random() * 0.3, d = 50 + Math.random() * 70;
+        const sp = h('div', { class: 'bspark', style: `left:${x}px;top:${y}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px;animation-delay:${Math.random() * 80}ms` });
+        document.body.append(sp); setTimeout(() => sp.remove(), 1000);
+      }
+      const lab = h('div', { class: 'komplet', style: `left:${Math.min(innerWidth - 100, Math.max(100, r.left + r.width / 2))}px;top:${r.top - 6}px` }, label);
+      document.body.append(lab);
+      setTimeout(() => { flash.remove(); ring.remove(); }, 900); setTimeout(() => lab.remove(), 1700);
+    }
+    setTimeout(() => el.classList.remove('burst'), 1200);
+  }
+  function ringSVG(frac, size, stroke, color) {
+    const r = (size - stroke) / 2, c = 2 * Math.PI * r;
+    return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${stroke}"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - Math.max(0, Math.min(1, frac)))}" style="transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)"/></svg>`;
+  }
+
+  /* ---------------- sesja zadania ---------------- */
+  let V = { view: 'list', list: 0 }; // aktualny widok
+  let T = null; // sesja zadania
+
+  function startTask(li, ti, idx) {
+    const L = LISTS[li], task = L.tasks[ti];
+    if (idx == null) { idx = task.items.findIndex((_, i) => !S.items[itemKey(task, i)]); if (idx < 0) idx = 0; }
+    T = { li, ti, L, task, idx, mode: 'orig', item: task.items[idx], origKey: itemKey(task, idx) };
+    resetAttempt();
+    V = { view: 'task', list: li };
+    setHash('t' + task.id.replace('.', '-')); S.subj = L.subject; S.subjList = Object.assign(S.subjList || {}, { [L.subject]: li });
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function resetAttempt() { if (T) T.gs = null; if (T && T.item && T.item._again && (T.item.type || 'fields') === 'fields') { delete T.item._mc; T.item._again = false; } // ponowne podejście: odpowiedzi ABCD w nowej kolejności (tak/nie zostaje „tak” → „nie”)
+    if (T.mode === 'orig' && T._lastKey !== T.origKey) { T.tried = false; T._lastKey = T.origKey; } T.sel = []; T.mcStep = 0; T.mcRev = null; T.vals = []; T.choice = new Set(); T.order = []; T.pool = null; T.status = 'answering'; T.usedW = false; T.usedP = false; T.marks = null; T.msgs = []; T.focus = 0; }
+  function startVariant() {
+    const gk = T.task.items[T.idx].gk || T.item.gk;
+    let it; for (let k = 0; k < 6; k++) { it = T.task.gen(gk); if (!T.item || it.q !== T.item.q) break; }
+    it.gk = it.gk || gk;
+    T.mode = T.mode === 'quick' ? 'quick' : 'var'; T.item = it; resetAttempt(); render(); SFX.whoosh();
+    window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+  }
+  const practiceN = () => (S.practice || {})[T.origKey] || 0;
+  function startQuick(li) {
+    const L = LISTS[li]; const items = [];
+    const tasks = L.tasks.filter(t => t.gen);
+    for (let k = 0; k < 10; k++) {
+      const t = tasks[Math.floor(Math.random() * tasks.length)];
+      const gks = [...new Set(t.items.map(i => i.gk).filter(Boolean))];
+      const gk = gks.length ? gks[Math.floor(Math.random() * gks.length)] : undefined;
+      try { const it = t.gen(gk); it.gk = it.gk || gk; it._task = t; items.push(it); } catch (e) { k--; }
+    }
+    T = { li, ti: 0, L, task: items[0]._task, idx: 0, mode: 'quick', item: items[0], quick: { items, i: 0, score: 0 } };
+    resetAttempt(); V = { view: 'task', list: li }; render(); window.scrollTo({ top: 0 });
+  }
+
+  /* ---------------- sprawdzanie ---------------- */
+  function evalCustom(item) {
+    try { return item.check(item.fields.map((f, i) => A.evaluate(A.parse(T.vals[i] || '', f.vars || []), {}))); } catch (e) { return null; }
+  }
+  function submit() {
+    if (T.status !== 'answering') return;
+    T.doneBefore = T.mode === 'quick' ? true : taskProgress(T.task).done; T.prevFrac = T.mode === 'quick' ? 0 : (p0 => p0.solved / p0.total)(taskProgress(T.task));
+    const it = T.item; const type = it.type || 'fields';
+    let ok = false;
+    if (type === 'fields') {
+      const mc = A.buildMC(it);
+      if (mc.groups.some((g, i) => T.sel[i] == null)) { toast('Wybierz odpowiedź', 'Zaznacz jedną opcję w każdej grupie', 'flag'); return; }
+      ok = mc.groups.every((g, i) => g.opts[T.sel[i]].ok);
+    } else if (false) {
+      const res = it.fields.map((f, i) => A.checkField(f, T.vals[i]));
+      if (it.check) {
+        const inv = it.fields.map((f, i) => (T.vals[i] || '').trim() ? null : { status: 'invalid', msg: 'Uzupełnij pole' });
+        if (inv.some(Boolean)) { T.msgs = inv.map(x => x && x.msg); render(); return; }
+        const r = evalCustom(it); if (r === null) { T.msgs = it.fields.map(() => 'Wpisz liczby całkowite'); render(); return; }
+        ok = r; T.marks = it.fields.map(() => ok);
+      } else {
+        const inv = res.map(r => r.status === 'invalid' ? r.msg : null);
+        if (inv.some(Boolean)) { T.msgs = inv; render(); const i = inv.findIndex(Boolean); focusField(i); SFX.click(); return; }
+        T.marks = res.map(r => r.status === 'ok'); ok = T.marks.every(Boolean);
+      }
+    } else if (type === 'choice') {
+      if (!T.choice.size) { toast('Wybierz odpowiedź', 'Zaznacz co najmniej jedną opcję', 'flag'); return; }
+      const want = new Set(it.choice.correct);
+      ok = want.size === T.choice.size && [...want].every(x => T.choice.has(x));
+    } else if (type === 'guided') {
+      ok = true;
+      if (T.gs.misses && T.mode === 'orig' && !S.items[T.origKey]) { S.tried = S.tried || {}; S.tried[T.origKey] = true; }
+    } else if (type === 'order') {
+      if (!T.order.length) { toast('Ułóż dowód', 'Klikaj kroki w kolejności', 'flag'); return; }
+      const n = it.order.steps.length;
+      ok = T.order.length === n && T.order.every((k, i) => k === i);
+    }
+    T.status = ok ? 'correct' : 'wrong';
+    if (type === 'fields') it._again = true;
+    const isOrig = T.mode === 'orig';
+    // zaliczanie części osobno (zadania z kilkoma grupami odpowiedzi)
+    const grps = type === 'fields' ? A.buildMC(it).groups : null, nG = grps ? grps.length : 1;
+    const marks = grps ? grps.map((g, i) => !!(g.opts[T.sel[i]] && g.opts[T.sel[i]].ok)) : [ok];
+    S.parts = S.parts || {};
+    const prevParts = (isOrig && nG > 1 && S.parts[T.origKey]) || [];
+    T.partial = null;
+    if (ok) {
+      if (isOrig) {
+        if (!S.items[T.origKey]) S.items[T.origKey] = 'done';
+        delete S.parts[T.origKey];
+      } else if (T.mode === 'var') {
+        S.pc = S.pc || {}; const k = S.pc[T.origKey] || 0; S.pc[T.origKey] = k + 1;
+        S.practice = S.practice || {}; S.practice[T.origKey] = Math.min(3, k + 1);
+        if (k + 1 === 3) setTimeout(() => { toast('Seria podobnych ukończona', 'Podpunkt ' + (T.task.items[T.idx].label || '') + ' opanowany', 'star'); SFX.star(); }, 900);
+        if (!S.items[T.origKey]) { S.items[T.origKey] = 'done'; T.redeemed = true; delete S.parts[T.origKey]; }
+      } else T.quick.score++;
+      SFX.correct();
+      const r = $('#card') ? $('#card').getBoundingClientRect() : null;
+      confetti(T.mode === 'quick' ? 30 : 55, r ? r.left + r.width / 2 : undefined, r ? r.top + 80 : undefined, 0.9);
+    } else {
+      // część odpowiedzi dobra: te części zostają zaliczone, przy kolejnym podejściu poprawia się tylko błędne
+      if (isOrig && nG > 1 && !S.items[T.origKey]) {
+        const merged = marks.map((m, i) => m || !!prevParts[i]);
+        if (marks.some(Boolean)) S.parts[T.origKey] = merged;
+        T.partial = { done: merged.filter(Boolean).length, n: nG };
+      }
+      if (isOrig) T.tried = true;
+      SFX.wrong();
+    }
+    const justDone = ok && T.mode !== 'quick' && !T.doneBefore && taskProgress(T.task).done;
+    const bigTask = T.task.items.length > 1; // zadania z jednym podpunktem: bez okienka i bez przewijania
+    if (justDone) { T.justDone = true; if (bigTask) cqHold = Date.now() + 1300; }
+    save();
+    render();
+    const fb = $('#feedback'), tpEl = $('.tprog');
+    if (justDone && bigTask && tpEl) tpEl.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' });
+    else if (fb) fb.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+    if (justDone && bigTask) { const p = taskProgress(T.task), tt = T; celebrate(500, () => taskDone(p, tt)); }
+    else if (justDone) toast('Zadanie ' + tid(T.task) + ' zaliczone', '', 'star');
+  }
+  // następne zadanie z niezaliczonymi podpunktami w tej samej liście; gdy lista zrobiona — powrót do mapy
+  function goNextTask(li, ti) {
+    const L0 = LISTS[li];
+    let hit = -1;
+    for (let k = 1; k <= L0.tasks.length; k++) { const t2 = (ti + k) % L0.tasks.length, p = taskProgress(L0.tasks[t2]); if (p.solved < p.total) { hit = t2; break; } }
+    if (hit < 0) { T = null; V = { view: 'list', list: li }; setHash(lhash(li)); render(); window.scrollTo({ top: 0, behavior: 'auto' }); return; }
+    startTask(li, hit); SFX.whoosh();
+    window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+  }
+  function goNext() {
+    if (T.mode === 'quick') {
+      const q = T.quick; q.i++;
+      if (q.i >= q.items.length) return quickDone();
+      T.item = q.items[q.i]; T.task = T.item._task; resetAttempt(); render(); SFX.whoosh(); return;
+    }
+    const task = T.task; const n = task.items.length;
+    let next = -1;
+    for (let k = 1; k <= n; k++) { const j = (T.idx + k) % n; if (!S.items[itemKey(task, j)]) { next = j; break; } }
+    if (next < 0) { goNextTask(T.li, T.ti); return; }
+    T.idx = next; T.mode = 'orig'; T.item = task.items[next]; T.origKey = itemKey(task, next); T.redeemed = false; resetAttempt(); render(); SFX.whoosh();
+    window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
+  }
+
+  /* ---------------- modale ---------------- */
+  // kolejka „świętowania”: odznaki (od najfajniejszej) → ukończone zadanie → nowy poziom
+  const CQ = []; let cqBusy = false, cqTimer = null, cqSeq = 0, cqIn = false, cqHold = 0;
+  function celebrate(prio, fn) { if (cqBusy && !cqIn && !document.querySelector('.modal')) cqBusy = false; if (prio === 400 && CQ.some(x => x.prio === 400)) return; CQ.push({ prio, fn, seq: cqSeq++ }); if (!cqBusy) { clearTimeout(cqTimer); cqTimer = setTimeout(cqNext, Math.max(750, cqHold - Date.now())); } }
+  function cqNext() {
+    if (!CQ.length) { cqBusy = false; return; }
+    CQ.sort((a, b) => b.prio - a.prio || a.seq - b.seq);
+    cqBusy = true; const it = CQ.shift();
+    cqIn = true; try { it.fn(); } catch (e) { cqBusy = false; } cqIn = false;
+    if (!document.querySelector('.modal')) setTimeout(cqNext, 300);
+  }
+  function closeOverlays() { const had = !!document.querySelector('.modal'); document.querySelectorAll('.scrim,.drawer,.modal').forEach(e => e.remove()); if (had && cqBusy) setTimeout(cqNext, 280); }
+  function modal(content, onClose) {
+    document.querySelectorAll('.scrim,.drawer,.modal').forEach(e => e.remove());
+    const scrim = h('div', { class: 'scrim', onclick: () => { closeOverlays(); onClose && onClose(); } });
+    const m = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true' }, content);
+    document.body.append(scrim, m);
+    const b = m.querySelector('button'); if (b) b.focus();
+    return m;
+  }
+  function taskDone(p, tt) {
+    tt = tt || T; if (!tt) return;
+    const R = 58, Cc = 2 * Math.PI * R;
+    const ring = h('div', { class: 'finring', html: `<svg viewBox="0 0 140 140"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--g3)"/><stop offset=".5" stop-color="var(--xp)"/><stop offset="1" stop-color="var(--g1)"/></linearGradient></defs><circle cx="70" cy="70" r="${R}" class="trk"/><circle cx="70" cy="70" r="${R}" class="arc" stroke-dasharray="${Cc}" stroke-dashoffset="${Cc}"/></svg><span class="rays"></span><span class="wave"></span><span class="wave w2"></span><b class="cnt">0</b><small>/ ${p.total}</small>` });
+    const num = ring.querySelector('.cnt');
+    if (reduced()) { ring.classList.add('boom'); num.textContent = p.total; ring.querySelector('.arc').style.strokeDashoffset = 0; }
+    else {
+      requestAnimationFrame(() => requestAnimationFrame(() => { ring.querySelector('.arc').style.strokeDashoffset = 0; }));
+      const t0 = performance.now(), D = 700;
+      const tick = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); num.textContent = Math.round(e * p.total); if (k < 1) requestAnimationFrame(tick); else { ring.classList.add('boom'); SFX.level(); confetti(220, innerWidth / 2, innerHeight / 2 - 60, 1.5, 'gold'); setTimeout(() => confetti(120, innerWidth / 2, innerHeight / 2 - 60, 1.1), 260); } };
+      requestAnimationFrame(tick);
+    }
+    modal([h('div', { class: 'muted' }, 'Zadanie ' + tid(tt.task)), ring, h('h2', { class: 'fintitle' }, p.total === 1 ? 'Gotowe!' : 'Komplet!'),
+      h('p', {}, (p.total === 1 ? 'Zadanie zaliczone' : 'Wszystkie ' + p.total + ' ' + (p.total % 10 >= 2 && p.total % 10 <= 4 && (p.total % 100 < 12 || p.total % 100 > 14) ? 'podpunkty zaliczone' : 'podpunktów zaliczonych')) + '. Podobne przykłady możesz dalej robić dla treningu.'),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => { closeOverlays(); goNextTask(tt.li, tt.ti); } }, 'Dalej', h('span', { html: IC.next })), h('button', { class: 'btn', onclick: () => { closeOverlays(); const li = tt.li; T = null; V = { view: 'list', list: li }; setHash(lhash(li)); render(); } }, 'Wróć do mapy'))]);
+  }
+  function quickDone() {
+    const q = T.quick;
+    const li0 = T.li; celebrate(300, () => quickModal(q, li0));
+  }
+  function quickModal(q, li) {
+    SFX.level(); confetti(80 + q.score * 8, innerWidth / 2, innerHeight / 3, 1.1);
+    modal([h('div', { class: 'muted' }, 'Szybka runda — ' + (SUBJ.find(x => x.id === LISTS[li].subject) || SUBJ[0]).short + ', ' + LISTS[li].title), h('div', { class: 'big' }, String(q.score)), h('h2', {}, q.score === 1 ? 'rozwiązany przykład' : q.score >= 2 && q.score <= 4 ? 'rozwiązane przykłady' : 'rozwiązanych przykładów'),
+      h('p', {}, 'na ' + q.items.length + ' losowych przykładów'),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => { closeOverlays(); startQuick(li); } }, 'Jeszcze raz'), h('button', { class: 'btn', onclick: () => { closeOverlays(); T = null; V = { view: 'list', list: li }; render(); } }, 'Mapa'))]);
+  }
+  function drawer(title, icon, body) {
+    closeOverlays();
+    const scrim = h('div', { class: 'scrim', onclick: closeOverlays });
+    const d = h('aside', { class: 'drawer', role: 'dialog', 'aria-label': title },
+      h('header', {}, h('span', { html: icon, style: 'width:24px;height:24px;color:var(--hue);display:grid' }), h('h3', {}, title), h('button', { class: 'iconbtn', 'aria-label': 'Zamknij', onclick: closeOverlays, html: IC.x })),
+      h('div', { class: 'body' }, body));
+    d.classList.add('h-' + LISTS[T ? T.li : 0].hue);
+    document.body.append(scrim, d);
+    d.querySelector('header button').focus();
+  }
+  function showWzory() {
+    if (!T.usedW && T.status === 'answering') { T.usedW = true; }
+    SFX.hint();
+    const task = T.task;
+    const orig = T.mode === 'quick' ? T.item : task.items[T.idx]; const gk = (orig && orig.gk) || T.item.gk;
+    const list = A.wzoryFor(task, orig, gk, T.item);
+    drawer('Wzory', IC.bulb, [
+      h('p', { class: 'dnote' }, 'Wszystko, czego potrzeba do tego przykładu. Kliknij ', h('span', { class: 'qbtn mini' }, '?'), ', żeby zobaczyć, skąd bierze się wzór.'),
+      ...list.map(w => {
+        const d = h('div', { class: 'fwhy', hidden: true }, h('div', { class: 'glabel' }, 'Skąd to się bierze'), h('ol', {}, w.d.map(s => mdEl('li', s))));
+        const b = h('button', { class: 'qbtn', 'aria-expanded': 'false', 'aria-label': 'Skąd ten wzór?', title: 'Skąd ten wzór?', onclick: () => {
+          const open = d.hasAttribute('hidden'); if (open) d.removeAttribute('hidden'); else d.setAttribute('hidden', '');
+          b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '×' : '?'; SFX.key();
+        } }, '?');
+        return h('div', { class: 'formula' }, h('div', { class: 'frow' }, mdEl('div', w.f, { class: 'ftx' }), b), d);
+      }),
+    ]);
+    renderActionsOnly();
+  }
+  function showPrzyklad() {
+    if (!T.usedP && T.status === 'answering') { T.usedP = true; }
+    SFX.hint();
+    const gk = T.item.gk || (T.mode === 'orig' ? T.task.items[T.idx].gk : undefined) || (T.task.items[0] && T.task.items[0].gk);
+    let ex; for (let k = 0; k < 8; k++) { ex = T.task.gen(gk); if (ex.q !== T.item.q) break; }
+    if (ex.methods) { const mi = Math.min((T.item && T.item._mi) || 0, ex.methods.length - 1); Object.assign(ex, ex.methods[mi]); }
+    const type = ex.type || 'fields';
+    const steps = type === 'guided' ? ex.steps.map(s => s.line) : (ex.steps || []).slice();
+    const stepsBox = h('div', { style: 'display:grid;gap:8px' });
+    let shown = 0;
+    const answerEl = () => {
+      if (type === 'order') return h('div', { class: 'exq' }, h('b', {}, 'Dowód w kolejności:'), h('ol', {}, ex.order.steps.map(s => mdEl('li', s))));
+      if (type === 'guided') return h('div', { class: 'exq' }, 'Dowód zakończony. Zauważ, że plan jest ten sam — zmieniają się tylko liczby.');
+      if (type === 'choice') return h('div', { class: 'exq' }, h('b', {}, 'Odpowiedź: '), ...ex.choice.correct.map(i => mdEl('div', ex.choice.opts[i])));
+      if (ex.check) return mdEl('div', '<b>Odpowiedź:</b> ' + ex.showAns, { class: 'exq' });
+      ex.gk = ex.gk || gk; const mc = A.buildMC(ex);
+      return h('div', { class: 'exq' }, h('b', {}, 'Odpowiedź'), ...mc.groups.map(g => mdEl('div', (g.label ? A.mcLabel(g.label) + ': ' : '') + '$' + g.opts.find(o => o.ok).tex + '$')));
+    };
+    const btn = h('button', { class: 'btn primary', onclick: () => {
+      if (shown < steps.length) { stepsBox.append(h('div', { class: 'exstep' }, h('span', { class: 'n' }, String(shown + 1)), mdEl('div', steps[shown]))); shown++; SFX.key(); }
+      if (shown >= steps.length) { if (/^<b>Odpowied/.test(steps[steps.length - 1] || '')) btn.remove(); else btn.replaceWith(answerEl()); SFX.star(); }
+      else btn.textContent = 'Następny krok (' + (shown + 1) + '/' + steps.length + ')';
+    } }, 'Pokaż pierwszy krok');
+    if (!steps.length) btn.textContent = 'Pokaż odpowiedź';
+    drawer('Przykład', IC.book, [
+      h('div', { class: 'exq' }, h('div', { class: 'glabel' }, 'Podobny przykład'), md(ex.q), type === 'choice' ? h('ul', { class: 'exopts' }, ex.choice.opts.map(o => mdEl('li', o))) : ''), ex.idea ? h('div', { class: 'gidea' }, h('div', { class: 'glabel' }, 'Pomysł'), mdEl('div', ex.idea)) : '', stepsBox, btn,
+    ]);
+    renderActionsOnly();
+  }
+  function helpBox() {
+    return h('div', { class: 'help', html: 'Jak wpisywać: <code>2+3i</code>, <code>√3</code> lub <code>sqrt(3)</code>, <code>∛2</code>, <code>root(4, 2)</code>, <code>π</code> lub <code>pi</code>, potęga <code>^</code>, ułamek <code>/</code> lub <code>:</code>, ułamki dziesiętne z kropką lub przecinkiem (<code>0,75</code>). Mnożenie można pomijać: <code>2√3i</code>. Postać wykładnicza: <code>2e^(iπ/3)</code>, trygonometryczna: <code>2(cos(π/3)+i sin(π/3))</code>. Kąty w radianach lub stopniach (<code>15°</code>), liczone modulo 2π. Kilka rozwiązań oddziel <code>;</code> (albo przecinkiem); działa też <code>±(2-i)</code>. Gdy coś nie istnieje: <code>brak</code>, <code>nie istnieje</code> lub <code>-</code>. Każdy równoważny zapis jest akceptowany — ale tam, gdzie wymagana jest postać a+bi, nie przejdzie przepisany z treści iloczyn ani iloraz liczb zespolonych.' });
+  }
+
+  /* ---------------- routing ---------------- */
+  function setHash(x) { S.last = x; save(); try { if (location.hash !== '#' + x) history.pushState(null, '', '#' + x); } catch (e) { /* ignoruj */ } }
+  function fromHash() {
+    const hs = (location.hash || '').slice(1);
+    { const li = LISTS.findIndex(L => L.id === hs); if (li >= 0) { V = { view: 'list', list: li }; return; } }
+    if (hs === 'home' || hs === '') { V = { view: 'home', list: V.list }; return; }
+    { const sb = SUBJ.find(x => x.id === hs); if (sb) { V = { view: 'list', list: lastListOf(sb.id) }; return; } }
+    const m = hs.match(/^t([PE]?\d+)-(\d+)$/);
+    if (m) { const id = m[1] + '.' + m[2]; for (let li = 0; li < LISTS.length; li++) { const task = LISTS[li].tasks.findIndex(t => t.id === id); if (task >= 0) { startTask(li, task); return 'started'; } } }
+    V = { view: 'home', list: 0 };
+  }
+
+  /* ---------------- renderowanie ---------------- */
+  const app = () => $('#app');
+  let lastPage = '', lastSub = null;
+  const navSubj = () => (V.view === 'list' || V.view === 'task' ? subjOf(V.list) : V.view === 'subj' ? V.subj : null);
+  function render() {
+    const root = app(); root.innerHTML = '';
+    const hue = ['stats', 'rank', 'home', 'subj'].includes(V.view) ? 'st' : LISTS[V.list].hue;
+    document.body.className = 'h-' + hue + (navSubj() && navSubj() !== 'alg' ? ' s-' + navSubj() : '');
+    const pageKey = V.view + ':' + (V.view === 'subj' ? V.subj : V.view === 'list' ? V.list : V.view === 'task' && T ? T.ti : '');
+    const page = V.view === 'home' ? homeView() : V.view === 'subj' ? subjView(V.subj) : V.view === 'list' ? listView() : taskView();
+    if (pageKey !== lastPage) page.classList.add('pagein');
+    lastPage = pageKey;
+    root.append(topBar(), h('div', { class: 'wrap' }, navBar(), page));
+    if (V.view === 'list') requestAnimationFrame(drawTrail);
+    if (V.view === 'task') requestAnimationFrame(() => { if (T && T.status === 'answering') focusField(T.focus || 0, true); });
+  }
+  // szerokie wzory wyświetlane (treść, pytania, wzory) zmniejszamy, by mieściły się w szerokości ekranu
+  function fitMath() {
+    document.querySelectorAll('mjx-container[display="true"], .opt .txt mjx-container, .gq mjx-container, .question mjx-container, .stx mjx-container, .exq mjx-container, .ftx mjx-container, .solsteps mjx-container, .exstep mjx-container, .gl mjx-container, .fwhy mjx-container').forEach(c => {
+      const svg = c.querySelector('svg'); if (!svg || !c.parentElement) return;
+      c.style.fontSize = '';
+      let box = c.getAttribute('display') === 'true' ? c.parentElement : (c.closest('.txt, .gq, .question, .stx, .exq, .ftx, .solsteps li, .exstep > div, .gl, .fwhy li') || c.parentElement);
+      while (box && box.parentElement && getComputedStyle(box).display.startsWith('inline')) box = box.parentElement;
+      const cs = getComputedStyle(box), avail = box.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0), nat = svg.getBoundingClientRect().width;
+      if (avail > 0 && nat > avail) c.style.fontSize = (Math.max(0.5, (avail / nat) * 0.97) * 100).toFixed(1) + '%';
+    });
+  }
+  let fitQ = 0;
+  const queueFit = () => { if (fitQ) return; fitQ = requestAnimationFrame(() => { fitQ = 0; fitMath(); }); };
+  try { new MutationObserver(queueFit).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* ignoruj */ }
+  addEventListener('resize', queueFit);
+  function renderTop() { const old = $('.top'); if (old) old.replaceWith(topBar()); }
+  function renderActionsOnly() { const a = $('#actions'); if (a) a.replaceWith(actionsBar()); }
+
+  function topBar() {
+    const sm = summary();
+    const top = h('header', { class: 'top' }, h('div', { class: 'wrap' },
+      h('button', { class: 'logo', 'aria-label': 'Kolokwium — strona główna', onclick: () => goHome() }, h('span', { html: logoSVG }), h('b', {}, 'Kolokwium')),
+      h('div', { class: 'spacer' }),
+      h('span', { class: 'chip solved', title: 'Zaliczone podpunkty', 'aria-label': 'Zaliczone podpunkty: ' + sm.solved + ' z ' + sm.total, html: IC.solved + '<span>' + sm.solved + '/' + sm.total + '</span>' }),
+      h('button', { class: 'iconbtn', 'aria-label': S.sound ? 'Wycisz dźwięki' : 'Włącz dźwięki', title: S.sound ? 'Dźwięk włączony' : 'Dźwięk wyłączony', html: S.sound ? IC.sound : IC.mute, onclick: () => { S.sound = !S.sound; save(); renderTop(); if (S.sound) SFX.correct(); } })));
+    return top;
+  }
+  function goHome() { SFX.click(); T = null; V = { view: 'home', list: V.list }; setHash('home'); render(); window.scrollTo({ top: 0, behavior: 'auto' }); }
+  const lastListOf = sid => { const m = S.subjList && S.subjList[sid]; return m != null && subjOf(m) === sid ? m : subjLists(sid)[0]; };
+  function goSubject(sid) { SFX.click(); T = null; S.subj = sid; const li = lastListOf(sid); V = { view: 'list', list: li }; save(); setHash(lhash(li)); render(); window.scrollTo({ top: 0, behavior: 'auto' }); }
+  function goList(i) { SFX.click(); T = null; V = { view: 'list', list: i }; S.tab = lhash(i); S.subj = LISTS[i].subject; S.subjList = Object.assign(S.subjList || {}, { [LISTS[i].subject]: i }); save(); setHash(lhash(i)); render(); window.scrollTo({ top: 0, behavior: 'auto' }); }
+  function navBar() {
+    const cs = navSubj() || (SUBJ.length === 1 ? SUBJ[0].id : null);
+    const main = h('nav', { class: 'tabs main', role: 'tablist', 'aria-label': 'Przedmioty' });
+    SUBJ.forEach(sb => {
+      const p = subjProgress(sb.id), sel = cs === sb.id;
+      main.append(h('button', { class: 'tab subjtab', 'data-s': sb.id, style: '--hue:' + sb.color, role: 'tab', 'aria-selected': sel ? 'true' : 'false', onclick: () => { if (V.view === 'list' && subjOf(V.list) === sb.id) return; goSubject(sb.id); } },
+        h('span', { class: 'ring', html: ringSVG(p.solved / Math.max(1, p.total), 30, 4, sb.color) }),
+        h('span', { class: 'lbl' }, h('b', {}, h('span', { class: 'full' }, sb.nav || sb.name), h('span', { class: 'short' }, sb.short)), h('small', {}, p.solved + '/' + p.total + ' podpunktów'))));
+    });
+    const box = h('div', { class: 'navbox' }, SUBJ.length > 1 ? main : '');
+    if (cs) {
+      const sub = h('nav', { class: 'tabs sub' + (lastSub !== cs ? ' enter' : ''), role: 'tablist', 'aria-label': 'Listy przedmiotu' });
+      subjLists(cs).forEach((i, k) => {
+        const L = LISTS[i], p = listProgress(L), sel = (V.view === 'list' || V.view === 'task') && V.list === i;
+        sub.append(h('button', { class: 'tab lt h-' + L.hue, style: `--k:${k}`, role: 'tab', 'aria-selected': sel ? 'true' : 'false', onclick: () => { if (V.view === 'list' && V.list === i) return; goList(i); } },
+          h('span', { class: 'ring', html: ringSVG(p.solved / p.total, 26, 3.5, 'var(--hue)') }),
+          h('span', { class: 'lbl' }, h('b', {}, L.title.replace(/^Lista\s*/, 'L')))));
+      });
+      box.append(sub);
+    }
+    lastSub = cs;
+    return box;
+  }
+  // karta listy (strona główna i strona przedmiotu)
+  function listCard(i, k) {
+    const L = LISTS[i], p = listProgress(L);
+    return h('button', { class: 'lcard h-' + L.hue, style: `--k:${k}`, onclick: () => goList(i) },
+      h('span', { class: 'ring', html: ringSVG(p.solved / p.total, 52, 5, 'var(--hue)') + `<b>${Math.round(100 * p.solved / p.total)}%</b>` }),
+      h('span', { class: 'lmeta' }, h('small', {}, L.title), mdEl('b', L.name), h('span', {}, `${p.solved}/${p.total} podpunktów · zadania ${p.done}/${p.tasks}`)),
+      h('span', { class: 'chev', html: IC.next }));
+  }
+  function subjSection(sb, k0) {
+    const p = subjProgress(sb.id);
+    return h('div', { class: 'ssec', style: '--hue:' + sb.color },
+      h('button', { class: 'shead2', onclick: () => goSubject(sb.id) }, h('b', {}, sb.name), h('span', {}, p.solved + '/' + p.total + ' · ', h('em', {}, Math.round(100 * p.solved / Math.max(1, p.total)) + '%')), h('span', { class: 'chev', html: IC.next })),
+      h('div', { class: 'lcards' }, subjLists(sb.id).map((i, k) => listCard(i, k0 + k))));
+  }
+  function homeView() {
+    const sec = h('section', { class: 'h-st home' });
+    const sm = summary();
+    sec.append(h('div', { class: 'hero' }, h('div', {}, h('h1', {}, 'Kolokwium'), h('p', {}, 'Zadania z kolokwium: liczby zespolone, układy równań (Cramer, macierz odwrotna, Gauss, parametr), płaszczyzna i proste. Rozwiązania krok po kroku, wzory z przykładami i dowolnie wiele podobnych zadań na innych liczbach. Postęp: ' + sm.solved + '/' + sm.total + ' podpunktów.'))));
+    let k = 0; SUBJ.forEach(sb => { sec.append(subjSection(sb, k)); k += subjLists(sb.id).length; });
+    sec.append(h('div', { class: 'row', style: 'margin-top:28px;justify-content:center' },
+      h('button', { class: 'btn', id: 'resetBtn', onclick: resetDialog, disabled: sm.solved === 0 && !Object.keys(S.practice || {}).length }, 'Wyzeruj postęp')));
+    return sec;
+  }
+  // potwierdzenie w oknie aplikacji (przeglądarka w podglądzie blokuje confirm())
+  function resetDialog() {
+    SFX.click();
+    modal([h('h2', {}, 'Wyzerować postęp?'), h('p', {}, 'Wszystkie zaliczone podpunkty i serie podobnych przykładów zostaną usunięte. Tego nie da się cofnąć.'),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn', onclick: closeOverlays }, 'Anuluj'),
+        h('button', { class: 'btn primary', onclick: () => { const snd = S.sound; S = blank(); S.sound = snd; save(); closeOverlays(); T = null; V = { view: 'home', list: 0 }; setHash('home'); render(); toast('Postęp wyzerowany', '', 'flag'); } }, 'Wyzeruj'))]);
+  }
+  function subjView(sid) {
+    const sb = SUBJ.find(x => x.id === sid) || SUBJ[0];
+    const sec = h('section', { class: 'h-st home' });
+    sec.append(h('div', { class: 'hero' }, h('div', {}, h('div', { class: 'crumb' }, h('button', { class: 'iconbtn', 'aria-label': 'Strona główna', html: IC.back, onclick: () => goHome() }), h('span', {}, 'Matematyka')), h('h1', {}, h('span', { style: 'color:' + sb.color }, sb.name)), h('p', {}, 'Wybierz listę zadań.'))));
+    sec.append(h('div', { class: 'lcards big' }, subjLists(sid).map((i, k) => listCard(i, k))));
+    return sec;
+  }
+
+  function listView() {
+    const L = LISTS[V.list]; const p = listProgress(L);
+    const wrap = h('section', { class: 'h-' + L.hue });
+    const hero = h('div', { class: 'hero' },
+      h('div', {}, h('div', { class: 'crumb' }, h('button', { class: 'iconbtn', 'aria-label': 'Wszystkie przedmioty', html: IC.back, onclick: () => goHome() }), h('button', { class: 'eyebrow link', onclick: () => goHome() }, (SUBJ.find(x => x.id === L.subject) || SUBJ[0]).name)), h('h1', {}, L.title + ' · ', h('span', {}, L.name)), mdEl('p', L.blurb)),
+      h('div', { class: 'acts' },
+        h('button', { class: 'btn primary', onclick: () => { const ti = L.tasks.findIndex(t => taskProgress(t).solved < t.items.length); startTask(V.list, ti < 0 ? 0 : ti); } }, h('span', { html: IC.next }), p.solved ? 'Kontynuuj' : 'Zacznij'),
+        h('button', { class: 'btn', onclick: () => startQuick(V.list), title: '10 losowych przykładów' }, h('span', { html: IC.bolt }), 'Szybka runda')));
+    const lb = h('div', { class: 'listbar' }, h('span', {}, `${p.solved}/${p.total} podpunktów`), h('div', { class: 'bar' }, h('i', { style: 'width:0' })), h('span', {}, `ukończone zadania: ${p.done}/${p.tasks}`));
+    requestAnimationFrame(() => { const i = lb.querySelector('.bar i'); if (i) i.style.width = (100 * p.solved / p.total) + '%'; });
+    const path = h('div', { class: 'path', id: 'path' }, h('svg', { class: 'trail', id: 'trail', 'aria-hidden': 'true' }));
+    const pos = ['left', 'mid', 'right', 'mid'];
+    L.tasks.forEach((t, i) => {
+      const tp = taskProgress(t);
+      const node = h('button', { class: 'node ' + pos[i % 4] + (tp.solved === tp.total ? ' done' : ''), style: `animation-delay:${i * 45}ms`, onclick: () => { SFX.click(); startTask(V.list, i); } },
+        h('span', { class: 'disc', html: ringSVG(tp.solved / tp.total, 64, 6, 'var(--hue)') + `<b>${tid(t)}</b>` }),
+        h('span', { class: 'meta' }, mdEl('h3', t.name), h('small', {}, `${tp.solved}/${tp.total} podpunktów` + (t.proof ? ' · dowód' : '')), pbarEl(tp.solved, tp.total, { cls: 'mini' })));
+      path.append(node);
+    });
+    wrap.append(hero, lb, path);
+    return wrap;
+  }
+  function drawTrail() {
+    const path = $('#path'), svg = $('#trail'); if (!path || !svg) return;
+    const pr = path.getBoundingClientRect();
+    const pts = [...path.querySelectorAll('.disc')].map(d => { const r = d.getBoundingClientRect(); return [r.left - pr.left + r.width / 2, r.top - pr.top + r.height / 2]; });
+    if (pts.length < 2) return;
+    let d = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const my = (y0 + y1) / 2; d += ` C${x0},${my} ${x1},${my} ${x1},${y1}`; }
+    svg.setAttribute('viewBox', `0 0 ${pr.width} ${pr.height}`);
+    svg.innerHTML = `<path d="${d}" fill="none" stroke="var(--hue)" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+  }
+  addEventListener('resize', () => { if (V.view === 'list') drawTrail(); });
+
+  /* ---- widok zadania ---- */
+  function taskView() {
+    const L = T.L, task = T.task, it = T.item;
+    const sec = h('section', { class: 'h-' + L.hue });
+    const quick = T.mode === 'quick';
+    const head = h('div', { class: 'taskhead' },
+      h('button', { class: 'iconbtn', 'aria-label': 'Wróć do mapy', html: IC.back, onclick: () => { SFX.click(); const li = T.li; T = null; V = { view: 'list', list: li }; setHash(lhash(li)); render(); } }),
+      quick ? h('h2', {}, 'Szybka runda · ', h('span', {}, L.title)) : mdEl('h2', `<span>${tid(task)}</span> ` + task.name),
+      h('div', { class: 'spacer' }),
+      quick ? h('span', { class: 'chip' }, h('span', { html: IC.bolt }), String(T.quick.score)) : (() => {
+        const tp = taskProgress(task), f = tp.solved / tp.total, burst = !!T.justDone; T.justDone = false;
+        const from = T.prevFrac != null && T.prevFrac !== f ? T.prevFrac : null; T.prevFrac = f;
+        return h('div', { class: 'tprog' + (tp.done ? ' isdone' : '') }, pbarEl(tp.solved, tp.total, { from, burst }), h('span', { class: 'tcount' }, tp.solved + '/' + tp.total));
+      })());
+    sec.append(head);
+    if (quick) {
+      const q = T.quick; const bar = h('div', { class: 'quickbar' }, h('span', { class: 'muted' }, (q.i + 1) + '/10'), h('div', { class: 'bar' }, h('i', { style: `width:${100 * q.i / 10}%` })));
+      sec.append(bar);
+    } else {
+
+      const dots = h('div', { class: 'dots', role: 'list', 'aria-label': 'Podpunkty' });
+      task.items.forEach((x, i) => {
+        const k = itemKey(task, i), s = S.items[k];
+        const cls = 'dot' + (s ? ' gold' : '') + (i === T.idx && T.mode === 'orig' ? ' cur' : '');
+        const lab = h('button', { class: cls, role: 'listitem', title: s ? 'Zaliczone' : 'Do zrobienia', onclick: () => { SFX.click(); T.idx = i; T.mode = 'orig'; T.item = task.items[i]; T.origKey = k; T.redeemed = false; resetAttempt(); render(); } });
+        lab.append(md(x.label || String(i + 1)));
+        dots.append(lab);
+      });
+      sec.append(dots);
+    }
+    sec.append(h('div', { class: 'statement' }, h('div', { class: 'slabel' }, 'Zadanie ' + tid(task) + ' · treść z listy'), mdEl('div', task.statement, { class: 'stx' })));
+    // karta
+    const card = h('article', { class: 'card', id: 'card' });
+    const kick = h('div', { class: 'kicker' });
+    if (quick) kick.append(h('span', { class: 'badge q' }, 'Zad. ' + tid(task)), mdEl('span', task.name));
+    else if (T.mode === 'var') kick.append(h('span', { class: 'badge var' }, 'Podobny przykład'), md('do ' + (task.items[T.idx].label || tid(task))), pdots());
+    else { const showLab = it.label && String(it.label).replace(/[()$]/g, '') !== tid(task); kick.append(h('span', { class: 'badge' }, tid(task) + (showLab ? ' · ' : '')), showLab ? md(it.label) : '', S.items[T.origKey] ? h('span', { class: 'badge', style: 'background:var(--ok-bg);color:var(--ok)' }, 'zaliczone') : '', !['order', 'guided'].includes(it.type || 'fields') && hasVar() ? pdots() : ''); }
+    card.append(kick); if (it.q !== task.statement) card.append(mdEl('div', it.q, { class: 'question' }));
+    const type = it.type || 'fields';
+    if (type === 'fields') card.append(mcUI(it));
+    else if (type === 'choice') card.append(choiceUI(it));
+    else if (type === 'guided') card.append(guidedUI(it));
+    else card.append(orderUI(it));
+    card.append(actionsBar());
+    if (T.status !== 'answering') card.append(feedbackUI(it));
+    sec.append(card);
+    return sec;
+  }
+
+  /* pola + klawiatura */
+  let lastInput = null;
+  const coarse = () => window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  let sysKbd = false;
+  function fieldsUI(it) {
+    const box = h('div', {});
+    const list = h('div', { class: 'fields' });
+    it.fields.forEach((f, i) => {
+      const row = h('div', { class: 'field' + (T.marks ? (T.marks[i] ? ' ok' : ' bad') : '') });
+      const lab = h('label', { for: 'f' + i }); const lt = f.label || 'x'; if (!/\\/.test(lt) && /^[a-ząćęłńóśźż ]{3,}$/i.test(lt)) lab.textContent = lt; else lab.append(md('$' + lt + '$'));
+      if (f.kind === 'yesno') {
+        const yn = h('div', { class: 'yn', role: 'group', 'aria-label': f.label },
+          ...['tak', 'nie'].map(v => h('button', { 'aria-pressed': T.vals[i] === v ? 'true' : 'false', disabled: T.status !== 'answering', onclick: () => { T.vals[i] = v; SFX.key(); yn.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.textContent.toLowerCase() === v ? 'true' : 'false')); } }, v === 'tak' ? 'Tak' : 'Nie')));
+        lab.innerHTML = ''; lab.textContent = f.label;
+        row.append(lab, h('div', { class: 'inbox' }, yn, T.marks && !T.marks[i] ? h('div', { class: 'preview err' }, 'Poprawnie: ' + (f.ans ? 'Tak' : 'Nie')) : ''));
+      } else {
+        const inp = h('input', { id: 'f' + i, type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', inputmode: coarse() && !sysKbd ? 'none' : 'text', value: T.vals[i] || '', 'aria-label': (f.label || 'odpowiedź').replace(/\\/g, ''), placeholder: placeholderFor(f), disabled: T.status !== 'answering' });
+        const pv = h('div', { class: 'preview' + (T.msgs[i] ? ' err' : ''), 'aria-live': 'polite' });
+        const upd = () => {
+          T.vals[i] = inp.value; T.msgs[i] = null; pv.classList.remove('err'); pv.innerHTML = '';
+          const v = inp.value.trim(); if (!v) return;
+          try { const tx = A.previewTex(v, f); if (tx) pv.append(texNode(tx, false)); } catch (e) { pv.classList.add('err'); pv.textContent = e.message; }
+        };
+        inp.addEventListener('input', upd);
+        inp.addEventListener('focus', () => { lastInput = inp; T.focus = i; });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (i < it.fields.length - 1 && !(T.vals[i + 1] || '').trim()) focusField(i + 1); else submit(); } });
+        if (T.msgs[i]) pv.textContent = T.msgs[i]; else if (T.vals[i]) setTimeout(upd, 0);
+        const iw = h('div', { class: 'inwrap' }, inp);
+        if (T.marks) iw.append(h('span', { class: 'mark', html: T.marks[i] ? IC.check : IC.x, style: `color:var(--${T.marks[i] ? 'ok' : 'bad'})` }));
+        row.append(lab, h('div', { class: 'inbox' }, iw, pv));
+      }
+      list.append(row);
+    });
+    box.append(list);
+    if (T.status === 'answering' && it.fields.some(f => f.kind !== 'yesno')) box.append(keypad(it));
+    return box;
+  }
+  // czy dla tego podpunktu generator daje coś innego niż oryginał (inaczej nie pokazujemy „Podobne” ani „Przykład”)
+  const varCache = {};
+  function hasVar() {
+    const task = T && T.task; if (!task || !task.gen) return false;
+    const orig = task.items[T.idx] || T.item, gk = orig && orig.gk, key = task.id + '|' + gk;
+    if (key in varCache) return varCache[key];
+    const sig = it => JSON.stringify([it.q, it.mcCorrect, it.choice && it.choice.opts]);
+    let ok = false; try { for (let k = 0; k < 6 && !ok; k++) { const g = task.gen(gk); if (g && sig(g) !== sig(orig)) ok = true; } } catch (e) { ok = false; }
+    return (varCache[key] = ok);
+  }
+  function pdots() {
+    const n = practiceN();
+    const go = () => { SFX.click(); startVariant(); };
+    return h('span', { class: 'pdots' }, h('button', { class: 'plabel', onclick: go, title: 'Spróbuj podobnego przykładu' }, 'Podobne'),
+      ...[0, 1, 2].map(i => h('button', { class: 'pdot' + (i < n ? ' on' : ''), onclick: go, title: (i < n ? 'Rozwiązany' : 'Spróbuj') + ' — podobny przykład ' + (i + 1) + '/3', 'aria-label': 'Podobny przykład ' + (i + 1) + ' z 3' + (i < n ? ', rozwiązany' : '') }, i < n ? h('span', { html: IC.check }) : String(i + 1))));
+  }
+  // dzieli zapis odpowiedzi na części tylko na najwyższym poziomie (nie wewnątrz nawiasów zbioru itp.)
+  function topSplit(tex) {
+    const sep = ',\\quad ', out = []; let depth = 0, last = 0;
+    for (let i = 0; i < tex.length; i++) {
+      if (tex.startsWith('\\left', i)) { depth++; i += 4; continue; }
+      if (tex.startsWith('\\right', i)) { depth--; i += 5; continue; }
+      const c = tex[i];
+      if (c === '\\') { i++; if (tex[i] === '{' || tex[i] === '}') continue; continue; }
+      if (c === '{') depth++; else if (c === '}') depth--;
+      else if (depth === 0 && tex.startsWith(sep, i)) { out.push(tex.slice(last, i)); last = i + sep.length; i += sep.length - 1; }
+    }
+    out.push(tex.slice(last));
+    return out;
+  }
+  const optTxt = tex => mdEl('span', topSplit(tex).map((x, k, all) => '<span class="part">$' + x + (k < all.length - 1 ? ',\\quad' : '') + '$</span>').join(''), { class: 'txt' });
+  function mcUI(it) {
+    const mc = A.buildMC(it);
+    const box = h('div', { class: 'mc' });
+    const single = mc.groups.length === 1;
+    const done = T.status !== 'answering';
+    const grpEl = (g, gi, reveal) => {
+      const grp = h('div', { class: 'mcg', role: 'radiogroup' });
+      if (g.label) grp.append(mdEl('div', A.mcLabel(g.label), { class: 'mcl' }));
+      g.opts.forEach((o, oi) => {
+        const sel = T.sel[gi] === oi;
+        let cls = 'opt mcopt';
+        if (reveal) cls += o.ok ? ' ok' : sel ? ' chosen' : ' dim'; else if (sel) cls += ' picked';
+        const b = h('button', { class: cls, role: 'radio', 'aria-checked': sel ? 'true' : 'false', disabled: reveal, onclick: () => pick(gi, oi) },
+          h('span', { class: 'letter' }, 'ABCD'[oi]), optTxt(o.tex));
+        if (reveal && sel) b.classList.add('picked');
+        grp.append(b);
+      });
+      return grp;
+    };
+    const pick = (gi, oi) => {
+      if (T.status !== 'answering') return;
+      T.sel[gi] = oi; SFX.key();
+      if (single) { submit(); return; }
+      // odpowiedzi po kolei: każda część osobno, z paskiem postępu
+      const g = mc.groups[gi], ok = g.opts[oi].ok;
+      T.mcRev = gi;
+      if (ok) { SFX.click(); setTimeout(() => { if (T && T.mcRev === gi) advance(); }, 650); }
+      else SFX.wrong();
+      box.replaceWith(mcUI(it));
+    };
+    const advance = () => {
+      T.mcRev = null; T.mcStep = (T.mcStep || 0) + 1;
+      const pre2 = (T.mode === 'orig' && S.parts && S.parts[T.origKey]) || null;
+      while (pre2 && pre2[T.mcStep] && T.mcStep < mc.groups.length) T.mcStep++;
+      if (T.mcStep >= mc.groups.length) { submit(); return; }
+      const nb = mcUI(it); const old = $('#card .mc'); if (old) old.replaceWith(nb);
+      const cur = nb.querySelector('.mcstep'); if (cur) cur.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+    };
+    if (single) { box.append(grpEl(mc.groups[0], 0, done)); return box; }
+
+    const pre = (T.mode === 'orig' && S.parts && S.parts[T.origKey]) || null;
+    if (pre && !done) {
+      mc.groups.forEach((g, k) => { if (pre[k] && T.sel[k] == null) T.sel[k] = g.opts.findIndex(o => o.ok); });
+      while (pre[T.mcStep || 0] && (T.mcStep || 0) < mc.groups.length) T.mcStep = (T.mcStep || 0) + 1;
+    }
+    const n = mc.groups.length, step = done ? n : (T.mcStep || 0);
+    const res = gi => T.sel[gi] != null && mc.groups[gi].opts[T.sel[gi]] && mc.groups[gi].opts[T.sel[gi]].ok;
+    if (!done) box.append(h('div', { class: 'gprog' }, ...mc.groups.map((_, k) => h('i', { class: k < step || (k === step && T.mcRev === k) ? (res(k) ? 'on' : 'miss') : k === step ? 'cur' : '' }))));
+    // zrobione części — krótko, jedna linijka każda
+    const upto = done ? n : step;
+    if (upto) {
+      const list = h('div', { class: 'mcdone' });
+      for (let k = 0; k < upto; k++) {
+        const g = mc.groups[k], good = g.opts.find(o => o.ok), okk = res(k);
+        const lab = (g.short || g.label) ? A.mcLabel(g.short || g.label) + ': ' : '';
+        list.append(h('div', { class: 'mcd' + (okk ? '' : ' miss') }, h('span', { class: 'mi', html: okk ? IC.check : IC.x }),
+          mdEl('span', lab + '$' + good.tex.replace(/,\\quad /g, ',\\ ') + '$' + (okk || T.sel[k] == null ? '' : ' <small>(wybrano: $' + g.opts[T.sel[k]].tex + '$)</small>') + (pre && pre[k] && !done ? ' <small class="pre">zaliczone wcześniej</small>' : ''), { class: 'mtx' })));
+      }
+      box.append(list);
+    }
+    if (!done && step < n) {
+      const g = mc.groups[step], rev = T.mcRev === step;
+      const cur = h('div', { class: 'mcstep' }, h('div', { class: 'mcpart' }, 'Część ' + (step + 1) + ' z ' + n), grpEl(g, step, rev));
+      if (rev && !res(step)) cur.append(h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { class: 'btn primary', onclick: advance }, step === n - 1 ? 'Zakończ' : 'Dalej', h('span', { html: IC.next }))));
+      box.append(cur);
+    }
+    return box;
+  }
+  document.addEventListener('keydown', e => {
+    if (!T || T.status !== 'answering' || (T.item.type || 'fields') !== 'fields' || e.target.tagName === 'INPUT') return;
+    const k = e.key.toLowerCase(); const idx = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
+    if (idx < 0 || e.metaKey || e.ctrlKey || e.altKey) return;
+    const mc = A.buildMC(T.item);
+    if (mc.groups.length === 1) { if (!mc.groups[0].opts[idx]) return; T.sel[0] = idx; submit(); return; }
+    if (T.mcRev != null) return;
+    const b = document.querySelectorAll('#card .mcstep .mcopt')[idx]; if (b) b.click();
+  });
+  function placeholderFor(f) {
+    if (f.kind === 'set') return 'np. 1+2i; -1-2i';
+    if (f.kind === 'mod') return 'liczba 0…' + (f.mod - 1);
+    if (f.kind === 'angle') return 'np. 5π/12';
+    if (f.allowBrak) return 'wartość albo „brak”';
+    if ((f.vars || []).includes('alpha')) return 'np. sin(α)cos(β)';
+    return 'wpisz wyrażenie';
+  }
+  function focusField(i, soft) {
+    const el = document.getElementById('f' + i);
+    if (el && !el.disabled) { if (soft && coarse()) { lastInput = el; return; } el.focus({ preventScroll: true }); lastInput = el; }
+  }
+  function keypad(it) {
+    const keysWanted = new Set(it.keys || []);
+    const fields = it.fields.filter(f => f.kind !== 'yesno');
+    const onlyMod = fields.every(f => f.kind === 'mod');
+    if (fields.some(f => f.kind === 'set')) keysWanted.add(';');
+    if (fields.some(f => f.allowBrak)) keysWanted.add('brak');
+    fields.forEach(f => (f.vars || []).forEach(v => keysWanted.add(v)));
+    if (fields.some(f => f.kind === 'angle')) keysWanted.add('pi');
+    const K = [];
+    const add = (label, ins, cls = '', caret = 0, title) => K.push({ label, ins, cls, caret, title });
+    ['7', '8', '9'].forEach(d => add(d, d, 'num'));
+    add('(', '('); add(')', ')');
+    if (!onlyMod) { add('i', 'i', 'fn'); add('π', 'π', 'fn'); }
+    ['4', '5', '6'].forEach(d => add(d, d, 'num'));
+    add('×', '·'); add('÷', '/');
+    if (!onlyMod) { add('√', '√()', 'fn', -1, 'pierwiastek kwadratowy'); add('∛', '∛()', 'fn', -1, 'pierwiastek sześcienny'); }
+    ['1', '2', '3'].forEach(d => add(d, d, 'num'));
+    add('+', '+'); add('−', '-');
+    if (!onlyMod) { add('xⁿ', '^', 'fn', 0, 'potęga'); add('x²', '^2', 'fn'); }
+    add('0', '0', 'num'); add('.', '.', 'num');
+    if (!onlyMod) { add('a⁄b', '()/()', 'fn', -4, 'ułamek'); add('ⁿ√', 'root(,)', 'fn', -2, 'pierwiastek n-tego stopnia: root(n, x)'); }
+    if (keysWanted.has(';')) add(';', '; ', 'fn', 0, 'następne rozwiązanie');
+    if (keysWanted.has('alpha')) add('α', 'α', 'fn'); if (keysWanted.has('beta')) add('β', 'β', 'fn');
+    for (const v of ['n', 'm', 't', 'a', 'b']) if (keysWanted.has(v)) add(v, v, 'fn');
+    for (const fn of ['sin', 'cos', 'tg', 'ctg']) if (keysWanted.has(fn)) add(fn, fn + '()', 'fn', -1);
+    if (keysWanted.has('brak')) add('brak', '§brak', 'fn wide', 0, 'brak (nie istnieje)');
+    add('←', '§left', 'ctl'); add('→', '§right', 'ctl'); add('⌫', '§bs', 'ctl'); add('C', '§clr', 'ctl', 0, 'wyczyść pole');
+    const pad = h('div', { class: 'keypad', role: 'group', 'aria-label': 'Klawiatura matematyczna' });
+    for (const k of K) {
+      pad.append(h('button', { class: k.cls, title: k.title || k.label, 'aria-label': k.title || k.label, onmousedown: e => e.preventDefault(), onclick: () => press(k) }, k.label));
+    }
+    const head = h('div', { class: 'kp-head' }, h('span', {}, 'Klawiatura matematyczna — wstawia do aktywnego pola'),
+      coarse() ? h('button', { onclick: () => { sysKbd = !sysKbd; render(); } }, sysKbd ? 'Ukryj klawiaturę systemową' : 'Klawiatura systemowa') : h('button', { onclick: () => drawer('Jak wpisywać odpowiedzi', IC.kbd, [helpBox()]) }, 'Jak wpisywać?'));
+    return h('div', {}, head, pad);
+  }
+  function press(k) {
+    SFX.key();
+    let inp = lastInput && document.body.contains(lastInput) ? lastInput : document.getElementById('f' + (T.focus || 0));
+    if (!inp || inp.disabled) return;
+    const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? inp.value.length, v = inp.value;
+    let nv = v, pos = s;
+    if (k.ins === '§left') pos = Math.max(0, s - 1);
+    else if (k.ins === '§right') pos = Math.min(v.length, e + 1);
+    else if (k.ins === '§bs') { if (s !== e) { nv = v.slice(0, s) + v.slice(e); pos = s; } else if (s > 0) { nv = v.slice(0, s - 1) + v.slice(s); pos = s - 1; } }
+    else if (k.ins === '§clr') { nv = ''; pos = 0; }
+    else if (k.ins === '§brak') { nv = 'brak'; pos = 4; }
+    else { const ins = k.ins; nv = v.slice(0, s) + ins + v.slice(e); pos = s + ins.length + (k.caret || 0); }
+    inp.value = nv; inp.dispatchEvent(new Event('input'));
+    if (!coarse() || sysKbd) inp.focus({ preventScroll: true });
+    try { inp.setSelectionRange(pos, pos); } catch (er) { /* ignoruj */ }
+  }
+
+  function choiceUI(it) {
+    const box = h('div', { class: 'choices', role: it.choice.multi ? 'group' : 'radiogroup' });
+    if (it.choice.multi) box.append(h('div', { class: 'muted', style: 'font-size:13px' }, 'Zaznacz wszystkie poprawne.'));
+    it.choice.opts.forEach((o, i) => {
+      const sel = T.choice.has(i);
+      let cls = 'opt' + (it.choice.multi ? '' : ' single');
+      if (T.status !== 'answering') { const good = it.choice.correct.includes(i); if (good) cls += ' ok'; else if (sel) cls += ' bad'; }
+      const b = h('button', { class: cls, 'aria-pressed': sel ? 'true' : 'false', disabled: T.status !== 'answering', onclick: () => {
+        SFX.key();
+        if (it.choice.multi) { sel ? T.choice.delete(i) : T.choice.add(i); } else { T.choice.clear(); T.choice.add(i); }
+        const nb = choiceUI(it); box.replaceWith(nb);
+      } }, h('span', { class: 'box' }), mdEl('span', o, { class: 'txt' }));
+      box.append(b);
+    });
+    return box;
+  }
+  function orderUI(it) {
+    if (!T.pool) { const all = [...it.order.steps.map((s, i) => ({ s, i })), ...(it.order.extra || []).map((s, j) => ({ s, i: 100 + j }))]; T.pool = shuffleNotSorted(all); }
+    const box = h('div', { class: 'order' });
+    const proof = h('div', { class: 'proof', 'aria-label': 'Twój dowód' });
+    T.order.forEach((k, pos) => {
+      const st = T.pool.find(x => x.i === k);
+      let cls = 'step'; if (T.status !== 'answering') cls += k === pos ? ' ok' : ' bad';
+      proof.append(h('button', { class: cls, disabled: T.status !== 'answering', title: 'Kliknij, aby usunąć', onclick: () => { T.order.splice(pos, 1); SFX.key(); box.replaceWith(orderUI(it)); } }, h('span', { class: 'n' }, String(pos + 1)), mdEl('span', st.s, { class: 'tx' })));
+    });
+    const pool = h('div', { class: 'pool' });
+    T.pool.filter(x => !T.order.includes(x.i)).forEach(x => {
+      pool.append(h('button', { class: 'step', disabled: T.status !== 'answering', onclick: () => { T.order.push(x.i); SFX.key(); box.replaceWith(orderUI(it)); } }, h('span', { class: 'n' }, '+'), mdEl('span', x.s, { class: 'tx' })));
+    });
+    box.append(h('div', {}, h('h4', {}, 'Twój dowód'), proof));
+    if (T.status === 'answering') box.append(h('div', {}, h('h4', {}, 'Dostępne kroki' + ((it.order.extra || []).length ? ' (uwaga: część jest fałszywa)' : '')), pool));
+    return box;
+  }
+  // dowód z kilkoma metodami: wybór na początku, przełączanie w trakcie i po zakończeniu
+  const methodItem = (base, i) => Object.assign({}, base, base.methods[i], { _base: base, _mi: i, methods: base.methods });
+  function switchMethod(j) {
+    const base = T.item._base || T.item; T.item = methodItem(base, j); T.gs = null; T.status = 'answering'; resetAttempt(); SFX.whoosh(); render();
+    const c = $('#card'); if (c) c.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+  }
+  function methodPicker(it) {
+    const box = h('div', { class: 'mpicker' }, h('div', { class: 'glabel hl' }, 'Wybierz metodę dowodu'), h('p', { class: 'mphint' }, 'Każda daje pełne punkty. Po przejściu jednej łatwo obejrzysz drugą.'));
+    it.methods.forEach((m, i) => box.append(h('button', { class: 'mpick', onclick: () => { SFX.click(); T.item = methodItem(it, i); T.gs = null; render(); } },
+      h('span', { class: 'mpn' }, String(i + 1)), h('span', { class: 'mpb' }, mdEl('b', m.name), mdEl('small', m.when), h('em', {}, m.steps.length + (m.steps.length < 5 ? ' kroki' : ' kroków'))), h('span', { class: 'mpa', html: IC.next }))));
+    return box;
+  }
+  function guidedUI(it) {
+    if (it.methods && it._mi == null) { if (it.methods.length > 1) return methodPicker(it); T.item = it = methodItem(it, 0); }
+    if (!T.gs) T.gs = { i: 0, misses: 0, bad: {}, opts: it.steps.map(st => A.R.shuffle([{ t: st.a, ok: true }, ...st.w.map(([t, why]) => ({ t, why }))])) };
+    const g = T.gs, n = it.steps.length, done = T.status !== 'answering';
+    const box = h('div', { class: 'guided' });
+    if (it.methods && it.methods.length > 1 && !done) box.append(h('div', { class: 'mswitch' }, h('span', {}, 'Metoda: '), mdEl('b', it.name), ...it.methods.map((m, j) => (j === it._mi ? '' : h('button', { class: 'btn small ghost', onclick: () => switchMethod(j) }, 'Zmień na: ', md(m.name))))));
+    if (it.idea && !done) {
+      if (g.showIdea) box.append(h('div', { class: 'gidea' }, h('div', { class: 'glabel' }, h('span', { html: IC.bulb }), 'Wskazówka · pomysł dowodu'), mdEl('div', it.idea)));
+      else box.append(h('div', {}, h('button', { class: 'btn small hintbtn', onclick: () => { g.showIdea = true; SFX.hint(); box.replaceWith(guidedUI(it)); } }, h('span', { html: IC.bulb }), 'Wskazówka')));
+    }
+    if (!done) box.append(h('div', { class: 'gprog', 'aria-label': 'Krok ' + Math.min(g.i + 1, n) + ' z ' + n }, ...it.steps.map((_, k) => h('i', { class: k < g.i ? 'on' : k === g.i ? 'cur' : '' }))));
+    const upto = done ? n : g.i;
+    if (upto) {
+      const chain = h('div', { class: 'gchain' + (done ? ' clean' : '') });
+      for (let k = 0; k < upto; k++) {
+        const st = it.steps[k];
+        chain.append(h('div', { class: 'gline' + (k === upto - 1 && !done ? ' new' : '') }, h('span', { class: 'n' }, String(k + 1)),
+          h('div', { class: 'gbody' }, mdEl('div', st.goal, { class: 'gg' }), mdEl('div', st.line, { class: 'gl' }), st.why ? mdEl('div', st.why, { class: 'gwhy' }) : '')));
+      }
+      box.append(h('div', { class: 'glabel' }, done ? (it.exam ? 'Cały tok rozumowania' : 'Gotowy dowód — tak zapisz go na kolokwium') : 'Twój dowód do tej pory'), chain);
+    }
+    if (g.i < n && !done) {
+      const st = it.steps[g.i], cur = h('div', { class: 'gstep' });
+      cur.append(h('div', { class: 'glabel hl' }, 'Krok ' + (g.i + 1) + ' z ' + n + ' · ', md(st.goal)));
+      const eqs = it.steps.slice(0, g.i).filter(x => x.eq);
+      if (eqs.length) cur.append(h('div', { class: 'geqs' }, h('div', { class: 'glabel' }, 'Oznaczone równania'), ...eqs.map(x => h('div', { class: 'geq' }, h('span', { class: 'en' }, '(' + x.eq.n + ')'), mdEl('span', '$' + x.eq.tex + '$')))));
+      cur.append(mdEl('div', st.q, { class: 'gq' }));
+      g.opts[g.i].forEach((o, oi) => {
+        const bad = !!g.bad[oi];
+        cur.append(h('button', { class: 'opt mcopt' + (bad ? ' chosen' : ''), disabled: bad, onclick: () => {
+          if (o.ok) { g.i++; g.bad = {}; if (g.i === n) { submit(); return; } SFX.star(); }
+          else { g.bad[oi] = true; g.misses++; SFX.wrong(); }
+          const nb = guidedUI(it); box.replaceWith(nb);
+          const tgt = nb.querySelector(o.ok ? '.gline.new' : '.why.hit'); if (tgt) tgt.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+        } }, h('span', { class: 'letter' }, 'ABC'[oi]), mdEl('span', o.t, { class: 'txt' })));
+        if (bad) cur.append(mdEl('div', '<b>Ten pomysł nie zadziała.</b> Spróbuj innej opcji.', { class: 'why hit' }));
+      });
+      box.append(cur);
+    }
+    return box;
+  }
+  function shuffleNotSorted(arr) { let a; let k = 0; do { a = A.R.shuffle(arr); k++; } while (k < 10 && a.every((x, i) => x.i === i)); return a; }
+
+  function actionsBar() {
+    const it = T.item;
+    const bar = h('div', { class: 'actions', id: 'actions' });
+    if (T.status === 'answering') {
+      const ty = it.type || 'fields';
+      const needBtn = ty === 'guided' ? false : ty !== 'fields';
+      if (needBtn) bar.append(h('button', { class: 'btn primary', id: 'submitBtn', onclick: submit }, h('span', { html: IC.check }), 'Sprawdź'));
+      bar.append(h('div', { class: 'spacer' }));
+      bar.append(h('div', { class: 'life' },
+        h('button', { class: 'btn small' + (T.usedW ? ' used' : ''), onclick: showWzory, title: 'Koło ratunkowe 1: wzory i definicje' }, h('span', { html: IC.bulb }), 'Wzory'),
+        hasVar() ? h('button', { class: 'btn small' + (T.usedP ? ' used' : ''), onclick: showPrzyklad, title: 'Koło ratunkowe 2: podobny przykład z rozwiązaniem' }, h('span', { html: IC.book }), 'Przykład') : ''));
+    }
+    return bar;
+  }
+  function feedbackUI(it) {
+    const ok = T.status === 'correct'; const type = it.type || 'fields';
+    const fb = h('div', { class: 'feedback ' + (ok ? 'ok' : 'learn'), id: 'feedback', role: 'status' });
+    const msgsOk = ['Świetnie!', 'Dokładnie tak!', 'Pięknie policzone!', 'Bezbłędnie!', 'Tak jest!', 'Znakomicie!'];
+    if (ok) fb.append(h('h3', {}, h('span', { html: IC.check, style: 'width:22px;height:22px;display:grid' }), type === 'guided' ? 'Dowód kompletny!' : msgsOk[Math.floor(Math.random() * msgsOk.length)]));
+    if (ok && type === 'guided' && !it.exam) fb.append(h('p', { style: 'margin:6px 0 0' }, 'Powyżej masz cały dowód w czystej postaci. Spróbuj odtworzyć go na kartce bez patrzenia.'));
+    if (type === 'guided' && it.exam) {
+      fb.append(h('div', { class: 'exam' }, h('div', { class: 'glabel' }, 'Wersja na kolokwium', it.name ? h('span', { class: 'exm' }, ' · ', md(it.name)) : ''),
+        h('ol', {}, ...it.exam.map(([line, pt]) => h('li', {}, mdEl('div', line, { class: 'exl' }), pt ? h('span', { class: 'expt' }, h('span', { html: IC.check }), 'punkt: ', md(pt)) : '')))));
+      if (it.traps && it.traps.length) fb.append(h('div', { class: 'traps' }, h('div', { class: 'glabel' }, 'Za to lecą punkty'), h('ul', {}, ...it.traps.map(t => mdEl('li', t)))));
+      if (it.methods && it.methods.length > 1) fb.append(h('div', { class: 'row others' }, ...it.methods.map((m, j) => (j === it._mi ? '' : h('button', { class: 'btn', onclick: () => switchMethod(j) }, 'Zobacz inną metodę: ', md(m.name))))));
+    }
+    if (!ok) fb.append(h('h3', {}, h('span', { html: IC.bulb, style: 'width:22px;height:22px;display:grid' }), type === 'guided' ? 'Dowód kompletny' : 'Zobacz, jak to policzyć'));
+    if (ok && T.redeemed) fb.append(h('p', { style: 'margin:6px 0 0' }, 'Podpunkt ' + (T.task.items[T.idx].label || '') + ' zaliczony.'));
+    if (!ok) {
+      if (T.partial) fb.append(h('p', { class: 'partial' }, h('b', {}, 'Zaliczone części: ' + T.partial.done + ' z ' + T.partial.n + '. '), 'Dobre odpowiedzi zostają zapisane — przy kolejnym podejściu odpowiadasz tylko na błędne.'));
+      if (T.mode === 'orig' && hasVar() && type !== 'guided' && !T.partial) fb.append(h('p', { style: 'margin:6px 0 0' }, 'Rozwiąż podobny przykład — wtedy ten podpunkt się zaliczy.'));
+      const ans = h('div', { class: 'ans' }, h('b', {}, 'Poprawna odpowiedź:'));
+      if (type === 'fields') { /* zaznaczona na zielono */ } else if (false) {
+        if (it.check) ans.append(mdEl('div', it.showAns));
+        else it.fields.forEach(f => ans.append(mdEl('div', '$' + (f.label ? f.label + ' = ' : '') + A.ansTex(f) + '$')));
+      } else if (type === 'choice') it.choice.correct.forEach(i => ans.append(mdEl('div', it.choice.opts[i])));
+      else if (type === 'order') ans.append(h('ol', {}, it.order.steps.map(s => mdEl('li', s))));
+      if (type !== 'fields' && type !== 'guided') fb.append(ans);
+    }
+    const sol = type === 'guided' ? null : (it.sol || it.steps);
+    if (sol && sol.length && (!ok || type !== 'order')) {
+      const det = h('details', { open: !ok ? '' : null }, h('summary', { style: 'cursor:pointer;font-weight:600' }, ok ? 'Rozwiązanie krok po kroku' : 'Rozwiązanie krok po kroku'), h('ol', { class: 'solsteps' }, sol.map(s => mdEl('li', s))));
+      fb.append(det);
+    }
+    const row = h('div', { class: 'row' });
+    if (T.mode === 'quick') row.append(h('button', { class: 'btn primary', onclick: goNext }, T.quick.i >= 9 ? 'Podsumowanie' : 'Dalej', h('span', { html: IC.next })));
+    else {
+      const n = practiceN(), canP = hasVar() && n < 3;
+      const pBtn = cls => h('button', { class: 'btn ' + cls, onclick: startVariant }, h('span', { html: IC.dice }), 'Podobny przykład' + (canP ? ' (' + (n + 1) + '/3)' : ''));
+      const nextBtn = cls => h('button', { class: 'btn ' + cls, onclick: goNext }, 'Dalej', h('span', { html: IC.next }));
+      if (ok) { row.append(nextBtn('primary')); if (hasVar()) row.append(pBtn('')); }
+      else if (type === 'guided') { row.append(h('button', { class: 'btn primary', onclick: () => { resetAttempt(); render(); } }, 'Spróbuj jeszcze raz')); row.append(nextBtn('')); }
+      else if (T.partial) { row.append(h('button', { class: 'btn primary', onclick: () => { delete T.item._mc; resetAttempt(); render(); window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); } }, 'Popraw ' + (T.partial.n - T.partial.done === 1 ? 'błędną część' : 'błędne części'))); if (T.task.gen) row.append(pBtn('')); row.append(nextBtn('')); }
+      else { if (hasVar()) row.append(pBtn('primary')); row.append(nextBtn(hasVar() ? '' : 'primary')); }
+    }
+    fb.append(row);
+    setTimeout(() => { const b = row.querySelector('button'); if (b) b.focus({ preventScroll: true }); }, 50);
+    return fb;
+  }
+
+  let booted = false;
+  function boot() {
+    if (booted) return; booted = true;
+    if (window.MathJax && MathJax.svgStylesheet) { try { document.head.appendChild(MathJax.svgStylesheet()); } catch (e) { /* ignoruj */ } }
+    // ostatnio otwarty widok; przy pierwszym uruchomieniu — Lista 1
+    const want = (location.hash || '').slice(1) || S.last || 'home';
+    try { history.replaceState(null, '', '#' + want); } catch (e) { /* ignoruj */ }
+    V = { view: 'list', list: 0 };
+    const r = fromHash(); if (r !== 'started') render();
+  }
+  // przycisk „wstecz” w przeglądarce/telefonie: wracamy do widoku z adresu
+  addEventListener('popstate', () => { if (!booted) return; closeOverlays(); T = null; const r = fromHash(); if (r !== 'started') render(); });
+  function waitMJ() {
+    const t0 = Date.now();
+    const tick = () => {
+      if (window.MathJax && MathJax.startup && MathJax.startup.promise && MathJax.tex2svg) { MathJax.startup.promise.then(() => { mjReady = true; texCache.clear(); boot(); if (booted) render(); }); return; }
+      if (Date.now() - t0 > 8000) { boot(); return; }
+      setTimeout(tick, 60);
+    };
+    tick();
+  }
+  function summary() {
+    let solved = 0, total = 0;
+    for (const L of LISTS) { const p = listProgress(L); solved += p.solved; total += p.total; }
+    const subj = SUBJ.map(sb => sb.id + ':' + subjProgress(sb.id).solved).join(',');
+    return { solved, total, subj };
+  }
+  A.ui = { curItem: () => T && T.item, isDone: () => !!(T && (T.mode !== 'orig' || S.items[T.origKey])), h, IC, md, toast, SFX, confetti, summary, render: () => { if (booted) render(); }, closeOverlays, modal };
+  waitMJ();
+})();
