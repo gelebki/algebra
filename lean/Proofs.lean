@@ -137,3 +137,4 @@ import Proofs.Uniform.Rep122Bound
 import Proofs.Uniform.PrimeQuotient
 import Proofs.Uniform.SixScaleClass122
 import Proofs.Uniform.SevenClass122
+import Proofs.Uniform.GapRegression
