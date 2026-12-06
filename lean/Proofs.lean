@@ -133,3 +133,7 @@ import Proofs.Uniform.StripCount3
 import Proofs.Uniform.MaskCheck12
 import Proofs.Uniform.SixScaleClass
 import Proofs.Uniform.Stubborn
+import Proofs.Uniform.Rep122Bound
+import Proofs.Uniform.PrimeQuotient
+import Proofs.Uniform.SixScaleClass122
+import Proofs.Uniform.SevenClass122
