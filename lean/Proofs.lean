@@ -108,3 +108,8 @@ import Proofs.Uniform.BandCount3
 import Proofs.Uniform.BandCount4
 import Proofs.Uniform.BandGen
 import Proofs.Uniform.BandCount5
+import Proofs.Uniform.CheckRules
+import Proofs.Uniform.BoxSound
+import Proofs.Uniform.StripCount
+import Proofs.Uniform.MaskCheck
+import Proofs.Uniform.W50Band
