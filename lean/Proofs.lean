@@ -154,3 +154,4 @@ import Proofs.Uniform.Rule456
 import Proofs.Uniform.Window123
 import Proofs.Uniform.Window123Even
 import Proofs.Uniform.Assembly
+import Proofs.Uniform.Rows
