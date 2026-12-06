@@ -14,7 +14,7 @@ namespace Tetrahedral
 
 open Simplex
 
-lemma notExc_of_mod8 (N : ℕ) (h : N % 8 = 1 ∨ N % 8 = 2 ∨ N % 8 = 3 ∨ N % 8 = 5 ∨ N % 8 = 6) :
+lemma notExc_of_mod8_set (N : ℕ) (h : N % 8 = 1 ∨ N % 8 = 2 ∨ N % 8 = 3 ∨ N % 8 = 5 ∨ N % 8 = 6) :
     ∀ e l : ℕ, N ≠ 4 ^ e * (8 * l + 7) := by
   intro e l he
   rcases e with _ | e
@@ -35,7 +35,7 @@ theorem six_class111 (D s : ℕ) (hD : 2 ∣ D) (h6 : 6 ∣ s)
   rw [e2] at hlo hhi
   set m := u + 1 - 144 * Q with hm
   have hm8 : m % 8 = 1 ∨ m % 8 = 2 ∨ m % 8 = 3 ∨ m % 8 = 5 ∨ m % 8 = 6 := by omega
-  refine six_of_divisor (2 * d * (6 * u)) (6 * (2 * d)) m ?_ (notExc_of_mod8 m hm8) ?_
+  refine six_of_divisor (2 * d * (6 * u)) (6 * (2 * d)) m ?_ (notExc_of_mod8_set m hm8) ?_
   · have : (6 * (2 * d)) ^ 2 = 144 * Q := by rw [hQ]; ring
     rw [this]; omega
   · have h6t := six_mul_tet_int (6 * (2 * d))

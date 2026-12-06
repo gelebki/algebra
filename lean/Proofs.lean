@@ -132,3 +132,4 @@ import Proofs.Uniform.BoxSound12
 import Proofs.Uniform.StripCount3
 import Proofs.Uniform.MaskCheck12
 import Proofs.Uniform.SixScaleClass
+import Proofs.Uniform.Stubborn

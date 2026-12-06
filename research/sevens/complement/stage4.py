@@ -4,6 +4,7 @@
 (|X_i| <= c_i H) via Cornacchia on the binary remainder for many Z.  Outcomes: dead(size/div), impossible(q), witness, undecided."""
 import json, sys, itertools, random, collections, time
 from sympy.solvers.diophantine.diophantine import cornacchia
+from sympy import isprime
 from math import isqrt, gcd
 sys.path.insert(0,'.')
 from pilot import tet, find_t
@@ -29,6 +30,7 @@ def binary_rep(a,b,M,ba,bb):
     for g in range(1,30):
         if M%(g*g): continue
         Mg=M//(g*g)
+        if not (isprime(Mg) or (Mg%2==0 and isprime(Mg//2)) or (Mg%a==0 and isprime(Mg//a)) or (Mg%b==0 and isprime(Mg//b))): continue
         try: sols=cornacchia(a,b,Mg)
         except Exception: sols=set()
         for x,y in (sols or []):
@@ -60,7 +62,7 @@ def search(c,m,H,tries,rng):
             assert sum(c[i]*v[i]**2 for i in range(3))==m
             return v
     return None
-def analyse(n,i,tries=60):
+def analyse(n,i,tries=400):
     g=2**i; D=g//4; t=find_t(n,D,i-2); rng=random.Random(n%1000003)
     out=[]
     for c in TRIPLES:
