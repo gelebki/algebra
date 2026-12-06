@@ -113,3 +113,4 @@ import Proofs.Uniform.BoxSound
 import Proofs.Uniform.StripCount
 import Proofs.Uniform.MaskCheck
 import Proofs.Uniform.W50Band
+import Proofs.Uniform.W1Band

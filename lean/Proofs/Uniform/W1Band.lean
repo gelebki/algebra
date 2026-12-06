@@ -70,3 +70,5 @@ theorem band_W1 (l : ℕ) (hl : 14 ≤ l) :
   rw [← cntS_band]; exact band_W1_cnt l hl
 
 end Tetrahedral
+
+#print axioms Tetrahedral.band_W1
