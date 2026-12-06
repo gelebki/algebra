@@ -114,3 +114,10 @@ import Proofs.Uniform.StripCount
 import Proofs.Uniform.MaskCheck
 import Proofs.Uniform.W50Band
 import Proofs.Uniform.W1Band
+import Proofs.Uniform.W4Band
+import Proofs.Uniform.CheckRules4
+import Proofs.Uniform.BoxSound4
+import Proofs.Uniform.StripCount4
+import Proofs.Uniform.Popcount
+import Proofs.Uniform.Popcount4
+import Proofs.Uniform.MaskCheck4
