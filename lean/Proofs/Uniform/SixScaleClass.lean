@@ -59,7 +59,30 @@ theorem sixScale_class111 (D r : ℕ) (hD : 2 ∣ D) (hr : D ∣ r) (hDpos : 0 <
   have := Nat.le_of_mul_le_mul_left this hDpos
   nlinarith [sq_nonneg D, Nat.one_le_iff_ne_zero.mpr hDpos.ne', Nat.mul_le_mul hDpos hDpos]
 
+/-- **Exact form** (any even `D`): `6 ∣ s`, `216D² ≤ s + 6 ≤ 432D²` and `m' = s/6 + 1 − 36D²` not of the form
+`4^e(8l+7)` (`m' = 0` allowed) ⇒ `D·s` is a sum of at most six tetrahedral numbers. -/
+theorem six_class111_exact (D s : ℕ) (hD : 2 ∣ D) (h6 : 6 ∣ s) (hlo : 216 * D ^ 2 ≤ s + 6) (hhi : s + 6 ≤ 432 * D ^ 2)
+    (hne : NotExc (s / 6 + 1 - 36 * D ^ 2)) : SumOfAtMost 3 6 (D * s) := by
+  obtain ⟨d, rfl⟩ := hD
+  obtain ⟨u, rfl⟩ := h6
+  have hu : 6 * u / 6 = u := by omega
+  rw [hu] at hne
+  set Q := d ^ 2 with hQ
+  have e2 : (2 * d) ^ 2 = 4 * Q := by rw [hQ]; ring
+  rw [e2] at hlo hhi hne
+  refine six_of_divisor (2 * d * (6 * u)) (6 * (2 * d)) (u + 1 - 36 * (4 * Q)) ?_ hne ?_
+  · have : (6 * (2 * d)) ^ 2 = 144 * Q := by rw [hQ]; ring
+    rw [this]; omega
+  · have h6t := six_mul_tet_int (6 * (2 * d))
+    have hmz : ((u + 1 - 36 * (4 * Q) : ℕ) : ℤ) = u + 1 - 144 * d ^ 2 := by
+      have : 36 * (4 * Q) ≤ u + 1 := by omega
+      push_cast [this]; rw [hQ]; push_cast; ring
+    have : ((2 * d * (6 * u) : ℕ) : ℤ) = 6 * tet (6 * (2 * d)) + (6 * (2 * d) : ℕ) * (u + 1 - 36 * (4 * Q) : ℕ) := by
+      rw [hmz]; push_cast at h6t ⊢; rw [h6t]; ring
+    exact_mod_cast this
+
 end Tetrahedral
 
 #print axioms Tetrahedral.six_class111
 #print axioms Tetrahedral.sixScale_class111
+#print axioms Tetrahedral.six_class111_exact
