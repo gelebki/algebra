@@ -128,3 +128,6 @@ import Proofs.Uniform.StripCount5
 import Proofs.Uniform.MaskCheck5
 import Proofs.Uniform.IntervalBound
 import Proofs.Uniform.Ternary445
+import Proofs.Uniform.BoxSound12
+import Proofs.Uniform.StripCount3
+import Proofs.Uniform.MaskCheck12
