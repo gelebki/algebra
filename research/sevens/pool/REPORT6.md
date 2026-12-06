@@ -64,8 +64,10 @@ This is an obstruction to the construction, not to seven tetrahedral terms.
     there.
 - Broad pools (*computation*): every slice pool has primes `< 2^19`, so `∏ < 2^15200`. The same argument gives
   defeated integers in a slice once `g³ ≥ 2^15200`, i.e. `k ≥ 5067`. This is not instantiated in Lean.
-- Density: the fully defeated set has density about `(1/3)^800 ≈ 10^−382` (*computation*), which is consistent
-  with 99%. The pool misses a sparse set. It does not miss a positive proportion.
+- Density (corrected in REPORT7): the fully defeated set is a union of residue classes modulo the fixed
+  product `P = ∏ poolN`, so it has **positive** density. A single class has density `1/P`. The union over the
+  `∏(p − |Q mod p|)` defeated classes has density about `(1/3)^800 ≈ 10^−382` (*computation*). That is consistent
+  with 99%, but it is a positive proportion: a fixed pool misses a positive-density set, not a density-zero one.
 
 ## Mixed-centre test on the REPORT5 survivor family
 
