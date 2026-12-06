@@ -123,3 +123,7 @@ import Proofs.Uniform.Popcount4
 import Proofs.Uniform.MaskCheck4
 import Proofs.Uniform.Rule445Odd
 import Proofs.Uniform.Pair445
+import Proofs.Uniform.BoxSound5
+import Proofs.Uniform.StripCount5
+import Proofs.Uniform.MaskCheck5
+import Proofs.Uniform.IntervalBound

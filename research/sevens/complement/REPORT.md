@@ -47,3 +47,14 @@ Each failure has 3–5 (4,4,5) slots, all at `H = g` (dd = 2), `j ≡ j₀ (mod 
 - interval strips 310–311 (t ≡ 1 mod 4): 93.92% → 95.05% (+1.13).
 - band sample (every 50th strip): 62.97% → 65.29% (+2.32).
 - pointwise (bandgain.py, i=40): 69.15% → 72.22% (+3.07, both odd rules).
+
+## Checked interval subcertificate (Lean)
+- `BoxSound5.box_sound5`: (4,4,5) window + `μ ≡ 1 (mod 4)` (mod 4096) + `Z5(j,dd,t mod 5,S mod 5,D mod 5) = 0` ⇒ seven
+  (via `six_rule_445_five`).
+- `StripCount5.strip_count5`: counting with joint period 20480, floor lower bound, any decidable predicate.
+- `MaskCheck5.chunk_bound5'`: per-cell checker (rows `a ≡ 1 mod 4`, `t mod 5`, `S mod 5`, each `D mod 5`).
+- `IntervalBound.frozen_interval_bound` (l ≥ 16):
+  `⌊16D²/20480⌋·⌊(D/16)/20480⌋·3189190656 ≤ #{n ∈ [8160D³, 8192D³) : n ≡ 1 (mod 4), seven}`,
+  i.e. asymptotically 3189190656/3355443200 = 24915552/26214400 ≈ 95.045% of the frozen interval.
+  Same certificate without 445_five: 93.917%; net checked gain +1.13 points.
+  Kernel: 6.6 + 7.1 min (64 cell lemmas per strip), peak 5 GB per strip.
