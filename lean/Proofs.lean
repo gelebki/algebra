@@ -106,3 +106,5 @@ import Proofs.Uniform.OddSelect
 import Proofs.Uniform.BandCount2
 import Proofs.Uniform.BandCount3
 import Proofs.Uniform.BandCount4
+import Proofs.Uniform.BandGen
+import Proofs.Uniform.BandCount5
