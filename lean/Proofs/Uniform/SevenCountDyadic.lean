@@ -99,10 +99,12 @@ lemma floor_facts (y c : ℕ) (hc : 0 < c) : y < c * (y / c + 1) ∧ c * (y / c 
   rw [Nat.mul_add, mul_one]
   constructor <;> omega
 
-/-- **Finite count** (any `i ≥ 3`). -/
-theorem seven_count_dyadic (i : ℕ) (hi : 3 ≤ i) :
-    (∑ u ∈ range (2 ^ i), (Jsel u (2 ^ i)).card) * (((6 * (2 ^ i) ^ 2 - 2) / 6144) * 2299) ≤
-      ((Icc (189 * (2 ^ i) ^ 3) (207 * (2 ^ i) ^ 3 - 5 * 2 ^ i)).filter (fun n => SumOfAtMost 3 7 n)).card := by
+/-- The old image set with its residue description (used for disjointness with later constructions). -/
+theorem old_set (i : ℕ) (hi : 3 ≤ i) : ∃ S : Finset ℕ,
+    S ⊆ (Icc (189 * (2 ^ i) ^ 3) (207 * (2 ^ i) ^ 3 - 5 * 2 ^ i)).filter (fun n => SumOfAtMost 3 7 n) ∧
+    (∑ u ∈ range (2 ^ i), (Jsel u (2 ^ i)).card) * (((6 * (2 ^ i) ^ 2 - 2) / 6144) * 2299) ≤ S.card ∧
+    ∀ n ∈ S, ∃ u < 2 ^ i, ∃ j ∈ Jsel u (2 ^ i), n % 2 ^ i = tet (2 * u) % 2 ^ i ∧
+      n % 3 = (tet (2 * (u + j * 2 ^ i)) + 2 ^ i) % 3 := by
   set D := 2 ^ i with hD
   have hD8 : 8 ≤ D := by rw [hD]; calc 8 = 2 ^ 3 := by norm_num
                                     _ ≤ 2 ^ i := Nat.pow_le_pow_right (by norm_num) hi
@@ -234,10 +236,24 @@ theorem seven_count_dyadic (i : ℕ) (hi : 3 ≤ i) :
       have : L ≤ 6 * D ^ 2 := by omega
       nlinarith [hm.1.2]
     · exact Nat.zero_le _
-  calc _ ≤ P.card := hP
-    _ = (P.image nf).card := (Finset.card_image_of_injOn hinj).symm
-    _ ≤ _ := Finset.card_le_card (fun y hy => by
-          obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hy; exact hmem x hx)
+  refine ⟨P.image nf, fun y hy => by obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hy; exact hmem x hx,
+    by rw [Finset.card_image_of_injOn hinj]; exact hP, ?_⟩
+  intro y hy
+  obtain ⟨⟨u, j, m⟩, hx, rfl⟩ := Finset.mem_image.mp hy
+  simp only [P, Finset.mem_filter, Finset.mem_product, Finset.mem_range] at hx
+  obtain ⟨⟨hu, hj, _⟩, hJ, _, _, _⟩ := hx
+  refine ⟨u, hu, j, hJ, ?_, ?_⟩
+  · simp only [nf, Qj, Nat.add_mul_mod_self_left]; exact tet_two_shift_dvd u D j i hD
+  · simp only [nf, Qj]
+    have a1 : (3 * m + 153 * D ^ 2 - 5) % 3 = 1 := by omega
+    rw [Nat.add_mod, Nat.mul_mod, a1]; simp [Nat.add_mod]
+
+/-- **Finite count** (any `i ≥ 3`). -/
+theorem seven_count_dyadic (i : ℕ) (hi : 3 ≤ i) :
+    (∑ u ∈ range (2 ^ i), (Jsel u (2 ^ i)).card) * (((6 * (2 ^ i) ^ 2 - 2) / 6144) * 2299) ≤
+      ((Icc (189 * (2 ^ i) ^ 3) (207 * (2 ^ i) ^ 3 - 5 * 2 ^ i)).filter (fun n => SumOfAtMost 3 7 n)).card := by
+  obtain ⟨S, hS, hc, _⟩ := old_set i hi
+  exact hc.trans (Finset.card_le_card hS)
 
 
 lemma tet2_mod3_period (x : ℕ) : tet (2 * (x + 9)) % 3 = tet (2 * x) % 3 := by

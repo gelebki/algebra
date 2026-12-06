@@ -140,3 +140,4 @@ import Proofs.Uniform.SevenClass122
 import Proofs.Uniform.GapRegression
 import Proofs.Uniform.SevenCountDyadic
 import Proofs.Uniform.FSelect
+import Proofs.Uniform.BlindRecovery
