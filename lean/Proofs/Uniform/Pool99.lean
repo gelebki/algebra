@@ -6,7 +6,7 @@ import Proofs.Uniform.SecondMoment
 
 `pool99`: for `B` (`8 ∣ B`), `E = 2^e` (`8 ∣ E`), `D = BE`, an interval `[lo, hi]` inside
 `[189D³, 207D³ − 5D]`, `N = hi + 1 − lo`, `M = ⌊N/(8E)⌋` and a pool `P` of primes in `[19B/4, 21B/4]`, all `≤ U ≤ M`:
-if `99·C·(M+1) ≤ 100·A²` (`A = tL(M−U)`, `C` as in `second_moment`, `t = |P|`, `L = 5B/8`), then
+if `99·C·(M+1) ≤ 100·A²` (`A = tL(M−U)`, `C` as in `pool_second_moment`, `t = |P|`, `L = 5B/8`), then
 `99·N ≤ 100·#{n ∈ [lo, hi] : n is a sum of at most seven tetrahedral numbers}`.
 Rows `n = lo + ρ + 8E·r` (`ρ < 8E`, `r < M`) have a fixed root `v` and `S = S₀ + 8r`.
 -/
@@ -65,7 +65,7 @@ theorem pool99 (B E e lo hi U : ℕ) (P : Finset ℕ) (hB : 8 ∣ B) (hB0 : 0 < 
       obtain ⟨hpp, h1, h2, _⟩ := hP p hp
       exact pool_row B E e p v (S0 % 8) hB hE hE8 hpp (hP2 p hp) h1 h2 hvE (Nat.mod_lt _ (by norm_num))
     choose! Rf hRf using hex
-    have hsm := second_moment M S0 U L P (fun p hp => ⟨(hP p hp).1, hP2 p hp, (hP p hp).2.2.2⟩) Rf
+    have hsm := pool_second_moment M S0 U L P (fun p hp => ⟨(hP p hp).1, hP2 p hp, (hP p hp).2.2.2⟩) Rf
       (fun p hp => ⟨(hRf p hp).1, (hRf p hp).2.1⟩) (fun r => SumOfAtMost 3 7 (lo + ρ + 8 * E * r))
       (by
         intro p hp r hr hmem

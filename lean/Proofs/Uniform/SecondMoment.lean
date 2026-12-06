@@ -75,7 +75,7 @@ lemma period_pair (p q S0 : ℕ) (hp : p.Prime) (hq : q.Prime) (hp2 : p ≠ 2) (
     rwa [Nat.mod_eq_of_lt hr.1, Nat.mod_eq_of_lt hr'.1] at e
 
 /-- **Second-moment counting lemma.** -/
-theorem second_moment (M S0 U L : ℕ) (P : Finset ℕ) (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2 ∧ p ≤ U)
+theorem pool_second_moment (M S0 U L : ℕ) (P : Finset ℕ) (hP : ∀ p ∈ P, p.Prime ∧ p ≠ 2 ∧ p ≤ U)
     (R : ℕ → Finset ℕ) (hR : ∀ p ∈ P, R p ⊆ range p ∧ (R p).card = L) (good : ℕ → Prop) [DecidablePred good]
     (hgood : ∀ p ∈ P, ∀ r < M, (S0 + 8 * r) % p ∈ R p → good r) (hMU : U ≤ M) :
     (P.card * L * (M - U)) ^ 2 ≤
@@ -202,4 +202,4 @@ theorem second_moment (M S0 U L : ℕ) (P : Finset ℕ) (hP : ∀ p ∈ P, p.Pri
 
 end Tetrahedral
 
-#print axioms Tetrahedral.second_moment
+#print axioms Tetrahedral.pool_second_moment
