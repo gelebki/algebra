@@ -161,3 +161,5 @@ import Proofs.ThreeSums
 import Proofs.Bands
 import Proofs.PairForm
 import Proofs.SixDyadic
+import Proofs.TwoCubesMod
+import Proofs.SixNorm
