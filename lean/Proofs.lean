@@ -160,3 +160,4 @@ import Proofs.TwoShift
 import Proofs.ThreeSums
 import Proofs.Bands
 import Proofs.PairForm
+import Proofs.SixDyadic
