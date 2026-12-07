@@ -155,3 +155,4 @@ import Proofs.Uniform.Window123
 import Proofs.Uniform.Window123Even
 import Proofs.Uniform.Assembly
 import Proofs.Uniform.Rows
+import Proofs.Uniform.Regressions
