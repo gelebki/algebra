@@ -1,0 +1,6 @@
+# compiled checkers (build: gcc -O2 -o NAME NAME.c -lm)
+band
+bandq
+tern
+tcomp
+local_exact
