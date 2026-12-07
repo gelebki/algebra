@@ -1,0 +1,16 @@
+k=30: n = 1315311291740716525613481984
+  r0 = 16777216 (= h/64), R0 = 1224978365637023046 (== 6 mod 64), n/h^3 = 1.062500000000, t = 1/128
+  table shot i=0 j=0 row=(1, 1, 1): M in range (M/h_i^2=0.0625), M mod 64 = 7: criterion FALSE
+  table shot i=1 j=0 row=(2, 2, 2): M in range (M/h_i^2=0.5000), M mod 64 = 14: criterion FALSE
+  table shot i=2 j=0 row=(4, 4, 4): M in range (M/h_i^2=4.0000), M mod 64 = 28: criterion FALSE
+  table shot i=2 j=1 row=(4, 4, 4): M in range (M/h_i^2=2.5377), M mod 64 = 7: criterion FALSE
+  table shot i=2 j=3 row=(2, 2, 4): M in range (M/h_i^2=4.1966), M mod 64 = 49: criterion FALSE
+  table shot i=3 j=0 row=(8, 8, 8): M in range (M/h_i^2=31.9997), M mod 64 = 56: criterion FALSE
+  table shot i=3 j=1 row=(8, 8, 8): M in range (M/h_i^2=30.4007), M mod 64 = 35: criterion FALSE
+  table shot i=3 j=2 row=(8, 8, 8): M in range (M/h_i^2=20.3018), M mod 64 = 14: criterion FALSE
+  table shot i=3 j=5 row=(4, 8, 8): M in range (M/h_i^2=8.3382), M mod 64 = 35: criterion FALSE
+  table shot i=3 j=6 row=(4, 4, 8): M in range (M/h_i^2=33.5726), M mod 64 = 34: criterion FALSE
+  table shot i=3 j=7 row=(4, 4, 4): M in range (M/h_i^2=10.3070), M mod 64 = 33: criterion FALSE
+  closest geometric near-miss among table shots: i=1 j=1 row=(1, 2, 2): M/h_i^2 = 1.43652 vs window [0,1] (distance 0.43652)
+  successful table shots (i<=3): 0
+  successful shots at deeper scales 4..16: []

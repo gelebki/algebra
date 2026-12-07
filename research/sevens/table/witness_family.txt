@@ -1,0 +1,9 @@
+k=13: n = 584115426624
+  successful table shots (i<=3): 0
+  successful shots at deeper scales 4..7: []
+k=20: n = 1224979098628694016
+  successful table shots (i<=3): 0
+  successful shots at deeper scales 4..7: []
+k=40: n = 1412304745521473114960278139506262016
+  successful table shots (i<=3): 0
+  successful shots at deeper scales 4..7: []

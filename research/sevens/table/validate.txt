@@ -1,0 +1,1 @@
+48000 (target, scale, lift) checks; 0 formula mismatches
