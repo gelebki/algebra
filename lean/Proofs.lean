@@ -156,3 +156,4 @@ import Proofs.Uniform.Window123Even
 import Proofs.Uniform.Assembly
 import Proofs.Uniform.Rows
 import Proofs.Uniform.Regressions
+import Proofs.TwoShift
