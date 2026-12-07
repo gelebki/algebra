@@ -158,3 +158,4 @@ import Proofs.Uniform.Rows
 import Proofs.Uniform.Regressions
 import Proofs.TwoShift
 import Proofs.ThreeSums
+import Proofs.Bands
