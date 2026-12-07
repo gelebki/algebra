@@ -159,3 +159,4 @@ import Proofs.Uniform.Regressions
 import Proofs.TwoShift
 import Proofs.ThreeSums
 import Proofs.Bands
+import Proofs.PairForm
