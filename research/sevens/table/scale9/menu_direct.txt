@@ -1,0 +1,5 @@
+k=36 (k mod 3 = 0): 300 subcell targets, uncovered by the whole odd-scale menu: 38; covering scales (d,i): {(5, 3): 143, (7, 3): 97, (9, 5): 4, (9, 4): 6, (7, 4): 12}
+   first uncovered: n = 344800963262081499153756086359158, r0 = 1073739004
+k=37 (k mod 3 = 1): 300 subcell targets, uncovered by the whole odd-scale menu: 0; covering scales (d,i): {(3, 4): 289, (9, 5): 1, (7, 3): 4, (5, 3): 5, (7, 4): 1}
+k=38 (k mod 3 = 2): 300 subcell targets, uncovered by the whole odd-scale menu: 18; covering scales (d,i): {(5, 3): 151, (7, 3): 87, (7, 4): 10, (9, 4): 34}
+   first uncovered: n = 22067261648773010337115813516594844, r0 = 4294970968

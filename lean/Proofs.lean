@@ -166,3 +166,4 @@ import Proofs.SixNorm
 import Proofs.Resonance
 import Proofs.Template
 import Proofs.BoundedRep
+import Proofs.StopRule

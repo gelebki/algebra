@@ -1,0 +1,15 @@
+(1) k=30, r0=h/64: n = 1315311291740716620102762496
+    R0 = 1224978365637023134 (== 6 mod 8), M122 = 414048224725871422; -M122 nonsquare mod [3, 5, 7, 11, 13]: True; in cell: True
+    hence no rational orthogonal map with denominator divisible by any of [3, 5, 7, 11, 13] takes ANY representation of M122 to an integral vector (stop_rule).
+(2) k=36 (k mod 18 = 0): r0 = 1073741184 (mod 1728 = 0), R0 == 6 mod 72, n = 344800963262078397209347885454784, in cell: True
+    subcell M122 mod 3 = 1
+    shot g=9h/16 (1,2,2) s= 0: (n-C-Q(r)) mod g = 12884901888  -> NOT integral (fails at the congruence); size M/g^2 = 0.3032
+    shot g=9h/16 (1,2,2) s= 1: (n-C-Q(r)) mod g = 25769803776  -> NOT integral (fails at the congruence); size M/g^2 = 0.3006
+    shot g=9h/16 (1,2,2) s= 2: (n-C-Q(r)) mod g = 30064771072  -> NOT integral (fails at the congruence); size M/g^2 = 0.2856
+    shot g=9h/16 (1,2,2) s= 3: (n-C-Q(r)) mod g = 17179869184  -> NOT integral (fails at the congruence); size M/g^2 = 0.2473
+    shot g=9h/16 (1,2,2) s= 4: (n-C-Q(r)) mod g = 17179869184  -> NOT integral (fails at the congruence); size M/g^2 = 0.1748
+    shot g=9h/16 (1,2,2) s= 5: (n-C-Q(r)) mod g = 21474836480  -> NOT integral (fails at the congruence); size M/g^2 = 0.0570
+    shot g=9h/16 (1,1,2) s=10: (n-C-Q(r)) mod g = 25769803776  -> NOT integral (fails at the congruence); size M/g^2 = 0.7381
+    shot g=9h/16 (1,1,2) s=11: (n-C-Q(r)) mod g = 30064771072  -> NOT integral (fails at the congruence); size M/g^2 = 0.1182
+    shot g=9h/16 (1,1,1) s=13: (n-C-Q(r)) mod g = 4294967296  -> NOT integral (fails at the congruence); size M/g^2 = 0.8345
+    REPORT17 table shots (i<=3) that succeed: 0
