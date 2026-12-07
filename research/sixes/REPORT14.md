@@ -40,7 +40,7 @@ For `h = 2ᵉ`, `u ↦ Q(2u) = (4u³ − u)/3` permutes `ℤ/h`. So for each `a`
   - The first is **194**.
   - Then 243, 254, 266, 271, 282, 317, 319, 339, 351, 522, …
   - The last are 20128, 21532, 21852 and **171192**.
-- `2·10⁶ < n ≤ 10⁹`: **0 misses** (exhaustive, four chunks).
+- `2·10⁶ < n ≤ 1.002·10⁹`: **0 misses** (exhaustive, four chunks; `f0_scan_2e6_1e9.txt`).
 - Further windows with 0 misses:
   - `[B − 10⁵, B + 4·10⁵]` with `B = 15 059 275 044 026` (the Lean `six_upto` bound);
   - ±2·10⁵ around every boundary `2h³ − h`, `e = 8, …, 12` (§2).

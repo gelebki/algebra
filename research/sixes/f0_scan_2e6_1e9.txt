@@ -1,0 +1,5 @@
+# dy range, F0 with all admissible dyadic h; per-chunk summary (exhaustive)
+targets 2000000..251999999 misses 0
+targets 252000000..501999999 misses 0
+targets 502000000..751999999 misses 0
+targets 752000000..1001999999 misses 0
