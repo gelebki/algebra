@@ -1,0 +1,4 @@
+(1) M/H^2 in [1.436493089, 1.436544091]  ->  1 < lo: True,  hi < 3/2: True
+(2) residue pairs (R0 == 6 mod 8, r0 even) with M not == 2 mod 4: []
+(3) 567 family members: H^2 < M <= 3H^2/2 and M == 2 mod 4 for 567; closed form for M mod 3 verified
+(4) regression: r = 8320, M = 24100750, M/H^2 = 1.43652, M mod 4 = 2, M mod 3 = 1, 10^2+2*210^2+2*3465^2 = 24100750

@@ -1,0 +1,1 @@
+H<=3000: 1125562750 values M==2 mod 4 tested; failures with M==1 mod 3: 0 (largest H with a failure: -1); failures with M!=1 mod 3: 0

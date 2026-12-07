@@ -1,0 +1,3 @@
+k=12 (H^2 mod 9 = 7): 60 members with M122 == 1 mod 3; (1,1,2) shot box-representable for 60; M112 mod 3 counts 0 0 60
+k=13 (H^2 mod 9 = 1): 60 members with M122 == 1 mod 3; (1,1,2) shot box-representable for 60; M112 mod 3 counts 60 0 0
+k=14 (H^2 mod 9 = 4): 60 members with M122 == 1 mod 3; (1,1,2) shot box-representable for 60; M112 mod 3 counts 0 60 0

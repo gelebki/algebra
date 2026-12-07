@@ -165,3 +165,4 @@ import Proofs.TwoCubesMod
 import Proofs.SixNorm
 import Proofs.Resonance
 import Proofs.Template
+import Proofs.BoundedRep

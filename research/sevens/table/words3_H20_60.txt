@@ -1,0 +1,2 @@
+H in [20,60], max word length 6: histogram of minimal lengths over bad representations: [(None, 2062)]
+first representation not repaired within the length bound: (20, 502, (22, 3, 3))
