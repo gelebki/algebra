@@ -163,3 +163,4 @@ import Proofs.PairForm
 import Proofs.SixDyadic
 import Proofs.TwoCubesMod
 import Proofs.SixNorm
+import Proofs.Resonance
