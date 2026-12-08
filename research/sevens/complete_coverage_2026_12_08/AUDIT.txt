@@ -1,0 +1,31 @@
+15032385536 15032385536 100.0
+8665580274997661924293869568 8665580274997661924293869568
+unclosed cells=0 area=0 coverage%=100.000000000000
+Catalogue rows: 135 baseline, 75 added
+95 transfer-augmented forms; 1226 distinct binary residue certificates verified
+lastmile/all_audit0.out:SUMMARY 11199 11199 1460867 1460867 0 0
+lastmile/all_audit1.out:SUMMARY 11198 11198 1459058 1459058 0 0
+lastmile/all_audit2.out:SUMMARY 11198 11198 1466024 1466024 0 0
+lastmile/all_audit3.out:SUMMARY 11198 11198 1462226 1462226 0 0
+lastmile/all_audit4.out:SUMMARY 11198 11198 1465032 1465032 0 0
+lastmile/all_audit5.out:SUMMARY 11198 11198 1472046 1472046 0 0
+lastmile/all_audit6.out:SUMMARY 11198 11198 1475420 1475420 0 0
+lastmile/all_audit7.out:SUMMARY 11198 11198 1466258 1466258 0 0
+lastmile/earlier_audit0.out:SUMMARY 600 600 83979128 83979128 0 0
+lastmile/earlier_audit1.out:SUMMARY 600 600 21453932 21453932 0 0
+lastmile/earlier_audit2.out:SUMMARY 600 600 9270150 9270150 0 0
+lastmile/earlier_audit3.out:SUMMARY 600 600 4332450 4332450 0 0
+lastmile/earlier_audit4.out:SUMMARY 600 600 1265866 1265866 0 0
+lastmile/earlier_audit5.out:SUMMARY 600 600 2241118 2241118 0 0
+lastmile/earlier_audit6.out:SUMMARY 600 600 1418512 1418512 0 0
+lastmile/ubsan.out:SUMMARY 128 128 517472256 517472256 0 0
+lastmile/historic/out0:SUMMARY 171394 171394 2992368594 2992368594 0 0
+lastmile/historic/out1:SUMMARY 171394 171394 2989265013 2989265013 0 0
+lastmile/historic/out2:SUMMARY 171394 171394 2989332568 2989332568 0 0
+lastmile/historic/out3:SUMMARY 171394 171394 2987425736 2987425736 0 0
+lastmile/historic/out4:SUMMARY 171394 171394 2988414158 2988414158 0 0
+lastmile/historic/out5:SUMMARY 171394 171394 2984867636 2984867636 0 0
+lastmile/historic/out6:SUMMARY 171394 171394 2991741129 2991741129 0 0
+lastmile/historic/out7:SUMMARY 171394 171394 2986608076 2986608076 0 0
+Exact multiset match: 1,371,152 inherited + 89,585 new = 1,460,737 total rectangles.
+15032385536 covered, 0 open

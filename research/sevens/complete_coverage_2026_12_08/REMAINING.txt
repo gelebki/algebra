@@ -1,0 +1,1 @@
+unclosed cells=0 area=0 coverage%=100.000000000000
