@@ -1,0 +1,2 @@
+phase 1: valid pair data containing an eligible exception <= 1000000000: 81642967; doubly exceptional: 2731270 (largest exception involved: 408628898); partners > X: 3185635, represented: 3185635
+phase 2: 1324888 distinct n with a doubly exceptional pair (largest 117126077674); n with EVERY valid pair doubly exceptional: 278719 (largest 116632495778)
