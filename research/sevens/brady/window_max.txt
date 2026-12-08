@@ -1,0 +1,9 @@
+checks: 1336000 < 1337006: True ; 1054000-1053219 = 781
+window log-width = 0.07903
+  n == 0 mod 5: last log T with an uncovered window: 11.326
+  n == 1 mod 5: last log T with an uncovered window: 11.326
+  n == 2 mod 5: last log T with an uncovered window: 23.816
+  n == 3 mod 5: last log T with an uncovered window: 23.411
+  n == 4 mod 5: last log T with an uncovered window: 11.326
+at N*: log T >= 30.371;  pieces 1-2 alone are uniform for log T > 23.816, i.e. log n > 85.55
+m-threshold implied at N* with this window: m >= 781 T^2 -> log m >= 67.40
