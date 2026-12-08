@@ -1,0 +1,5 @@
+(0) closed form for M_j: mismatches 0
+(1) j=1: M_j/g^2 in [14.870885, 14.871225]   0 < M_j <= 27 g^2: True
+(1) j=2: M_j/g^2 in [5.158611, 5.159020]   0 < M_j <= 27 g^2: True
+(2) regression k=36: M_1 = 4389160181825356620764  (M/g^2 = 14.8711, mod 4 = 0, mod 9 = 5); criterion passes: True
+(2) regression k=36: M_2 = 1522613081549619547783  (M/g^2 = 5.1588, mod 4 = 3, mod 9 = 7); criterion passes: True

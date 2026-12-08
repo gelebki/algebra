@@ -1,0 +1,12 @@
+k=37: n = 2758407706096627177688322269486588
+   r0 = 2147484184, R0 mod 288 = 150, in hole: True, R0 mod 8 = 6, M122 mod 3 = 1
+   (3,4,4) j=1: M mod 4 = 0, M mod 9 = 6: works False
+   (3,4,4) j=2: M mod 4 = 3, M mod 9 = 6: works False
+   integral shot d=3 i=4 114 s=14: v2(M) = 6, odd part mod 8 = 7: works False
+   any union shot works: False;  REPORT17 table shots that work: 0
+k=55: n = 49691055669250699218925284312361879173793585798652
+   r0 = 562949953421848, R0 mod 288 = 150, in hole: True, R0 mod 8 = 6, M122 mod 3 = 1
+   (3,4,4) j=1: M mod 4 = 0, M mod 9 = 6: works False
+   (3,4,4) j=2: M mod 4 = 3, M mod 9 = 6: works False
+   integral shot d=3 i=4 114 s=14: v2(M) = 6, odd part mod 8 = 7: works False
+   any union shot works: False;  REPORT17 table shots that work: 0

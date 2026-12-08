@@ -1,0 +1,1 @@
+1 <= M <= 100000000: represented-but-excluded 0, allowed-but-not-represented 0

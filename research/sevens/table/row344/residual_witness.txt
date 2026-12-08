@@ -1,0 +1,29 @@
+general shot formula: mismatches 0
+(3,4,4): (M1, M2) mod 9 on the class: [6, 6] -> both == 6: definite failure (M = 9^0 (9t+6))
+   shot d=9 i=4 row 122 s=0: non-integral (congruence)
+   shot d=9 i=4 row 122 s=1: non-integral (congruence)
+   shot d=9 i=4 row 122 s=2: non-integral (congruence)
+   shot d=9 i=4 row 122 s=3: non-integral (congruence)
+   shot d=9 i=4 row 122 s=4: non-integral (congruence)
+   shot d=9 i=4 row 122 s=5: non-integral (congruence)
+   shot d=9 i=4 row 112 s=10: non-integral (congruence)
+   shot d=9 i=4 row 112 s=11: non-integral (congruence)
+   shot d=9 i=4 row 111 s=13: non-integral (congruence)
+   shot d=3 i=2 row 111 s=3: non-integral (congruence)
+   shot d=3 i=4 row 114 s=14: M == 0 mod 64: UNDETERMINED (v2 >= 4)
+
+witness: k=37, r0=2147484112, R0 == 6 mod 144, n = 2758407706096627177670386477042952
+   in frozen hole: True; R0 mod 8 = 6; M122 mod 3 = 1 (subcell)
+   (3,4,4) j=1: M = 17556640599847199699868, M/g^2 = 14.8711, mod 4 = 0, mod 9 = 6, criterion: False
+   (3,4,4) j=2: M = 6090451831713527584071, M/g^2 = 5.1588, mod 4 = 3, mod 9 = 6, criterion: False
+   d=9 i=4 122 s=0: not integral
+   d=9 i=4 122 s=1: not integral
+   d=9 i=4 122 s=2: not integral
+   d=9 i=4 122 s=3: not integral
+   d=9 i=4 122 s=4: not integral
+   d=9 i=4 122 s=5: not integral
+   d=9 i=4 112 s=10: not integral
+   d=9 i=4 112 s=11: not integral
+   d=9 i=4 111 s=13: not integral
+   d=3 i=2 111 s=3: not integral
+   d=3 i=4 114 s=14: M/g^2 = 0.0169, M mod 64 = 0, works: True
