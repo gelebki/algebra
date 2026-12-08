@@ -2,7 +2,7 @@
 
 **Lean-proved coverage of the normalized grid (15,032,385,536 cells): 3,520,754 cells = 0.02342%.** These are
 `Proofs.Uniform.CoverageStrips` (equal-centre row, Legendre in Lean). The computational ledger reaches
-84.1013551024454% in the repo archives (replayed exactly). The 93.39% and 94.90% checkpoints are not in the repo.
+84.1013551024454% in the repo archives (replayed exactly). The 93.39%, 94.90% and 99.9220% (Kim's 39 forms, arXiv 2007.05017) checkpoints are not in the repo.
 
 Separate and not additive: `Tetrahedral.broad99` (Lean) proves that at least 99% of the integers in
 `[50g³, 400g³)` are sums of seven tetrahedral numbers for every `g = 2^k ≥ 2^19`. It is a counting theorem and does
@@ -19,9 +19,13 @@ New in this takeover: `Proofs/Uniform/WideCaps.lean`. These are the widened caps
 - cap122 / cap114 / cap144: the corresponding row witnesses for `(1,2,2)`, `(1,1,4)` (needs `M ≢ 3 mod 8`) and
   `(1,4,4)` (needs `M ≡ 0, 1 mod 4`).
 
-Still unproved: the `f2` cap for `(1,2,2)`, `M ≤ 2g²` when `M ≡ 2 (mod 3)`. It is checked by brute force for every
-`g ≤ 300` (`src/capcheck.c`, 0 failures in 5,025,908 cases). The single reflection does not bound it, so it needs
-another argument. Without the mod-3 condition the 6/5 cap is false: for example `g = 14`, `M = 235`.
+- cap122_two (the `f2` cap): `M ≤ 2g²`, `M ≡ 2 (mod 3)` ⇒ a `(1,2,2)` witness with `|x| ≤ g`, `|y|, |z| ≤ 2g`.
+  - Two of the four reflection sign choices are admissible mod 3, and one of them pulls the parity-distinct
+    coordinate inside `[-g, g]`.
+  - Also checked by brute force for every `g ≤ 300` (`src/capcheck.c`).
+
+All widened caps used by the C++ certifier now have Lean proofs. Without the mod-3 condition the 6/5 cap is false:
+for example `g = 14`, `M = 235`.
 
 The other 85 forms of the 90-form table rely on regularity (Doyle–Muskat–Pehlivan–Williams, Table 1). They have no
 Lean proofs, so any cell whose certificate uses them is not yet Lean-provable.
