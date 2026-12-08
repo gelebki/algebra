@@ -1,0 +1,1 @@
+unclosed cells=63457 area=2555965776 coverage%=82.996938377619
