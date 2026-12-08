@@ -1,0 +1,32 @@
+k=60 target: k=60; first passing level a=4, (i,s,status,r,M)=(7, 1, 'pass', 2154810345290319724, 18054736377207043452222752372861880)
+  a=0: i=0,s=None:no-root; i=1,s=None:no-root; i=2,s=None:no-root; i=3,s=None:no-root; i=4,s=None:no-root; i=5,s=None:no-root
+  a=1: i=1,s=-1:no-root; i=1,s=0:no-root; i=1,s=1:no-root; i=2,s=-1:no-root; i=2,s=0:no-root; i=2,s=1:no-root; i=3,s=-1:no-root; i=3,s=0:no-root; i=3,s=1:no-root; i=4,s=-1:no-root; i=4,s=0:no-root; i=4,s=1:no-root; i=5,s=-1:no-root; i=5,s=0:no-root; i=5,s=1:no-root; i=6,s=-1:no-root; i=6,s=0:no-root; i=6,s=1:no-root
+  a=2: i=3,s=-1:no-root; i=3,s=0:no-root; i=3,s=1:no-root; i=4,s=-1:no-root; i=4,s=0:no-root; i=4,s=1:no-root; i=5,s=-1:no-root; i=5,s=0:no-root; i=5,s=1:no-root; i=6,s=-1:no-root; i=6,s=0:no-root; i=6,s=1:no-root; i=7,s=-1:no-root; i=7,s=0:no-root; i=7,s=1:no-root; i=8,s=-1:no-root; i=8,s=0:no-root; i=8,s=1:no-root
+  a=3: i=4,s=-1:no-root; i=4,s=0:no-root; i=4,s=1:no-root; i=5,s=-1:no-root; i=5,s=0:no-root; i=5,s=1:no-root; i=6,s=-1:no-root; i=6,s=0:no-root; i=6,s=1:no-root; i=7,s=-1:no-root; i=7,s=0:no-root; i=7,s=1:no-root; i=8,s=-1:no-root; i=8,s=0:no-root; i=8,s=1:no-root; i=9,s=-1:no-root; i=9,s=0:no-root; i=9,s=1:no-root
+  a=4: i=6,s=-1:no-root; i=6,s=0:no-root; i=6,s=1:no-root; i=7,s=-1:no-root; i=7,s=0:no-root; i=7,s=1:PASS; i=8,s=-1:no-root; i=8,s=0:no-root; i=8,s=1:no-root; i=9,s=-1:no-root; i=9,s=0:no-root; i=9,s=1:no-root; i=10,s=-1:no-root; i=10,s=0:no-root; i=10,s=1:no-root; i=11,s=-1:no-root; i=11,s=0:no-root; i=11,s=1:no-root
+
+k=96 target: k=96, r0 even root ok; first passing level a=23: (37, 1, 'pass', 141483853963047083248573073260, 729383203293076820911785629121677258843625908502607312402)
+  a= 0: 6 progressions: no-root 6, M-forbidden 0, pass 0
+  a= 1: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a= 2: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a= 3: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a= 4: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a= 5: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a= 6: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a= 7: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a= 8: 18 progressions: no-root 17, M-forbidden 1, pass 0   <- i=13,s=0,M%8=7,v2=0
+  a= 9: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a=10: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a=11: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a=12: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a=13: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a=14: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a=15: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a=16: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a=17: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a=18: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a=19: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a=20: 18 progressions: no-root 17, M-forbidden 1, pass 0   <- i=32,s=-1,M%8=4,v2=2
+  a=21: 18 progressions: no-root 18, M-forbidden 0, pass 0
+  a=22: 18 progressions: no-root 17, M-forbidden 1, pass 0   <- i=35,s=0,M%8=7,v2=0
+  a=23: 18 progressions: no-root 17, M-forbidden 0, pass 1   <- i=37,s=1,M%8=2,v2=1

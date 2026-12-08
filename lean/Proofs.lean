@@ -171,3 +171,4 @@ import Proofs.BradyForm
 import Proofs.BradyCandidates
 import Proofs.OddLift
 import Proofs.ScaleObstruction
+import Proofs.Selector
