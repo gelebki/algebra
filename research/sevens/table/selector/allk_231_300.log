@@ -1,0 +1,5 @@
+k=231: complete miss over a=0..143 (attempt 0); n > endpoint: True
+k=250: complete miss over a=0..155 (attempt 1); n > endpoint: True
+k=275: complete miss over a=0..171 (attempt 2); n > endpoint: True
+k=300: complete miss over a=0..187 (attempt 1); n > endpoint: True
+k in [231,300]: complete misses found for 70 values; failures []

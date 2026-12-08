@@ -1,0 +1,6 @@
+k=50: complete miss over a=0..29 (attempt 2); n > endpoint: False
+k=75: complete miss over a=0..45 (attempt 10); n > endpoint: True
+k=100: complete miss over a=0..61 (attempt 3); n > endpoint: True
+k=125: complete miss over a=0..76 (attempt 7); n > endpoint: True
+k=150: complete miss over a=0..92 (attempt 0); n > endpoint: True
+k in [50,150]: complete misses found for 101 values; failures []
