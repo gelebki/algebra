@@ -1,0 +1,1 @@
+{'repaired': 55, 'repaired only by 243': 14, 'hole': 5} first repairing d: {81: 22, 243: 14, 27: 19}

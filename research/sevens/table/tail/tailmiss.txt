@@ -1,0 +1,48 @@
+n = 2069062014389201055262519777682414630002857223679751566
+nu = 1.350126, t = 0.645438, n mod 4 = 2 (no odd singleton: 4 !| n)
+
+[frozen menu] d=1, i=0..8, 20 scaled rows + (3,4,4): standard-box shots by scale [0, 1, 3, 6, 2, 1, 0, 0, 0], total 13; working 0
+   i=1    (2, 2, 2) s= -1 M/g^2=  2.76819 M mod 64= 7 v2=0 M mod 9=3 works=False
+   i=2    (4, 4, 4) s= -2 M/g^2= 22.14555 M mod 64=14 v2=1 M mod 9=6 works=False
+   i=2    (4, 4, 4) s= -1 M/g^2= 17.13148 M mod 64=41 v2=0 M mod 9=2 works=False
+   i=2    (3, 4, 4) s=  0 M/g^2= 11.79675 M mod 64=25 v2=0 M mod 9=4 works=False
+   i=3    (8, 8, 8) s= -5 M/g^2=179.25866 M mod 64= 1 v2=0 M mod 9=6 works=False
+   i=3    (8, 8, 8) s= -4 M/g^2=177.16440 M mod 64=28 v2=2 M mod 9=3 works=False
+   i=3    (8, 8, 8) s= -3 M/g^2=165.76214 M mod 64=55 v2=0 M mod 9=2 works=False
+   i=3    (8, 8, 8) s= -2 M/g^2=137.05187 M mod 64=18 v2=1 M mod 9=4 works=False
+   i=3    (8, 8, 8) s= -1 M/g^2= 83.03360 M mod 64=45 v2=0 M mod 9=1 works=False
+   i=3    (4, 8, 8) s=  1 M/g^2= 16.40640 M mod 64=55 v2=0 M mod 9=0 works=False
+   i=4    (8, 8, 8) s=  5 M/g^2=217.35323 M mod 64=15 v2=0 M mod 9=8 works=False
+   i=4  (8, 16, 16) s=  2 M/g^2=131.25116 M mod 64=46 v2=1 M mod 9=0 works=False
+   i=5   (8, 8, 16) s= 11 M/g^2=245.53877 M mod 64= 9 v2=0 M mod 9=0 works=False
+
+[REPORT18 extension] (1,2,2)-type rows with m^3 g^2 < M <= 1.5 m^3 g^2, i=0..12: 1 shots; working 0
+   i=4 (8, 16, 16) s=1 M/g^2=691.09625 M mod 4=3 M mod 3=2
+
+[mixed scale d=3] i=0..12: box shots 8, extended-122 shots 0; working 0
+   i=4    (3, 4, 4) s=   4 M/g^2=  7.92764 M mod 64=61 M mod 9=0 box works=False
+   i=5    (4, 4, 4) s=  11 M/g^2=  8.30391 M mod 64=39 M mod 9=5 box works=False
+   i=5    (8, 8, 8) s=   7 M/g^2= 82.19611 M mod 64= 7 M mod 9=4 box works=False
+   i=5    (2, 8, 8) s=   9 M/g^2=  6.82275 M mod 64=23 M mod 9=2 box works=False
+   i=6    (8, 8, 8) s=  22 M/g^2= 66.43124 M mod 64=14 M mod 9=1 box works=False
+   i=6   (8, 8, 32) s=  -9 M/g^2=179.07398 M mod 64=63 M mod 9=5 box works=False
+   i=6  (4, 16, 16) s=  18 M/g^2= 54.58198 M mod 64=46 M mod 9=4 box works=False
+   i=7  (8, 32, 32) s=  36 M/g^2=436.65587 M mod 64=28 M mod 9=8 box works=False
+
+[mixed scale d=9] i=0..12: box shots 9, extended-122 shots 5; working 0
+   i=5    (2, 4, 4) s=  -7 M/g^2= 10.69805 M mod 64=25 M mod 9=5 ext works=False
+   i=5    (3, 4, 4) s= -16 M/g^2=  8.83611 M mod 64=41 M mod 9=3 box works=False
+   i=6    (4, 8, 8) s= -14 M/g^2= 85.58437 M mod 64=50 M mod 9=1 ext works=False
+   i=6    (4, 8, 8) s= -13 M/g^2= 81.34092 M mod 64=53 M mod 9=6 ext works=False
+   i=6    (4, 8, 8) s=  -9 M/g^2= 61.15089 M mod 64= 1 M mod 9=0 box works=False
+   i=7    (4, 4, 4) s=  45 M/g^2= 18.72552 M mod 64=11 M mod 9=2 box works=False
+   i=7    (8, 8, 8) s=  35 M/g^2=396.13114 M mod 64=49 M mod 9=4 box works=False
+   i=7    (8, 8, 8) s=  37 M/g^2=241.72687 M mod 64=55 M mod 9=8 box works=False
+   i=7   (8, 8, 16) s=  17 M/g^2=369.31002 M mod 64=19 M mod 9=2 box works=False
+   i=7   (8, 8, 16) s=  19 M/g^2=258.21083 M mod 64=25 M mod 9=0 box works=False
+   i=7  (8, 16, 16) s= -28 M/g^2=684.67493 M mod 64=36 M mod 9=2 ext works=False
+   i=7  (8, 16, 16) s= -26 M/g^2=650.72735 M mod 64=42 M mod 9=3 ext works=False
+   i=7  (8, 16, 16) s= -18 M/g^2=489.20711 M mod 64= 2 M mod 9=0 box works=False
+   i=8    (8, 8, 8) s=  90 M/g^2=149.80413 M mod 64=22 M mod 9=4 box works=False
+
+[deeper dyadic] i=9..30 standard-box shots: 0

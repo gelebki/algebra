@@ -1,0 +1,7 @@
+(a) h=16384 r0=16632 n=4398046521900: r+=16205 r-=16315; E=3; E h - r0 - r+ = 16315; ok=True
+    old E in {1,2} candidates for tau_-: [] -> true tau_- 16315/16384 missed
+    cell 1/4: new intervals contain tau_-: True
+    cell 1/16: new intervals contain tau_-: True
+    cell 1/64: new intervals contain tau_-: True
+(b) 20000 random targets with 4|n, k in [14,80]: E counts {1: 5010, 2: 9995, 3: 4995}; 80000 (cell,target) checks, tau_- outside intervals: 0
+(c) REPORT23 certificate: max 2t + tau_+ < 2*thi + 1 = 1.015626 < 2, so E in {1,2} only; cover3 splits cells at 1-2t (straddling cells refined).

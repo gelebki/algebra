@@ -1,0 +1,16 @@
+d=1 i= 2    (3, 4, 4) s=   0 M/g^2=  11.7967  norm (3,4,4): M mod 4 = 1
+d=3 i= 4    (3, 4, 4) s=   4 M/g^2=   7.9276  norm (3,4,4): M mod 4 = 1
+d=9 i= 5    (2, 4, 4) s=  -7 M/g^2=  10.6980  REPORT18 ext: M'%4 or M'%3 fails
+d=9 i= 5    (3, 4, 4) s= -16 M/g^2=   8.8361  norm (3,4,4): M mod 4 = 1
+d=9 i= 6    (4, 8, 8) s= -14 M/g^2=  85.5844  REPORT18 ext: M'%4 or M'%3 fails
+d=9 i= 6    (4, 8, 8) s= -13 M/g^2=  81.3409  REPORT18 ext: M'%4 or M'%3 fails
+d=9 i= 7  (8, 16, 16) s= -28 M/g^2= 684.6749  REPORT18 ext: M'%4 or M'%3 fails
+d=9 i= 7  (8, 16, 16) s= -26 M/g^2= 650.7274  REPORT18 ext: M'%4 or M'%3 fails
+
+  d=1 norm (3,4,4): 1
+  d=1 redundant: 12
+  d=3 norm (3,4,4): 1
+  d=3 redundant: 7
+  d=9 REPORT18 ext: 5
+  d=9 norm (3,4,4): 1
+  d=9 redundant: 8

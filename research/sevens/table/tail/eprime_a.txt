@@ -1,0 +1,4 @@
+p=5: shots with p|d: 1143 (in-box/ext 1130); subclasses 50; escape 20 -> e_p = 20/50 = 0.4000; undecided 0
+p=7: shots with p|d: 1457 (in-box/ext 1447); subclasses 49; escape 18 -> e_p = 18/49 = 0.3673; undecided 0
+p=11: shots with p|d: 2076 (in-box/ext 2065); subclasses 605; escape 220 -> e_p = 220/605 = 0.3636; undecided 0
+p=13: shots with p|d: 2932 (in-box/ext 2921); subclasses 338; escape 104 -> e_p = 104/338 = 0.3077; undecided 0

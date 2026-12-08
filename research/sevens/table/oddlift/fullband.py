@@ -5,11 +5,12 @@ purely 2-adic).  Per (nu,t) cell:
   2. for each surviving r0 class with 8 | r0 (i.e. 4 | n), every refinement r0 mod 2^(E+3) gives the odd-root classes
      (a_+, a_-) mod 2^(E+1); the odd side certifies the class if for every tau_+ in [0,1) (dyadic recursion, depth D)
      and every (mu_+, mu_-) some odd shot of either sign is size-valid and in a good class (tau_- = Ep - 2t - tau_+,
-     Vieta, Lean `odd_roots_vieta`; Ep in {1,2} split by the sign of 1 - 2t - tau_+, both kept when undecided).
+     Vieta, Lean `odd_roots_vieta`; E = floor(2t + tau_+) + 1 in {1,2,3}, every E compatible with the cell kept).
   r0 classes with 8 !| r0 (4 !| n) cannot be helped by odd lifts.
 Sizes: exact rational interval bounds (delta = 1/1000 absorbs the O(1/g^2) terms, h >= 2^14).
 Usage: fullband.py N E maxI maxdepth D  -> holes (nu,t cell, residue pairs) + uncovered measure."""
 import sys, pickle, time
+if __name__!="__main__": sys.argv=[sys.argv[0],"5","5","2","0","0"]
 from fractions import Fraction as Fr
 from rows import rows, good_classes
 N=int(sys.argv[1]); E=int(sys.argv[2]); maxI=int(sys.argv[3]); maxdepth=int(sys.argv[4]); D=int(sys.argv[5])
@@ -84,18 +85,24 @@ def unc_mask(nu1,nu2,x1,x2,a):
             if not u: break
         tot|=u
     return tot
+def minus_intervals(t1,t2,x1,x2):
+    """All tau_- values reachable from t in [t1,t2], tau_+ in [x1,x2]:  r_- = E h - r0 - r_+ with
+    E = floor(2t + tau_+) + 1 in {1,2,3} (r0 in [0,2h), r_+- in [0,h)).  Each E contributes the part of
+    [E-2t2-x2, E-2t1-x1] inside [0,1].  (REPORT23 tried only E = 1, 2: cells with 2t + tau_+ > 2 were skipped.)"""
+    out=[]
+    for Ep in (1,2,3):
+        lo=max(Ep-2*t2-x2,Fr(0)); hi=min(Ep-2*t1-x1,Fr(1))
+        if lo<hi: out.append((lo,hi))
+    return out
 ODC={}
 def odd_certifies(nu1,nu2,t1,t2,ap,am):
     key=(nu1,nu2,t1,t2,ap,am)
     if key in ODC: return ODC[key]
     def rec(x1,x2,d):
         if not unc_mask(nu1,nu2,x1,x2,ap): return True
-        # tau_- range over t in [t1,t2] and tau_+ in [x1,x2], Ep in {1,2}
+        # tau_- range over t in [t1,t2] and tau_+ in [x1,x2], E in {1,2,3}
         ok=True
-        for Ep in (1,2):
-            lo=Ep-2*t2-x2; hi=Ep-2*t1-x1
-            lo=max(lo,Fr(0)); hi=min(hi,Fr(1))
-            if lo>=hi: continue
+        for (lo,hi) in minus_intervals(t1,t2,x1,x2):
             if unc_mask(nu1,nu2,lo,hi,am): ok=False; break
         if ok: return True
         if d>=D: return False
@@ -131,6 +138,7 @@ def solve(nu1,nu2,t1,t2,tlev,todo,depth):
         mid=(nu1+nu2)/2; solve(nu1,mid,t1,t2,tlev,rest,depth+1); solve(mid,nu2,t1,t2,tlev,rest,depth+1)
     else:
         mid=(t1+t2)/2; solve(nu1,nu2,t1,mid,tlev+1,rest,depth+1); solve(nu1,nu2,mid,t2,tlev+1,rest,depth+1)
+if __name__!='__main__': raise SystemExit
 T0=time.time(); P=56
 for p in range(P):
     nu1=K+7*K*p/P; nu2=K+7*K*(p+1)/P

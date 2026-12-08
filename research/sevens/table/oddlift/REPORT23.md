@@ -159,6 +159,11 @@ This is a consistency check of the certificate's ingredients, not a substitute f
 
 ## 6. Full-band rerun (`fullband.py`)
 
+> **Erratum (REPORT24 §1).** `fullband.py` tried only `E = 1, 2` in `r₋ = E·h − r₀ − r₊`. Globally `E = 3` also
+> occurs (`2t + τ₊ > 2`; about 25% of targets), and such cells were wrongly counted as covered on the odd side.
+> After the fix, the first configuration below saves 4,360 residue pairs, not 17,571, and leaves 57.15% uncovered,
+> not 56.5% (even only: 57.36%). The §4 certificate is unaffected: its frozen `t` interval gives `2t + τ₊ < 1.016`.
+
 This rerun is the REPORT17 checker (`cover2.py` model): the band `ν ∈ [1, 8)`, `t ∈ [0, 1)`, residues
 `(R₀, r₀) mod 2ᴺ`, exact rational cells, scales `i ≤ 3`, depth 6. For `4 ∣ n` classes it adds the odd side of §4,
 with these choices:

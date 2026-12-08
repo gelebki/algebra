@@ -1,0 +1,29 @@
+d= 7: in-box shots 19, working 4, e.g. i=3 (1, 1, 1) s=0 M/g^2=0.480 M%8=1; i=4 (2, 2, 2) s=0 M/g^2=3.842 M%8=2
+d=11: in-box shots 32, working 9, e.g. i=4 (1, 1, 2) s=-5 M/g^2=0.670 M%8=7; i=4 (1, 1, 2) s=-1 M/g^2=0.009 M%8=3
+d=15: in-box shots 13, working 1, e.g. i=6 (3, 4, 4) s=2 M/g^2=21.111 M%8=3
+d=19: in-box shots 14, working 5, e.g. i=5 (1, 2, 2) s=-14 M/g^2=0.726 M%8=1; i=6 (2, 4, 4) s=-28 M/g^2=5.809 M%8=2
+d=21: in-box shots 14, working 4, e.g. i=5 (1, 1, 1) s=7 M/g^2=0.732 M%8=2; i=6 (2, 2, 2) s=14 M/g^2=5.859 M%8=4
+d=23: in-box shots 41, working 4, e.g. i=5 (1, 1, 2) s=-17 M/g^2=0.297 M%8=7; i=6 (2, 2, 4) s=-34 M/g^2=2.380 M%8=6
+d=29: in-box shots 23, working 8, e.g. i=5 (1, 1, 1) s=-19 M/g^2=0.814 M%8=4; i=6 (1, 1, 1) s=20 M/g^2=0.914 M%8=5
+d=31: in-box shots 14, working 5, e.g. i=5 (1, 1, 1) s=-13 M/g^2=0.465 M%8=0; i=6 (2, 2, 2) s=-26 M/g^2=3.720 M%8=0
+d=33: in-box shots 32, working 2, e.g. i=7 (3, 4, 4) s=-30 M/g^2=21.717 M%8=7; i=9 (3, 4, 4) s=181 M/g^2=26.673 M%8=0
+d=35: in-box shots 12, working 5, e.g. i=5 (1, 1, 1) s=-14 M/g^2=0.023 M%8=3; i=6 (2, 2, 2) s=-28 M/g^2=0.182 M%8=6
+d=39: in-box shots 9, working 4, e.g. i=6 (1, 2, 2) s=-29 M/g^2=0.258 M%8=6; i=7 (2, 4, 4) s=-58 M/g^2=2.063 M%8=4
+d=41: in-box shots 29, working 8, e.g. i=6 (1, 1, 2) s=-1 M/g^2=0.535 M%8=1; i=7 (2, 2, 4) s=-2 M/g^2=4.280 M%8=2
+d=43: in-box shots 15, working 4, e.g. i=6 (1, 1, 1) s=16 M/g^2=0.295 M%8=1; i=7 (2, 2, 2) s=32 M/g^2=2.362 M%8=2
+d=45: in-box shots 16, working 4, e.g. i=6 (1, 1, 2) s=-13 M/g^2=0.219 M%8=1; i=7 (2, 2, 4) s=-26 M/g^2=1.750 M%8=2
+d=51: in-box shots 10, working 4, e.g. i=6 (1, 1, 1) s=9 M/g^2=0.388 M%8=2; i=7 (2, 2, 2) s=18 M/g^2=3.107 M%8=4
+d=55: in-box shots 25, working 8, e.g. i=6 (1, 1, 1) s=2 M/g^2=0.476 M%8=3; i=6 (1, 1, 1) s=7 M/g^2=0.224 M%8=4
+d=57: in-box shots 17, working 5, e.g. i=6 (1, 1, 1) s=-9 M/g^2=0.668 M%8=6; i=7 (2, 2, 2) s=-18 M/g^2=5.347 M%8=4
+d=67: in-box shots 13, working 1, e.g. i=8 (3, 4, 4) s=-102 M/g^2=22.526 M%8=3
+d=69: in-box shots 46, working 6, e.g. i=7 (1, 1, 2) s=22 M/g^2=0.639 M%8=6; i=8 (2, 2, 4) s=44 M/g^2=5.108 M%8=4
+d=71: in-box shots 15, working 5, e.g. i=7 (1, 2, 2) s=-1 M/g^2=0.219 M%8=2; i=8 (2, 4, 4) s=-2 M/g^2=1.752 M%8=4
+d=75: in-box shots 20, working 5, e.g. i=7 (1, 1, 2) s=14 M/g^2=0.528 M%8=2; i=8 (2, 2, 4) s=28 M/g^2=4.222 M%8=4
+d=77: in-box shots 39, working 4, e.g. i=7 (1, 2, 2) s=-63 M/g^2=0.513 M%8=6; i=8 (2, 4, 4) s=-126 M/g^2=4.106 M%8=4
+d=81: in-box shots 6, working 4, e.g. i=7 (1, 1, 1) s=37 M/g^2=0.034 M%8=0; i=8 (2, 2, 2) s=74 M/g^2=0.271 M%8=0
+d=85: in-box shots 10, working 4, e.g. i=7 (1, 1, 2) s=-16 M/g^2=0.635 M%8=4; i=8 (2, 2, 4) s=-32 M/g^2=5.083 M%8=0
+d=93: in-box shots 16, working 8, e.g. i=8 (1, 1, 4) s=-11 M/g^2=0.079 M%8=5; i=9 (2, 2, 8) s=-22 M/g^2=0.634 M%8=2
+d=95: in-box shots 8, working 4, e.g. i=8 (1, 1, 2) s=78 M/g^2=0.708 M%8=2; i=9 (2, 2, 4) s=156 M/g^2=5.661 M%8=4
+d=97: in-box shots 9, working 1, e.g. i=9 (3, 4, 4) s=130 M/g^2=4.253 M%8=7
+d=99: in-box shots 21, working 1, e.g. i=10 (3, 4, 4) s=351 M/g^2=18.487 M%8=0
+d without a working shot: [1, 3, 5, 9, 13, 17, 25, 27, 37, 47, 49, 53, 59, 61, 63, 65, 73, 79, 83, 87, 89, 91]
