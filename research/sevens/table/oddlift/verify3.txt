@@ -1,0 +1,4 @@
+k=37: {'targets': 3000, 'claims': 41234, 'claim_fail': 0, 'nopass': 0, 'size_bad': 0, 'mod_bad': 0, 'vieta_bad': 0}
+k=55: {'targets': 2000, 'claims': 28121, 'claim_fail': 0, 'nopass': 0, 'size_bad': 0, 'mod_bad': 0, 'vieta_bad': 0}
+k=73: {'targets': 2000, 'claims': 27825, 'claim_fail': 0, 'nopass': 0, 'size_bad': 0, 'mod_bad': 0, 'vieta_bad': 0}
+k=109: {'targets': 1000, 'claims': 13904, 'claim_fail': 0, 'nopass': 0, 'size_bad': 0, 'mod_bad': 0, 'vieta_bad': 0}

@@ -1,0 +1,4 @@
+odd-lift rule vs exhaustive residues (g = 4 .. 4096): 0 mismatches
++1 rule (dM = -(3r^2+3rg+g^2-1)/6 == 1 mod 4, odd r, g >= 8): 0 failures
+repair 1 (k=37, g=h, row (1,1,1), r=62106878461): M = 890083674873974517611, M mod 8 = 3, Q3: True, 0 <= M <= g^2: True, r >= 0: True, 4|n: True
+repair 2 (k=55, g=h/4, row (3,4,4), r=21472704932332029): M = 1141920051680119734860046696729248, mod 4 = 0, mod 9 = 5, criterion: True, 0 < M <= 27 g^2: True

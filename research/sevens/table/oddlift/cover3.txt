@@ -1,0 +1,18 @@
+E=8 maxI=4 depth=6: distinct (a+,a-) root classes: 16
+  a+=29 a-=267 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=61 a-=43 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=93 a-=331 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=125 a-=107 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=157 a-=395 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=189 a-=171 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=221 a-=459 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=253 a-=235 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=285 a-=11 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=317 a-=299 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=349 a-=75 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=381 a-=363 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=413 a-=139 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=445 a-=427 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=477 a-=203 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+  a+=509 a-=491 (32 r0 classes mod 2^15*27): uncovered cells 0 -> CERTIFIED
+ALL CERTIFIED

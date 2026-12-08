@@ -1,0 +1,4 @@
+k in [37,54]: {'targets': 4000, 'claims': 55764, 'claim_fail': 0, 'nopass': 0, 'size_bad': 0, 'mod_bad': 0, 'vieta_bad': 0, 'classes': 480}
+k in [55,90]: {'targets': 3000, 'claims': 41517, 'claim_fail': 0, 'nopass': 0, 'size_bad': 0, 'mod_bad': 0, 'vieta_bad': 0, 'classes': 479}
+k in [91,200]: {'targets': 2000, 'claims': 28047, 'claim_fail': 0, 'nopass': 0, 'size_bad': 0, 'mod_bad': 0, 'vieta_bad': 0, 'classes': 475}
+k in [19,36]: {'targets': 1500, 'claims': 21108, 'claim_fail': 0, 'nopass': 0, 'size_bad': 0, 'mod_bad': 0, 'vieta_bad': 0, 'classes': 189}

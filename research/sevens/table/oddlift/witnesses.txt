@@ -1,0 +1,19 @@
+k=37: n=2758407706096627177688322269486588
+  odd roots: r_+ = 62106878461 (tau_+ = 0.451887), r_- = 73184590827 (tau_- = 0.532488)
+   sign +1 g=h/2^0 row (1, 1, 1) r=62106878461: M=890083674873974517611, M/g^2=0.0471, exact criterion True, index ok True
+   sign +1 g=h/2^1 row (2, 2, 2) r=62106878461: M=1780167349747949035222, M/g^2=0.3770, exact criterion True, index ok True
+   sign +1 g=h/2^2 row (4, 4, 4) r=62106878461: M=3560334699495898070444, M/g^2=3.0157, exact criterion True, index ok True
+   sign +1 g=h/2^2 row (3, 4, 4) r=130826355197: M=8421625985671727696291, M/g^2=7.1334, exact criterion True, index ok True
+   sign +1 g=h/2^3 row (8, 8, 8) r=62106878461: M=7120669398991796140888, M/g^2=24.1258, exact criterion True, index ok True
+   sign -1 g=h/2^1 row (1, 1, 2) r=210623544299: M=1737341181662145327956, M/g^2=0.3679, exact criterion True, index ok True
+   sign -1 g=h/2^2 row (3, 4, 4) r=4465114091: M=19282564657853297845203, M/g^2=16.3330, exact criterion True, index ok True
+   sign -1 g=h/2^2 row (3, 4, 4) r=38824852459: M=18999120689835890844748, M/g^2=16.0929, exact criterion True, index ok True
+   sign -1 g=h/2^2 row (3, 4, 4) r=141904067563: M=5422351666909375948215, M/g^2=4.5929, exact criterion True, index ok True
+   sign -1 g=h/2^2 row (2, 2, 4) r=210623544299: M=3474682363324290655912, M/g^2=2.9432, exact criterion True, index ok True
+   sign -1 g=h/2^3 row (4, 4, 8) r=210623544299: M=6949364726648581311824, M/g^2=23.5454, exact criterion True, index ok True
+   sign -1 g=h/2^3 row (3, 4, 4) r=244983282667: M=2672164901077504358635, M/g^2=9.0536, exact criterion True, index ok True
+   sign -1 g=h/2^4 row (8, 8, 16) r=210623544299: M=13898729453297162623648, M/g^2=188.3629, exact criterion True, index ok True
+k=55: n=49691055669250699218925284312361879173793585798652
+  odd roots: r_+ = 30479904187073021 (tau_+ = 0.845987), r_- = 4985942878469099 (tau_- = 0.138388)
+   sign +1 g=h/2^2 row (3, 4, 4) r=21472704932332029: M=1141920051680119734860046696729248, M/g^2=14.0753, exact criterion True, index ok True
+   sign -1 g=h/2^2 row (3, 4, 4) r=23000341387951083: M=1099972676619472083886337155278151, M/g^2=13.5582, exact criterion True, index ok True

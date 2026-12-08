@@ -1,0 +1,7 @@
+k ==  1 mod 18: residual classes 384: fully covered by exact 2-adic analysis 288; not covered 96
+k ==  4 mod 18: residual classes 384: fully covered by exact 2-adic analysis 288; not covered 96
+k ==  7 mod 18: residual classes 192: fully covered by exact 2-adic analysis 144; not covered 48
+k == 10 mod 18: residual classes 384: fully covered by exact 2-adic analysis 288; not covered 96
+k == 13 mod 18: residual classes 384: fully covered by exact 2-adic analysis 288; not covered 96
+k == 16 mod 18: residual classes 192: fully covered by exact 2-adic analysis 144; not covered 48
+first non-covered: [(1, 6, 88, (6, 6), ('hole', 1, 1)), (1, 6, 136, (6, 0), ('hole', 1, 1)), (1, 6, 232, (6, 6), ('hole', 1, 1)), (1, 6, 280, (6, 0), ('hole', 1, 1)), (1, 6, 376, (6, 6), ('hole', 1, 1)), (1, 6, 424, (6, 0), ('hole', 1, 1))]

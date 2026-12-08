@@ -1,0 +1,2 @@
+residual classes: 480;  with 4 !| n (r0 !== 0 mod 8): 0
+E=8 maxI=4 depth=6: classes certified 480/480; distinct keys 7680

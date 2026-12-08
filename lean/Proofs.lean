@@ -169,3 +169,4 @@ import Proofs.BoundedRep
 import Proofs.StopRule
 import Proofs.BradyForm
 import Proofs.BradyCandidates
+import Proofs.OddLift

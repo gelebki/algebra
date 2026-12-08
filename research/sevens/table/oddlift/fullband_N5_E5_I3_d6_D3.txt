@@ -1,0 +1,3 @@
+  nu up to 2.000: cells 8102, holes 4001, 65s
+  nu up to 3.000: cells 16230, holes 8073, 140s
+  nu up to 4.000: cells 24342, holes 12108, 226s
