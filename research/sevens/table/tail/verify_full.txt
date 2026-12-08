@@ -18,3 +18,19 @@
   ok   no template at a scale divisible by p is integral when n mod p not in Q(F_p) (random check; Lean template_not_integral)
   ok   menu + {5,7}: exactly 616/2450 = (28/50)(22/49) of F remains
   ok   explicit k = 276 target escapes 30 scale factors (63 in-window shots, 0 working)
+  ok   e_5 = 20/50
+  ok   e_7 = 18/49
+  ok   e_11 = 220/605
+  ok   e_13 = 104/338
+  ok   e_17 = 408/1156
+  ok   e_19 = 114/361
+  ok   e_23 = 2034/5819
+  ok   e_29 = 4060/11774
+  ok   e_31 = 1550/4805
+  ok   e_37 = 888/2738
+  ok   e3 shard 0: no ambiguous subclass
+  ok   e3 shard 1: no ambiguous subclass
+  ok   e3 shard 2: no ambiguous subclass
+  ok   e3 shard 3: no ambiguous subclass
+  ok   d in {27,81}: exactly 216/729 = 8/27 of the 3-adic subclasses of F remain
+ALL CHECKS PASSED
