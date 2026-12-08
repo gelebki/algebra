@@ -159,7 +159,32 @@ This is a consistency check of the certificate's ingredients, not a substitute f
 
 ## 6. Full-band rerun (`fullband.py`)
 
-FULLBAND
+This rerun is the REPORT17 checker (`cover2.py` model): the band `ν ∈ [1, 8)`, `t ∈ [0, 1)`, residues
+`(R₀, r₀) mod 2ᴺ`, exact rational cells, scales `i ≤ 3`, depth 6. For `4 ∣ n` classes it adds the odd side of §4,
+with these choices:
+- 2-adic rows only, so (3,4,4) is not used;
+- `μ±` free;
+- `τ₋` linked to `τ₊` by Vieta, with `t` now ranging over the whole cell.
+
+| run | uncovered residue-weighted measure | of which `4 ∤ n` | of which `4 ∣ n` |
+| --- | --- | --- | --- |
+| even only (`cover2.py 1 5 3 6`, `evenonly_N5_I3_d6.txt`) | 57.4% | — | — |
+| with odd lifts, `N = E = 5`, `τ`-depth 3 | 56.5% | 43.0% | 13.5% |
+| with odd lifts, `N = E = 6`, `τ`-depth 4 | 53.5% | 40.7% | 12.8% |
+
+How to read this:
+- **The band is not certified.** At this resolution, half of the residue-weighted measure is left open.
+- **This is a resolution statement, not a list of holes.**
+  - The cells are wide (`Δν = 1/64`, `Δt = 1/64`), so few shots are size-valid on a whole cell.
+  - The largest open cells sit at the `ν ≈ 1` edge, where geometry, not arithmetic, is the problem. REPORT17
+    already saw this.
+  - No open cell here has been checked for reachability, and none is claimed as one.
+- **Most of what is open is `4 ∤ n`** (three quarters of residue pairs). Odd lifts cannot touch it.
+- At this coarseness, odd lifts remove only 1–4 points of measure. Their value is in closing specific robust cells,
+  as in §4, not in the coarse grid.
+- **Next step, not done here:** REPORT17-style robust point search (`holefind.py`) with the whole current menu,
+  i.e. even shots, (3,4,4) at all scales, and odd lifts with the §3 3-adic parameter. This would locate the next
+  genuine interior hole, if any, starting with `4 ∤ n` targets. A deeper grid run is the other option.
 
 ## 7. Status and rescore
 
