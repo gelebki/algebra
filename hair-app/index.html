@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hair – opisz fryzury</title>
+<meta name="claude:search" content="Gra do nauki angielskich słówek o włosach: na rysunkach różnych osób wpisujesz po angielsku długość, rodzaj i kolor ich włosów. Słówka: blonde, curly, dark, long, red, short, spiky, straight, wavy. Kolorowe karty z narysowanymi postaciami, ściąga, sprawdzanie i nowe losowe osoby. Vocabulary labelling quiz, worksheet, flashcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8ff,#0d142b);--card:light-dark(#fff,#172146);--ink:light-dark(#141a33,#eef1ff);--mut:light-dark(#5b6385,#a9b1d6);--blue:#1f4fd8;--deep:light-dark(#1f4fd8,#16308c);--acc:#ff6b4a;--ok:#14a05a;--okbg:light-dark(#e3f8ec,#123a2a);--bad:#e0362b;--badbg:light-dark(#fde7e5,#45191a);--line:light-dark(#d9def0,#2b3766);--grid:light-dark(#e6ebfa,#1c2752)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--deep);color:#fff;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:24px 24px}
+h1{font:700 clamp(32px,6vw,50px)/1.05 Fredoka,Nunito,sans-serif;margin:0 0 8px}
+header p{margin:0;max-width:62ch;font-size:17px;color:#dfe7ff}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+button{font:700 16px Nunito,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc)}
+button:hover{filter:brightness(1.08)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.score{margin-left:auto;display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}
+.meter{width:140px;height:12px;border-radius:9px;background:#ffffff33;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#ffd23f;transition:width .3s}
+details{margin-top:18px;background:#ffffff1a;border-radius:16px;padding:4px 16px}
+summary{cursor:pointer;font-weight:800;min-height:40px;display:flex;align-items:center}
+.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 20px;padding:4px 0 14px}
+.bank div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #ffffff55;padding:3px 0}
+.bank b{font-family:Fredoka,sans-serif;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:var(--card);border-radius:22px;padding:14px 16px 16px;box-shadow:0 2px 0 var(--line),0 10px 30px -18px #1f4fd855;border:1px solid var(--line);display:flex;flex-direction:column}
+.card.done{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.pic{border-radius:16px;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:18px 18px}
+.pic svg{display:block;width:100%;height:auto}
+h3{font:600 24px/1.1 Fredoka,sans-serif;margin:12px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+h3 small{font:700 14px Nunito,sans-serif;color:var(--mut)}
+.slots{display:grid;gap:8px}
+.slot{position:relative}
+.slot label{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mut);pointer-events:none;font-weight:700}
+input{width:100%;font:700 17px Nunito,sans-serif;min-height:44px;padding:8px 40px 8px 96px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+input.bad{border-color:var(--bad);background:var(--badbg)}
+.slot::after{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800}
+.slot:has(input.ok)::after{content:"✓";color:var(--ok)}
+.slot:has(input.bad)::after{content:"✗";color:var(--bad)}
+.fix{font-size:14px;color:var(--bad);font-weight:700;margin:2px 0 0 14px}
+.sent{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--okbg);color:var(--ink);font-weight:700;display:none}
+.done .sent{display:block}
+.note{color:var(--mut);font-size:14px;margin:18px 0 0}
+.win{display:none;background:var(--acc);color:#fff;border-radius:20px;padding:18px 22px;margin-bottom:20px;font:600 22px/1.2 Fredoka,sans-serif}
+.win.on{display:block}
+@media (max-width:560px){.score{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <h1>Hair – opisz fryzury</h1>
+  <p>Przyjrzyj się każdej osobie i wpisz po angielsku, jakie ma włosy: długość, rodzaj i kolor. Poprawne słówko od razu zaświeci się na zielono.</p>
+  <div class="bar">
+    <button class="main" id="check">Sprawdź</button>
+    <button id="new">Nowe osoby</button>
+    <div class="score"><span id="sc">0 / 18</span><div class="meter"><i id="mt"></i></div></div>
+  </div>
+  <details id="tip"><summary>Ściąga ze słówkami</summary><div class="bank" id="bank"></div></details>
+</div></header>
+<main class="band"><div class="in">
+  <div class="win" id="win">Brawo! Wszystkie fryzury opisane poprawnie. Kliknij „Nowe osoby”, żeby zagrać jeszcze raz.</div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Kolejność w zdaniu po angielsku: długość → rodzaj → kolor, np. <i>long curly red hair</i>. Wpisz <b>Enter</b>, żeby przejść do następnego pola.</p>
+</div></main>
+<script>
+{
+const WORDS={len:{long:'długie',short:'krótkie'},sty:{curly:'kręcone',straight:'proste',wavy:'falowane',spiky:'sterczące'},col:{blonde:'blond',dark:'ciemne',red:'rude'}};
+const KEYS=['len','sty','col'],LAB={len:'długość',sty:'rodzaj',col:'kolor'};
+const HC={blonde:['#f2c84b','#fde9a6','#c99a1e'],dark:['#33221a','#6e4c36','#1c120c'],red:['#d4531c','#f39058','#9c3510']};
+const SKIN=['#f9d7bd','#f1c19a','#d9a074','#b07650','#8a5634'];
+const SHIRT=['#ff6b4a','#1f4fd8','#ffd23f','#14a05a','#8e5cf7','#ff4f9a','#22b8cf'];
+const BGC=['#ffe3d9','#dfe8ff','#fff2c2','#d9f5e5','#ece2ff','#ffe0ef','#d6f4f8'];
+const NAMES=['Ola','Tomek','Zosia','Kuba','Maja','Leo','Hania','Antek','Lena','Franek','Iga','Staś','Nina','Olek','Julka','Wojtek'];
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let S;
+
+document.getElementById('bank').innerHTML=KEYS.flatMap(k=>Object.entries(WORDS[k])).sort().map(([e,p])=>`<div><b>${e}</b><span>${p}</span></div>`).join('');
+
+function gen(){
+  for(;;){
+    const names=[...NAMES].sort(()=>Math.random()-.5),seen=new Set(),out=[];
+    while(out.length<6){
+      const len=pick(['long','short']),sty=pick(len=='long'?['curly','straight','wavy']:['curly','straight','wavy','spiky']),col=pick(['blonde','dark','red']);
+      const key=len+sty+col; if(seen.has(key))continue; seen.add(key);
+      const i=out.length;
+      out.push({name:names[i],len,sty,col,skin:pick(SKIN),shirt:SHIRT[i%SHIRT.length],bg:BGC[(i*3)%BGC.length]});
+    }
+    const used=new Set(out.flatMap(c=>[c.len,c.sty,c.col]));
+    if(used.size==9)return out;
+  }
+}
+
+function backHair(c,h){
+  if(c.len!='long')return '';
+  const f=`fill="${h[0]}"`;
+  if(c.sty=='straight')return `<path ${f} d="M50 100 C44 38 156 38 150 100 L156 198 Q100 206 44 198Z"/><path d="M60 120 L58 190 M140 120 L142 190" stroke="${h[2]}" stroke-width="3" opacity=".35" stroke-linecap="round"/>`;
+  if(c.sty=='wavy')return `<path ${f} d="M50 100 C44 38 156 38 150 100 Q162 112 152 124 Q142 136 154 148 Q166 160 154 172 Q142 184 156 198 Q100 206 44 198 Q58 184 46 172 Q34 160 46 148 Q58 136 48 124 Q38 112 50 100Z"/>`;
+  let s=`<path ${f} d="M50 100 C44 38 156 38 150 100 L154 192 Q100 200 46 192Z"/>`;
+  [70,92,114,136,158,180].forEach((y,j)=>{const d=j%2?5:0;s+=`<circle cx="${46+d}" cy="${y}" r="17" ${f}/><circle cx="${154-d}" cy="${y}" r="17" ${f}/>`});
+  [62,84,116,138].forEach(x=>s+=`<circle cx="${x}" cy="194" r="15" ${f}/>`);
+  return s;
+}
+
+function frontHair(c,h){
+  const f=`fill="${h[0]}"`,hl=`<path d="M70 54 Q100 40 130 54" fill="none" stroke="${h[1]}" stroke-width="5" stroke-linecap="round" opacity=".7"/>`;
+  const top='M50 102 C44 50 70 36 100 36 C130 36 156 50 150 102 C146 88 142 80 134 74';
+  const end='C58 80 54 88 50 102Z';
+  if(c.sty=='straight')return `<path ${f} d="${top} L66 74 ${end}"/><path d="M100 40 L94 72 M118 42 L114 72 M82 42 L78 72" stroke="${h[2]}" stroke-width="2.5" opacity=".4"/>${hl}`;
+  if(c.sty=='wavy')return `<path ${f} d="${top} Q126 88 117 76 Q108 64 100 78 Q92 90 83 76 Q74 64 66 74 ${end}"/><path d="M84 46 Q92 58 86 70 M110 44 Q118 56 112 68" fill="none" stroke="${h[2]}" stroke-width="2.5" opacity=".4"/>${hl}`;
+  if(c.sty=='spiky')return `<path ${f} d="M50 102 L46 52 L64 60 L64 26 L82 48 L92 12 L104 44 L120 14 L124 48 L142 28 L138 60 L156 54 L150 102 L140 84 L130 72 L124 84 L114 70 L106 84 L96 70 L86 84 L76 70 L64 80Z"/>`;
+  let s=`<path ${f} d="${top} L66 74 ${end}"/>`;
+  for(let a=190;a<=350;a+=20){const r=a*Math.PI/180;s+=`<circle cx="${100+54*Math.cos(r)}" cy="${94+56*Math.sin(r)}" r="15" ${f}/>`}
+  [70,86,100,114,130].forEach((x,j)=>s+=`<circle cx="${x}" cy="${j%2?72:68}" r="11" ${f}/>`);
+  if(c.len=='short')s+=`<circle cx="50" cy="96" r="11" ${f}/><circle cx="150" cy="96" r="11" ${f}/>`;
+  [[80,52],[104,46],[124,58],[66,70],[134,70]].forEach(([x,y])=>s+=`<path d="M${x-5} ${y} a5 5 0 1 1 6 5" fill="none" stroke="${h[1]}" stroke-width="2.5" opacity=".7"/>`);
+  return s;
+}
+
+function face(c){
+  const h=HC[c.col],sh='#0000001f';
+  return `<svg viewBox="0 0 200 210" role="img" aria-label="${c.name}">
+  <circle cx="100" cy="108" r="88" fill="${c.bg}"/>
+  <path d="M28 210 Q30 166 100 162 Q170 166 172 210Z" fill="${c.shirt}"/>
+  <path d="M72 165 Q100 186 128 165" fill="none" stroke="#ffffff66" stroke-width="4"/>
+  ${backHair(c,h)}
+  <rect x="86" y="132" width="28" height="38" rx="10" fill="${c.skin}"/>
+  <path d="M86 148 Q100 160 114 148 V156 Q100 166 86 156Z" fill="${sh}"/>
+  <circle cx="54" cy="106" r="9" fill="${c.skin}"/><circle cx="146" cy="106" r="9" fill="${c.skin}"/>
+  <ellipse cx="100" cy="98" rx="46" ry="52" fill="${c.skin}"/>
+  <path d="M74 92 Q82 87 90 91 M110 91 Q118 87 126 92" fill="none" stroke="${h[2]}" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="82" cy="104" rx="4.5" ry="6" fill="#262a3a"/><ellipse cx="118" cy="104" rx="4.5" ry="6" fill="#262a3a"/>
+  <circle cx="83.5" cy="101.5" r="1.6" fill="#fff"/><circle cx="119.5" cy="101.5" r="1.6" fill="#fff"/>
+  <circle cx="70" cy="120" r="7" fill="#ff6f6f" opacity=".3"/><circle cx="130" cy="120" r="7" fill="#ff6f6f" opacity=".3"/>
+  <path d="M100 108 Q95 118 101 120" fill="none" stroke="#0000003a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M87 128 Q100 138 113 128" fill="none" stroke="#9a3a2c" stroke-width="3.5" stroke-linecap="round"/>
+  ${frontHair(c,h)}
+  </svg>`;
+}
+
+const norm=v=>{v=v.trim().toLowerCase().replace(/\s+/g,' ');return v=='blond'?'blonde':v};
+const right=(c,k,v)=>norm(v)==c[k];
+
+function render(){
+  $('grid').innerHTML=S.chars.map((c,i)=>`<article class="card" id="card-${i}">
+    <div class="pic">${face(c)}</div>
+    <h3>${c.name}<small>${i+1} / 6</small></h3>
+    <div class="slots">${KEYS.map(k=>`<div><div class="slot"><label for="a-${i}-${k}">${LAB[k]}</label><input id="a-${i}-${k}" data-i="${i}" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${c.name}: ${LAB[k]} po angielsku"></div><div class="fix" id="f-${i}-${k}"></div></div>`).join('')}</div>
+    <p class="sent">${c.name} has ${c.len} ${c.sty} ${c.col} hair.</p>
+  </article>`).join('');
+  S.chars.forEach((c,i)=>KEYS.forEach(k=>$(`a-${i}-${k}`).value=S.ans[i]?.[k]||''));
+  update();
+}
+
+function update(){
+  let n=0;
+  S.chars.forEach((c,i)=>{
+    let all=true;
+    KEYS.forEach(k=>{
+      const el=$(`a-${i}-${k}`),v=el.value,ok=right(c,k,v);
+      if(ok)n++;else all=false;
+      el.classList.toggle('ok',ok);
+      el.classList.toggle('bad',S.checked&&!ok);
+      $(`f-${i}-${k}`).textContent=S.checked&&!ok?`poprawnie: ${c[k]} (${WORDS[k][c[k]]})`:'';
+    });
+    $(`card-${i}`).classList.toggle('done',all);
+  });
+  $('sc').textContent=`${n} / 18`;
+  $('mt').style.width=(n/18*100)+'%';
+  $('win').classList.toggle('on',n==18);
+}
+
+$('grid').addEventListener('input',e=>{
+  const t=e.target;if(!t.dataset.k)return;
+  (S.ans[t.dataset.i]??={})[t.dataset.k]=t.value;
+  update();
+  if(right(S.chars[t.dataset.i],t.dataset.k,t.value))next(t);
+});
+$('grid').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset.k){e.preventDefault();next(e.target)}});
+function next(t){const all=[...document.querySelectorAll('#grid input')],j=all.indexOf(t);const n=all.slice(j+1).find(x=>!x.classList.contains('ok'));if(n)n.focus()}
+$('check').addEventListener('click',()=>{S.checked=true;update()});
+$('new').addEventListener('click',()=>{S={chars:gen(),ans:{},checked:false};render();scrollTo({top:0})});
+
+function start(d){
+  S=d&&d.chars?d:{chars:gen(),ans:{},checked:false};
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
