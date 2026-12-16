@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wild Animals – angielski klasa 6</title>
+<meta name="claude:search" content="Aplikacja do nauki angielskiego dla 6 klasy przed sprawdzianem z rozdziału o dzikich zwierzętach. Uczeń ćwiczy słówka na fiszkach i w quizach, przymiotniki, stopniowanie przymiotników z than i as...as, układa dialogi, czyta i słucha tekstów oraz pisze opis zwierzątka domowego. Kolorowy, sawannowy wygląd z próbnym testem i oceną.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8ea,#16120a);--card:light-dark(#ffffff,#241d10);--ink:light-dark(#22190a,#f6ecd6);--soft:light-dark(#6b5a3a,#c9b78f);
+--sun:#f2b632;--band:light-dark(#f2b632,#3a2a07);--bandink:light-dark(#22190a,#f6ecd6);--jungle:light-dark(#1f5a3c,#7fd1a3);
+--acc:#e4572e;--line:light-dark(#ecdcb7,#3d311b);--ok:light-dark(#1d7a46,#6fdc9b);--bad:light-dark(#c2361b,#ff8a6e);--okbg:light-dark(#dff5e7,#173323);--badbg:light-dark(#fde3dc,#3c1a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}
+header{background:var(--band);color:var(--bandink)}
+.hw{max-width:1240px;margin:auto;padding:20px 16px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:16px;align-items:end}
+.hw p{margin:.2em 0 1em;font-weight:600}
+.count{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:4px 14px;font-weight:800}
+.hw svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.hw{grid-template-columns:1fr}.hw svg{max-width:260px;justify-self:end;margin-top:-10px}}
+nav{position:sticky;top:0;z-index:5;background:var(--jungle);}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:auto;padding:8px 12px}
+nav a{flex:none;color:light-dark(#fff,#0f2318);text-decoration:none;font-weight:800;padding:10px 14px;border-radius:12px;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a[aria-current]{background:var(--sun);color:#22190a}
+nav a small{font-size:13px;opacity:.85;font-weight:600}
+.scroll{overflow-x:auto}
+main{max-width:1240px;margin:auto;padding:24px 16px 60px}
+section[hidden]{display:none}
+.lead{color:var(--soft);max-width:70ch;margin-top:0}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:14px;min-height:44px;padding:8px 16px;cursor:pointer;background:var(--jungle);color:light-dark(#fff,#0f2318)}
+button.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.acc{background:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+input,textarea,select{font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:180px;resize:vertical}
+label{font-weight:800;display:block;margin:10px 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.seg button{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#22190a}
+/* flashcards */
+.flash{display:grid;place-items:center;text-align:center;min-height:230px;border-radius:24px;background:var(--sun);color:#22190a;padding:24px;cursor:pointer;user-select:none;border:0;width:100%}
+.flash.back{background:var(--jungle);color:light-dark(#fff,#0f2318)}
+.flash b{font:800 clamp(34px,7vw,56px)/1.05 "Baloo 2",sans-serif;display:block}
+.flash span{font-size:15px;opacity:.8}
+/* quiz */
+.q{font-size:20px;font-weight:700;margin:6px 0 14px}
+.q em{font-style:normal;background:var(--sun);color:#22190a;border-radius:8px;padding:0 6px}
+.choices{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.choices button{background:var(--bg);color:var(--ink);border:2px solid var(--line);text-align:left}
+.choices button.ok,.fb.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.choices button.no,.fb.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{border:2px solid;border-radius:14px;padding:10px 14px;margin:12px 0;font-weight:700}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 14px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.big{font:800 52px/1 "Baloo 2",sans-serif;color:var(--acc)}
+/* lists */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:6px;padding:0;margin:0;list-style:none}
+.words li{display:flex;justify-content:space-between;gap:8px;background:var(--bg);border-radius:10px;padding:6px 10px;align-items:center}
+.words li b{font-weight:800}.words li span{color:var(--soft);font-size:15px;text-align:right}
+.say{background:transparent;color:var(--jungle);border:2px solid var(--line);min-height:36px;min-width:36px;padding:2px 8px;border-radius:10px;font-size:14px}
+table{border-collapse:collapse;width:100%}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:15px;color:var(--soft)}
+.rule{border-left:6px solid var(--sun);padding:4px 0 4px 14px;margin:12px 0}
+.rule p{margin:.2em 0}
+.ex{color:var(--jungle);font-weight:700}
+/* dialog */
+.lines{display:grid;gap:8px;margin:10px 0}
+.lines button{background:var(--bg);color:var(--ink);border:2px dashed var(--line);text-align:left;font-weight:600}
+.lines.ans button{border-style:solid}
+.lines button.ok{border-color:var(--ok);background:var(--okbg)}
+.lines button.no{border-color:var(--bad);background:var(--badbg)}
+.lines button i{font-style:normal;font-weight:800;color:var(--acc);margin-right:6px}
+.text{background:var(--bg);border-radius:14px;padding:14px 18px;max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:600;min-height:40px;font-size:15px}
+.check li{list-style:none;margin:4px 0}
+.check{padding:0}
+.check li::before{content:"○ ";color:var(--soft);font-weight:800}
+.check li.done::before{content:"● ";color:var(--ok)}
+.note{font-size:14px;color:var(--soft)}
+footer{background:var(--jungle);color:light-dark(#fff,#0f2318);padding:20px 16px;text-align:center;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hw">
+  <div>
+   <h1>Wild Animals</h1>
+   <p>Angielski, klasa 6 · rozdział 3 · powtórka przed sprawdzianem <span class="count" id="count">Sprawdzian: piątek 18 grudnia</span></p>
+  </div>
+  <svg viewBox="0 0 300 170" role="img" aria-label="Sawanna z żyrafą i akacją">
+   <circle cx="236" cy="62" r="34" fill="#fff3c4" opacity=".9"/>
+   <path d="M0 150 Q80 132 160 146 T300 140 V170 H0Z" fill="#c98b1c"/>
+   <rect x="60" y="78" width="7" height="70" fill="#5b3a12"/>
+   <path d="M63 92 L40 70 M63 92 L88 66" stroke="#5b3a12" stroke-width="5"/>
+   <ellipse cx="62" cy="64" rx="52" ry="13" fill="#2f6b3c"/>
+   <g fill="#e9a13b" stroke="#22190a" stroke-width="2">
+    <path d="M186 104 L198 40 L210 42 L202 106Z"/>
+    <ellipse cx="190" cy="112" rx="34" ry="17"/>
+    <path d="M196 36 q10-8 24 0 q-2 8-14 10 q-8 0-10-10Z"/>
+    <path d="M166 122 v28 M176 124 v26 M202 124 v26 M214 120 v30" stroke-width="5" stroke-linecap="round"/>
+   </g>
+   <g fill="#8a4f12"><circle cx="180" cy="108" r="4"/><circle cx="194" cy="116" r="4"/><circle cx="206" cy="106" r="3.5"/><circle cx="200" cy="70" r="3"/><circle cx="204" cy="88" r="3"/><circle cx="172" cy="118" r="3"/></g>
+   <path d="M201 34 l-2-8 M207 34 l2-8" stroke="#22190a" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="212" cy="38" r="2" fill="#22190a"/>
+  </svg>
+ </div>
+</header>
+<nav><div class="scroll" id="tabs"></div></nav>
+<main>
+ <section id="slowka">
+  <h2>Wild animals – słówka</h2>
+  <p class="lead">Fiszki, quiz i pisownia. Kliknij kartę, żeby ją odwrócić, a „Posłuchaj”, żeby usłyszeć wymowę.</p>
+  <div class="seg" id="vmode"></div>
+  <div class="grid">
+   <div class="card" id="vbox"></div>
+   <div class="card">
+    <h3>Lista słówek</h3>
+    <ul class="words" id="vlist"></ul>
+    <details style="margin-top:14px"><summary><b>Dodaj słówka z podręcznika</b></summary>
+     <p class="note">Jedno w linii: <code>angielski - polski</code>, np. <code>beaver - bóbr</code>. Trafią do fiszek i quizów (zapisują się w tej przeglądarce).</p>
+     <textarea id="own" style="min-height:110px" placeholder="beaver - bóbr"></textarea>
+     <div class="row" style="margin-top:8px"><button id="ownsave">Zapisz moje słówka</button><span class="note" id="ownmsg"></span></div>
+    </details>
+   </div>
+  </div>
+ </section>
+
+ <section id="przymiotniki" hidden>
+  <h2>Przymiotniki: fast, dangerous…</h2>
+  <p class="lead">Przymiotniki opisujące zwierzęta. Naucz się ich razem z formami stopniowania – przydadzą się w zadaniu 3 i w wypracowaniu.</p>
+  <div class="seg" id="amode"></div>
+  <div class="grid">
+   <div class="card" id="abox"></div>
+   <div class="card"><h3>Lista przymiotników</h3><ul class="words" id="alist"></ul></div>
+  </div>
+ </section>
+
+ <section id="stopniowanie" hidden>
+  <h2>Stopniowanie, than i as … as</h2>
+  <p class="lead">Najpierw przeczytaj zasady, potem ćwicz. Każde ćwiczenie losuje nowe zdania.</p>
+  <div class="grid">
+   <div class="card">
+    <h3>Zasady</h3>
+    <div class="rule"><p><b>Krótkie przymiotniki</b> (1 sylaba): + <b>-er</b> / <b>the … -est</b></p><p class="ex">fast → faster → the fastest</p></div>
+    <div class="rule"><p>Kończące się na <b>-e</b>: tylko <b>-r / -st</b></p><p class="ex">cute → cuter → the cutest</p></div>
+    <div class="rule"><p><b>Samogłoska + spółgłoska</b> na końcu: podwajamy</p><p class="ex">big → bigger → the biggest · thin → thinner · fat → fatter · hot → hotter</p></div>
+    <div class="rule"><p>Kończące się na <b>-y</b>: y → <b>i</b></p><p class="ex">heavy → heavier → the heaviest · funny → funnier · scary → scarier</p></div>
+    <div class="rule"><p><b>Długie przymiotniki</b> (2+ sylaby): <b>more</b> / <b>the most</b></p><p class="ex">dangerous → more dangerous → the most dangerous</p></div>
+    <div class="rule"><p><b>Nieregularne</b></p><p class="ex">good → better → the best · bad → worse → the worst · far → further → the furthest</p></div>
+    <h3 style="margin-top:18px">Porównania</h3>
+    <div class="rule"><p><b>than</b> = niż (przy 2. stopniu)</p><p class="ex">A cheetah is faster than a lion.</p></div>
+    <div class="rule"><p><b>as … as</b> = tak … jak (stopień równy, zwykła forma!)</p><p class="ex">A leopard is as dangerous as a jaguar.</p></div>
+    <div class="rule"><p><b>not as … as</b> = nie tak … jak</p><p class="ex">A zebra isn't as tall as a giraffe. (= żyrafa jest wyższa)</p></div>
+    <div class="rule"><p>Najwyższy stopień zawsze z <b>the</b>, często z <b>in</b></p><p class="ex">The blue whale is the biggest animal in the world.</p></div>
+   </div>
+   <div class="card">
+    <div class="seg" id="gmode"></div>
+    <div id="gbox"></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="dialog" hidden>
+  <h2>Ułóż dialog w kolejności</h2>
+  <p class="lead">Klikaj zdania w takiej kolejności, w jakiej ktoś by je powiedział. Kliknięte zdanie w odpowiedzi wraca na dół.</p>
+  <div class="seg" id="dmode"></div>
+  <div class="card" id="dbox"></div>
+ </section>
+
+ <section id="czytanie" hidden>
+  <h2>Czytanie i słuchanie ze zrozumieniem</h2>
+  <p class="lead">Przeczytaj tekst lub go wysłuchaj i odpowiedz na pytania. W słuchaniu tekst jest ukryty, dopóki nie sprawdzisz odpowiedzi.</p>
+  <div class="seg" id="rmode"></div>
+  <div class="grid" id="rbox"></div>
+ </section>
+
+ <section id="pisanie" hidden>
+  <h2>Praca pisemna: opis zwierzątka domowego</h2>
+  <p class="lead">Wypełnij plan po angielsku, wstaw szkic do edytora, dopisz własne zdania i sprawdź listę kontrolną.</p>
+  <div class="grid">
+   <div class="card">
+    <h3>1. Plan</h3>
+    <label for="w-kind">Jakie to zwierzę? (a dog, a cat, a hamster…)</label><input id="w-kind" placeholder="a dog">
+    <label for="w-name">Imię</label><input id="w-name" placeholder="Max">
+    <label for="w-age">Ile ma lat?</label><input id="w-age" placeholder="three">
+    <label for="w-look">Wygląd (kolor, wielkość, futro…)</label><input id="w-look" placeholder="small and brown with long ears">
+    <label for="w-char">Charakter (2–3 przymiotniki)</label><input id="w-char" placeholder="friendly, funny and a bit lazy">
+    <label for="w-food">Co je?</label><input id="w-food" placeholder="meat and dog biscuits">
+    <label for="w-like">Co lubi robić?</label><input id="w-like" placeholder="playing with a ball and sleeping on my bed">
+    <label for="w-cmp">Porównanie (z than lub as … as)</label><input id="w-cmp" placeholder="He is bigger than my cat but not as fast as my friend's dog">
+    <div class="row" style="margin-top:12px"><button id="wgen">Wstaw szkic do edytora</button></div>
+   </div>
+   <div class="card">
+    <h3>2. Twój tekst</h3>
+    <textarea id="w-text" placeholder="My pet is…"></textarea>
+    <p class="note" id="wcount">0 słów</p>
+    <h3>Przydatne zwroty</h3>
+    <p class="note">Kliknij, żeby dopisać na końcu tekstu.</p>
+    <div class="chips" id="phr"></div>
+    <h3 style="margin-top:16px">3. Lista kontrolna</h3>
+    <ul class="check" id="wcheck"></ul>
+   </div>
+   <div class="card">
+    <h3>Wzór</h3>
+    <div class="text" id="model"></div>
+    <p class="note">Przykładowy tekst – napisz własny, z innymi szczegółami.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="test" hidden>
+  <h2>Test próbny</h2>
+  <p class="lead">20 losowych pytań ze wszystkich tematów. Na końcu zobaczysz wynik i przybliżoną ocenę.</p>
+  <div class="card" id="tbox" style="max-width:760px"></div>
+ </section>
+</main>
+<footer>Powodzenia na sprawdzianie! Postęp zapisuje się w tej przeglądarce.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuf(a).slice(0,n);
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?,]+$/,'').replace(/\s+/g,' ').trim();
+const store={get(k,d){try{const v=localStorage.getItem('wa6-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wa6-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- speech ---------- */
+let rate=1;
+function say(t){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=rate;const v=s.getVoices().find(v=>/^en-GB/.test(v.lang))||s.getVoices().find(v=>/^en/.test(v.lang));if(v)u.voice=v;s.speak(u)}catch(e){}}
+const canSpeak='speechSynthesis' in window;
+
+/* ---------- data ---------- */
+const ANIMALS=[["lion","lew"],["tiger","tygrys"],["elephant","słoń"],["giraffe","żyrafa"],["zebra","zebra"],["monkey","małpa"],["gorilla","goryl"],["bear","niedźwiedź"],["polar bear","niedźwiedź polarny"],["wolf","wilk"],["fox","lis"],["crocodile","krokodyl"],["snake","wąż"],["eagle","orzeł"],["owl","sowa"],["kangaroo","kangur"],["hippo","hipopotam"],["rhino","nosorożec"],["cheetah","gepard"],["leopard","lampart"],["panda","panda"],["koala","koala"],["camel","wielbłąd"],["deer","jeleń"],["bat","nietoperz"],["penguin","pingwin"],["dolphin","delfin"],["shark","rekin"],["whale","wieloryb"],["parrot","papuga"],["tortoise","żółw (lądowy)"],["frog","żaba"],["squirrel","wiewiórka"],["hedgehog","jeż"],["lizard","jaszczurka"],["spider","pająk"]];
+/* en, pl, comparative, superlative(without the) */
+const ADJ=[["fast","szybki","faster","fastest"],["slow","wolny, powolny","slower","slowest"],["big","duży","bigger","biggest"],["small","mały","smaller","smallest"],["tall","wysoki","taller","tallest"],["long","długi","longer","longest"],["short","krótki, niski","shorter","shortest"],["heavy","ciężki","heavier","heaviest"],["light","lekki","lighter","lightest"],["strong","silny","stronger","strongest"],["weak","słaby","weaker","weakest"],["dangerous","niebezpieczny","more dangerous","most dangerous"],["friendly","przyjazny","friendlier|more friendly","friendliest|most friendly"],["scary","straszny","scarier","scariest"],["clever","mądry, sprytny","cleverer|more clever","cleverest|most clever"],["intelligent","inteligentny","more intelligent","most intelligent"],["beautiful","piękny","more beautiful","most beautiful"],["ugly","brzydki","uglier","ugliest"],["noisy","hałaśliwy","noisier","noisiest"],["quiet","cichy","quieter","quietest"],["cute","słodki, uroczy","cuter","cutest"],["funny","zabawny","funnier","funniest"],["lazy","leniwy","lazier","laziest"],["rare","rzadki","rarer","rarest"],["wild","dziki","wilder","wildest"],["fierce","groźny, zaciekły","fiercer","fiercest"],["thin","chudy","thinner","thinnest"],["fat","gruby","fatter","fattest"],["hot","gorący","hotter","hottest"],["aggressive","agresywny","more aggressive","most aggressive"],["colourful","kolorowy","more colourful","most colourful"],["endangered","zagrożony wyginięciem","more endangered","most endangered"],["good","dobry","better","best"],["bad","zły","worse","worst"]];
+const A=Object.fromEntries(ADJ.map(a=>[a[0],a]));
+const alt=s=>s.split('|');
+/* [A, B, adj]: A is more adj than B */
+const FACTS=[["A cheetah","a lion","fast"],["An elephant","a hippo","heavy"],["A giraffe","an elephant","tall"],["A crocodile","a frog","dangerous"],["A whale","a dolphin","big"],["A snake","a lizard","long"],["A tortoise","a rabbit","slow"],["A gorilla","a monkey","strong"],["A parrot","an owl","colourful"],["A dolphin","a shark","intelligent"],["A panda","a polar bear","rare"],["A monkey","a bear","noisy"],["A koala","a kangaroo","lazy"],["A mouse","a cat","small"],["A spider","a bat","scary"],["A tiger","a wolf","fierce"],["A puppy","a crocodile","cute"],["A bear","a fox","heavy"],["A fox","a deer","clever"],["An eagle","a penguin","fast"]];
+const SUPS=[["The cheetah","fast","animal on land"],["The blue whale","big","animal in the world"],["The giraffe","tall","animal in the world"],["The tortoise","slow","animal in our zoo"],["The parrot","colourful","bird in the jungle"],["The crocodile","dangerous","animal in the river"],["The elephant","heavy","animal on land"],["The gorilla","strong","animal in the jungle"],["The panda","rare","animal in the park"],["The koala","lazy","animal in Australia"],["My dog","good","friend in the world"],["Monday","bad","day of the week"]];
+const EQ=[["A leopard","a jaguar","dangerous"],["My cat","my rabbit","big"],["A zebra","a horse","fast"],["This monkey","that parrot","noisy"],["A hamster","a mouse","cute"],["A wolf","a fox","clever"]];
+
+const DIALOGS=[
+ {t:"W zoo",l:["Look at that animal! What is it?","It's a cheetah. It's the fastest animal on land.","Wow! Is it faster than a lion?","Yes, it is. But a lion is stronger than a cheetah.","Are cheetahs dangerous?","Yes, they are, but they aren't as dangerous as crocodiles."]},
+ {t:"Twoje zwierzątko",l:["Have you got a pet?","Yes, I have. I've got a dog called Max.","What's he like?","He's very friendly and funny.","Is he bigger than your cat?","Yes, he is. He's much bigger and heavier!"]},
+ {t:"Ulubione dzikie zwierzę",l:["What's your favourite wild animal?","The elephant. I think elephants are amazing.","Why do you like them?","Because they're clever and really strong.","Where do they live?","They live in Africa and Asia."]},
+ {t:"W sklepie zoologicznym",l:["Good morning. Can I help you?","Yes, please. I'd like a pet for my little sister.","How about a hamster? It's small and quiet.","Is a hamster easier to look after than a rabbit?","Yes, it is. Rabbits need more space.","Great! How much is it?","It's twenty pounds.","Here you are. Thank you!"]},
+ {t:"Projekt szkolny",l:["What animal is your project about?","It's about the polar bear.","Is it the biggest bear in the world?","Yes, it is. It's bigger than a brown bear.","What does it eat?","It eats fish and seals.","Is it endangered?","Yes, it is. There isn't as much ice as before."]}
+];
+
+const READ=[
+ {t:"Amazing animals",kind:"read",text:"The cheetah is the fastest animal on land. It can run at 110 kilometres an hour, so it is much faster than a lion. But cheetahs are not as strong as lions, and they are smaller and lighter.\n\nThe giraffe is the tallest animal in the world. Its neck is about two metres long! Giraffes eat leaves from very tall trees. They are quiet and friendly, but a kick from a giraffe can be very dangerous.\n\nThe African elephant is the heaviest animal on land. It can weigh 6,000 kilograms. Elephants are very intelligent and they have got a great memory. Sadly, they are endangered because some people hunt them.",
+  q:[["The cheetah is stronger than the lion.","F"],["The giraffe is the tallest animal in the world.","T"],["A giraffe's neck is about two metres long.","T"],["Giraffes are never dangerous.","F"],["Elephants are heavier than any other land animal.","T"],["Elephants have got a bad memory.","F"]],
+  mc:[["How fast can a cheetah run?",["110 km/h","60 km/h","200 km/h"]],["What do giraffes eat?",["leaves","fish","meat"]],["Why are elephants endangered?",["People hunt them.","They are too heavy.","They are not intelligent."]]]},
+ {t:"My pet Bella",kind:"read",text:"Hi! My name is Ola and I've got a pet rabbit. Her name is Bella and she is two years old. Bella is small and white with long grey ears and a short tail. She's very cute and friendly, but sometimes she is a bit lazy.\n\nBella eats carrots, apples and hay. Her favourite food is lettuce! She likes running in the garden and sleeping in her box. She's quieter than my brother's parrot and she isn't as fast as our cat, Tom, but I think she's the best pet in the world!",
+  q:[["Bella is a rabbit.","T"],["Bella is three years old.","F"],["Bella has got long ears.","T"],["Bella's favourite food is carrots.","F"],["The parrot is noisier than Bella.","T"],["Bella is faster than Tom.","F"]],
+  mc:[["What colour is Bella?",["white","grey","brown"]],["Where does Bella like running?",["in the garden","in the house","in the park"]],["Who is Tom?",["a cat","Ola's brother","a parrot"]]]},
+ {t:"A day at the safari park",kind:"listen",text:"Last Saturday I went to a safari park with my family. First, we saw the lions. They were sleeping under a big tree. They were lazier than I thought! Then we saw the zebras and the giraffes. The giraffes were taller than our car. My favourite animals were the monkeys. They were really noisy and funny, and one monkey took my dad's hat! At the end of the day we saw a crocodile. It was the scariest animal in the park, but it wasn't as big as I expected.",
+  q:[["They went to the safari park on Sunday.","F"],["The lions were sleeping.","T"],["The giraffes were taller than the car.","T"],["The monkeys were quiet.","F"],["The crocodile was bigger than the speaker expected.","F"]],
+  mc:[["What did a monkey take?",["dad's hat","a bag","a camera"]],["Which animal was the scariest?",["the crocodile","the lion","the monkey"]],["Where were the lions?",["under a tree","in the water","next to the car"]]]},
+ {t:"The panda",kind:"listen",text:"Pandas live in the mountains of China. They are black and white and they are about as heavy as a big man. Pandas spend about twelve hours a day eating. Their favourite food is bamboo. Pandas are not as fast as other bears, and they are quite lazy. They usually live alone. Today pandas are rare, but there are more pandas now than twenty years ago.",
+  q:[["Pandas live in the mountains of China.","T"],["Pandas eat for about two hours a day.","F"],["Pandas are faster than other bears.","F"],["Pandas usually live in big groups.","F"],["There are more pandas now than twenty years ago.","T"]],
+  mc:[["What is a panda's favourite food?",["bamboo","fish","fruit"]],["How heavy is a panda?",["as heavy as a big man","as heavy as a cat","as heavy as an elephant"]],["What colour are pandas?",["black and white","brown","grey"]]]}
+];
+
+const PHRASES=["My pet is a …","His / Her name is …","He's / She's … years old.","He's got … fur.","She's got big, brown eyes.","He's very friendly and funny.","She's a bit lazy.","It eats …","His favourite food is …","She likes … -ing","He's bigger than my cat.","She isn't as fast as my dog.","He's the best pet in the world!","I love him / her very much.","I look after him every day."];
+const MODEL="My pet is a cat. Her name is Luna and she is four years old. Luna is small and black with big green eyes and a long tail. She's very clever and friendly, but she is sometimes a bit lazy.\n\nLuna eats fish and cat food. Her favourite food is chicken! She likes sleeping on my bed and playing with a small ball. She is smaller than my grandma's dog, but she's as fast as a rabbit. I think Luna is the cutest cat in the world!";
+
+/* ---------- own words ---------- */
+let own=store.get('own',[]);
+const animals=()=>[...ANIMALS,...own];
+
+/* ---------- progress / tabs ---------- */
+const TABS=[["slowka","Słówka"],["przymiotniki","Przymiotniki"],["stopniowanie","Stopniowanie"],["dialog","Dialogi"],["czytanie","Czytanie i słuchanie"],["pisanie","Pisanie"],["test","Test próbny"]];
+let best=store.get('best',{});
+function saveBest(k,p){if(!(k in best)||p>best[k]){best[k]=p;store.set('best',best);drawTabs()}}
+function secBest(sec){const v=Object.entries(best).filter(([k])=>k.startsWith(sec+':')).map(e=>e[1]);return v.length?Math.max(...v):null}
+function drawTabs(){const cur=location.hash.slice(1)||'slowka';$('tabs').innerHTML=TABS.map(([id,n])=>{const b=secBest(id);return `<a href="#${id}"${id===cur?' aria-current="page"':''}>${n}${b!=null?` <small>${b}%</small>`:''}</a>`}).join('')}
+function route(){let h=location.hash.slice(1);if(!TABS.some(t=>t[0]===h))h='slowka';TABS.forEach(([id])=>$(id).hidden=id!==h);drawTabs();const a=document.querySelector('nav a[aria-current]');a&&a.scrollIntoView({block:'nearest',inline:'nearest'})}
+addEventListener('hashchange',()=>{route();scrollTo({top:0})});
+
+/* countdown */
+{const d=new Date(),t=new Date(2026,11,18),n=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
+ $('count').textContent=n>1?`Sprawdzian za ${n} dni (pt 18.12)`:n===1?'Sprawdzian jutro!':n===0?'Sprawdzian dziś – powodzenia!':'Powtórka rozdziału 3'}
+
+/* ---------- generic segment control ---------- */
+function seg(el,opts,on){let cur=opts[0][0];const draw=()=>{el.innerHTML=opts.map(([k,n])=>`<button aria-pressed="${k===cur}" data-k="${k}">${n}</button>`).join('')};el.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;draw();on(cur)};draw();on(cur)}
+
+/* ---------- quiz engine ---------- */
+function quiz(box,make,key,title){
+ let qs=make(),i=0,score=0,done=false;
+ const show=()=>{
+  if(i>=qs.length){const p=Math.round(score/qs.length*100);saveBest(key,p);
+   box.innerHTML=`<h3>${title}</h3><p class="big">${score}/${qs.length}</p><p><b>${p}%</b> · ${key.startsWith('test')?grade(p):p>=90?'Świetnie!':p>=70?'Dobrze, jeszcze trochę praktyki.':'Powtórz zasady i spróbuj jeszcze raz.'}</p><button id="again">Jeszcze raz (nowe pytania)</button>`;
+   box.querySelector('#again').onclick=()=>{qs=make();i=0;score=0;show()};return}
+  const q=qs[i];done=false;
+  box.innerHTML=`<h3>${title}</h3><div class="row" style="justify-content:space-between"><span class="note">Pytanie ${i+1} z ${qs.length}</span><span class="note">Punkty: ${score}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+  ${q.say?`<button class="say" data-say="${esc(q.say)}">Posłuchaj</button>`:''}<p class="q">${q.q}</p>
+  ${q.c?`<div class="choices">${q.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join('')}</div>`:`<div class="row"><input id="qin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Odpowiedź" style="flex:1 1 220px"><button id="qok">Sprawdź</button></div>`}
+  <div id="qfb"></div>`;
+  const fb=(ok,txt)=>{done=true;if(ok)score++;const f=box.querySelector('#qfb');f.innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'Dobrze!':'Niestety.'} ${txt||''}</div><button id="qnext" class="acc">${i+1<qs.length?'Dalej':'Wynik'}</button>`;const n=f.querySelector('#qnext');n.onclick=()=>{i++;show()};n.focus()};
+  if(q.c){box.querySelector('.choices').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;const ok=q.c[b.dataset.j]===q.a[0];
+    box.querySelectorAll('.choices button').forEach(x=>{x.disabled=true;if(q.c[x.dataset.j]===q.a[0])x.classList.add('ok')});if(!ok)b.classList.add('no');fb(ok,q.ex||'')}}
+  else{const inp=box.querySelector('#qin'),go=()=>{if(done||!inp.value.trim())return;const ok=q.a.some(a=>norm(a)===norm(inp.value));inp.disabled=true;box.querySelector('#qok').disabled=true;fb(ok,(ok?'':`Poprawnie: <b>${esc(q.a[0])}</b>. `)+(q.ex||''))};
+   box.querySelector('#qok').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};inp.focus({preventScroll:true})}
+ };
+ show();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+function grade(p){return 'Przybliżona ocena: '+(p>=98?'6':p>=88?'5':p>=72?'4':p>=50?'3':p>=31?'2':'1')}
+
+/* ---------- vocabulary questions ---------- */
+function choiceQ(list,dir,n){return pick(list,n).map(w=>{const [en,pl]=w,wrong=pick(list.filter(x=>x!==w),3);
+ return dir==='pe'?{q:`Jak po angielsku jest <em>${esc(pl)}</em>?`,c:shuf([en,...wrong.map(x=>x[0])]),a:[en],say:null}
+ :{q:`Co znaczy <em>${esc(en)}</em>?`,c:shuf([pl,...wrong.map(x=>x[1])]),a:[pl],say:en}})}
+function spellQ(list,n){return pick(list,n).map(([en,pl])=>({q:`Napisz po angielsku: <em>${esc(pl)}</em>`,a:[en,en.replace(/^(a|an|the) /,'')],ex:''}))}
+
+/* ---------- flashcards ---------- */
+function flash(box,list,label){
+ let deck=shuf(list),i=0,back=false,rev=false;
+ const draw=()=>{const [en,pl]=deck[i],front=rev?pl:en,bk=rev?en:pl;
+  box.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><b>${label}</b><span class="note">${i+1} / ${deck.length}</span></div>
+  <button class="flash${back?' back':''}" id="fc" aria-label="Odwróć kartę"><div><b>${esc(back?bk:front)}</b><span>${back?'kliknij, by wrócić':'kliknij, by zobaczyć tłumaczenie'}</span></div></button>
+  <div class="row" style="margin-top:12px"><button class="alt" id="fp">← Poprzednia</button><button id="fn">Następna →</button>${canSpeak?`<button class="alt" data-say="${esc(en)}">Posłuchaj</button>`:''}<button class="alt" id="fr">${rev?'PL → EN':'EN → PL'}</button><button class="alt" id="fs">Tasuj</button></div>`;
+  box.querySelector('#fc').onclick=()=>{back=!back;draw()};
+  box.querySelector('#fp').onclick=()=>{i=(i-1+deck.length)%deck.length;back=false;draw()};
+  box.querySelector('#fn').onclick=()=>{i=(i+1)%deck.length;back=false;draw()};
+  box.querySelector('#fr').onclick=()=>{rev=!rev;back=false;draw()};
+  box.querySelector('#fs').onclick=()=>{deck=shuf(list);i=0;back=false;draw()};
+ };
+ box.onkeydown=e=>{if(e.key==='ArrowRight')box.querySelector('#fn')?.click();if(e.key==='ArrowLeft')box.querySelector('#fp')?.click()};
+ draw();
+}
+
+/* ---------- Słówka ---------- */
+function drawVList(){$('vlist').innerHTML=animals().map(([en,pl])=>`<li><b>${esc(en)}</b><span>${esc(pl)}</span>${canSpeak?`<button class="say" data-say="${esc(en)}" aria-label="Wymowa ${esc(en)}">▶</button>`:''}</li>`).join('')}
+drawVList();
+$('own').value=own.map(w=>w.join(' - ')).join('\n');
+$('ownsave').onclick=()=>{own=$('own').value.split('\n').map(l=>l.split(/\s+[-–—=]\s+/)).filter(p=>p.length>=2&&p[0].trim()&&p[1].trim()).map(p=>[p[0].trim(),p.slice(1).join(' - ').trim()]);store.set('own',own);drawVList();$('ownmsg').textContent=`Zapisano: ${own.length}`;vOn(vCur)};
+let vCur;
+const vOn=k=>{vCur=k;const L=animals(),b=$('vbox');if(k==='fl')flash(b,L,'Fiszki: wild animals');if(k==='pe')quiz(b,()=>choiceQ(L,'pe',10),'slowka:pe','Quiz: polski → angielski');if(k==='ep')quiz(b,()=>choiceQ(L,'ep',10),'slowka:ep','Quiz: angielski → polski');if(k==='sp')quiz(b,()=>spellQ(L,10),'slowka:sp','Pisownia')};
+seg($('vmode'),[["fl","Fiszki"],["pe","Quiz PL → EN"],["ep","Quiz EN → PL"],["sp","Pisownia"]],vOn);
+
+/* ---------- Przymiotniki ---------- */
+$('alist').innerHTML=ADJ.map(([en,pl,c,s])=>`<li><b>${en}</b><span>${pl}<br><small>${alt(c)[0]} · the ${alt(s)[0]}</small></span></li>`).join('');
+const OPP=[["fast","slow"],["big","small"],["tall","short"],["heavy","light"],["strong","weak"],["beautiful","ugly"],["noisy","quiet"],["fat","thin"],["good","bad"],["friendly","aggressive"]];
+const adjL=ADJ.map(a=>[a[0],a[1]]);
+seg($('amode'),[["fl","Fiszki"],["pe","Quiz PL → EN"],["op","Przeciwieństwa"],["sp","Pisownia"]],k=>{const b=$('abox');
+ if(k==='fl')flash(b,adjL,'Fiszki: przymiotniki');
+ if(k==='pe')quiz(b,()=>choiceQ(adjL,'pe',10),'przymiotniki:pe','Quiz: polski → angielski');
+ if(k==='sp')quiz(b,()=>spellQ(adjL,10),'przymiotniki:sp','Pisownia');
+ if(k==='op')quiz(b,()=>pick(OPP.flatMap(([x,y])=>[[x,y],[y,x]]),10).map(([x,y])=>({q:`Podaj przeciwieństwo: <em>${x}</em>`,a:[y].concat(x==='aggressive'?['friendly']:[]),ex:`${x} ↔ ${y}`})),'przymiotniki:op','Przeciwieństwa');
+});
+
+/* ---------- Stopniowanie ---------- */
+const lc=s=>s[0].toLowerCase()+s.slice(1);
+const G={
+ cmp:()=>pick(ADJ,10).map(a=>({q:`Stopień wyższy: <em>${a[0]}</em> → ?`,a:alt(a[2]),ex:`${a[0]} → ${alt(a[2])[0]} → the ${alt(a[3])[0]}`})),
+ sup:()=>pick(ADJ,10).map(a=>({q:`Stopień najwyższy: <em>${a[0]}</em> → the ?`,a:alt(a[3]).flatMap(x=>[x,'the '+x]),ex:`${a[0]} → ${alt(a[2])[0]} → the ${alt(a[3])[0]}`})),
+ than:()=>pick(FACTS,10).map(([x,y,ad])=>({q:`${x} is ____ than ${y}. <span class="note">(${ad})</span>`,a:alt(A[ad][2]),ex:`${x} is ${alt(A[ad][2])[0]} than ${y}.`})),
+ best:()=>pick(SUPS,8).map(([x,ad,r])=>({q:`${x} is ____ ${r}. <span class="note">(${ad})</span>`,a:alt(A[ad][3]).map(s=>'the '+s),ex:`${x} is the ${alt(A[ad][3])[0]} ${r}.`})),
+ asas:()=>shuf([...pick(EQ,4).map(([x,y,ad])=>({q:`${x} is ____ ${y}. <span class="note">(${ad} – tak samo)</span>`,a:[`as ${ad} as`],ex:`${x} is as ${ad} as ${y}.`})),
+   ...pick(FACTS,5).map(([x,y,ad])=>{const Y=y[0].toUpperCase()+y.slice(1);return{q:`${Y} isn't ____ ${lc(x)}. <span class="note">(${ad})</span>`,a:[`as ${ad} as`],ex:`${Y} isn't as ${ad} as ${lc(x)} – zwykła forma przymiotnika!`}})]),
+ mix:()=>shuf([...pick(FACTS,4).map(([x,y,ad])=>{const c=alt(A[ad][2])[0],s=alt(A[ad][3])[0];return{q:`${x} is ____ ${y}.`,c:shuf([`${c} than`,`${c} as`,`the ${s} than`,`more ${ad} that`]),a:[`${c} than`],ex:`${c} + than`}}),
+   ...pick(EQ,3).map(([x,y,ad])=>({q:`${x} is as ${ad} ____ ${y}.`,c:shuf(['as','than','that','like']),a:['as'],ex:'as … as'})),
+   ...pick(ADJ.filter(a=>/more/.test(a[2])),3).map(a=>({q:`Który zapis jest poprawny?`,c:shuf([`more ${a[0]}`,`${a[0]}er`,`more ${a[0]}er`]),a:[`more ${a[0]}`],ex:`Długie przymiotniki: more ${a[0]}, the most ${a[0]}`}))])
+};
+seg($('gmode'),[["cmp","-er / more"],["sup","the -est / most"],["than","Zdania z than"],["best","Zdania: the …est"],["asas","as … as"],["mix","Wybierz poprawne"]],k=>{const n={cmp:'Stopień wyższy',sup:'Stopień najwyższy',than:'Uzupełnij: than',best:'Uzupełnij: najwyższy stopień',asas:'Uzupełnij: (not) as … as',mix:'Wybierz poprawną odpowiedź'}[k];quiz($('gbox'),G[k],'stopniowanie:'+k,n)});
+
+/* ---------- Dialogi ---------- */
+function dialog(box,d,di){
+ const L=d.l.map((t,i)=>({t,i}));let pool=shuf(L),ans=[],checked=false;
+ while(pool.every((x,i)=>x.i===i))pool=shuf(L);
+ const draw=()=>{box.innerHTML=`<h3>${esc(d.t)}</h3><p class="note">Twoja kolejność:</p><div class="lines ans" id="dans">${ans.map((x,k)=>`<button data-k="${k}" class="${checked?(x.i===k?'ok':'no'):''}"><i>${k%2?'B':'A'}:</i>${esc(x.t)}</button>`).join('')||'<p class="note">Kliknij pierwsze zdanie poniżej.</p>'}</div>
+  ${pool.length?`<p class="note">Zdania do ułożenia:</p><div class="lines" id="dpool">${pool.map((x,k)=>`<button data-k="${k}">${esc(x.t)}</button>`).join('')}</div>`:''}
+  <div class="row" style="margin-top:10px"><button id="dchk" ${pool.length?'disabled':''}>Sprawdź</button><button class="alt" id="dres">Od nowa</button>${canSpeak?`<button class="alt" id="dsay">Posłuchaj całego dialogu</button>`:''}</div><div id="dfb"></div>`;
+  box.querySelector('#dpool')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans.push(pool.splice(b.dataset.k,1)[0]);checked=false;draw()});
+  box.querySelector('#dans').onclick=e=>{const b=e.target.closest('button');if(!b)return;pool.push(ans.splice(b.dataset.k,1)[0]);checked=false;draw()};
+  box.querySelector('#dres').onclick=()=>{pool=shuf(L);ans=[];checked=false;draw()};
+  const s=box.querySelector('#dsay');if(s)s.onclick=()=>say(d.l.join(' '));
+  box.querySelector('#dchk').onclick=()=>{checked=true;const ok=ans.filter((x,k)=>x.i===k).length;saveBest('dialog:'+di,Math.round(ok/L.length*100));draw();
+   box.querySelector('#dfb').innerHTML=`<div class="fb ${ok===L.length?'ok':'no'}">${ok===L.length?'Brawo, idealnie!':`Na dobrym miejscu: ${ok} z ${L.length}. Czerwone zdania kliknij, żeby je przenieść z powrotem.`}</div>`};
+ };draw();
+}
+seg($('dmode'),DIALOGS.map((d,i)=>[String(i),d.t]),k=>dialog($('dbox'),DIALOGS[k],k));
+
+/* ---------- Czytanie / słuchanie ---------- */
+function reading(i){const r=READ[i],box=$('rbox'),listen=r.kind==='listen';let checked=false;
+ const paras=r.text.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('');
+ box.innerHTML=`<div class="card"><h3>${esc(r.t)}</h3>
+  ${listen?`<p class="note">${canSpeak?'Posłuchaj nagrania (możesz kilka razy), potem odpowiedz.':'Twoja przeglądarka nie czyta tekstu na głos – poproś kogoś, by przeczytał tekst, albo odsłoń go.'}</p><div class="row">${canSpeak?`<button id="rplay">Odtwórz</button><button class="alt" id="rstop">Stop</button><label class="row" style="margin:0;font-weight:600"><input type="checkbox" id="rslow" style="width:auto"> wolniej</label>`:''}<button class="alt" id="rshow">Pokaż tekst</button></div><div class="text" id="rtext" hidden style="margin-top:12px">${paras}</div>`:`<div class="text">${paras}</div>`}
+ </div>
+ <div class="card"><h3>True or false?</h3><table><tbody>${r.q.map(([s],k)=>`<tr><td>${esc(s)}</td><td style="white-space:nowrap"><div class="seg" style="margin:0" data-tf="${k}"><button aria-pressed="false" data-v="T">T</button> <button aria-pressed="false" data-v="F">F</button></div></td></tr>`).join('')}</tbody></table>
+ <h3 style="margin-top:16px">Wybierz odpowiedź</h3>${r.mc.map(([q,opts],k)=>`<p style="margin:10px 0 6px"><b>${k+1}. ${esc(q)}</b></p><div class="seg" style="margin:0" data-mc="${k}">${shuf(opts).map(o=>`<button aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`).join('')}
+ <div class="row" style="margin-top:16px"><button class="acc" id="rchk">Sprawdź odpowiedzi</button></div><div id="rfb"></div></div>`;
+ box.querySelectorAll('[data-tf],[data-mc]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b||checked)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+ if(listen){const p=$('rplay');if(p){p.onclick=()=>{rate=$('rslow').checked?.75:1;say(r.text);rate=1};$('rstop').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}}}$('rshow').onclick=()=>{$('rtext').hidden=false}}
+ $('rchk').onclick=()=>{checked=true;let ok=0,n=0;
+  const mark=(g,right)=>{n++;const sel=g.querySelector('[aria-pressed=true]');g.querySelectorAll('button').forEach(x=>{x.disabled=true;x.style.opacity=1;if(x.dataset.v===right){x.style.borderColor='var(--ok)';x.style.background='var(--okbg)';x.style.color='var(--ok)'}else if(x===sel){x.style.borderColor='var(--bad)';x.style.background='var(--badbg)';x.style.color='var(--bad)'}});if(sel&&sel.dataset.v===right)ok++};
+  box.querySelectorAll('[data-tf]').forEach(g=>mark(g,r.q[g.dataset.tf][1]));box.querySelectorAll('[data-mc]').forEach(g=>mark(g,r.mc[g.dataset.mc][1][0]));
+  saveBest('czytanie:'+i,Math.round(ok/n*100));if(listen)$('rtext').hidden=false;
+  $('rfb').innerHTML=`<div class="fb ${ok===n?'ok':'no'}">Wynik: ${ok} / ${n}. Zielone = poprawna odpowiedź.</div><button id="ragain">Spróbuj jeszcze raz</button>`;$('ragain').onclick=()=>reading(i)};
+}
+seg($('rmode'),READ.map((r,i)=>[String(i),(r.kind==='listen'?'Słuchanie: ':'Czytanie: ')+r.t]),k=>reading(+k));
+
+/* ---------- Pisanie ---------- */
+const W=['kind','name','age','look','char','food','like','cmp'];
+let ws=store.get('write',{});
+W.forEach(k=>{const e=$('w-'+k);e.value=ws[k]||'';e.oninput=()=>{ws[k]=e.value;saveW()}});
+$('w-text').value=ws.text||'';
+function saveW(){store.set('write',ws)}
+const f=k=>(ws[k]||'').trim();
+$('wgen').onclick=()=>{const s=[];if(f('kind'))s.push(`My pet is ${f('kind')}.`);if(f('name'))s.push(`Its name is ${f('name')}.`);if(f('age'))s.push(`It is ${f('age')} years old.`);if(f('look'))s.push(`It's ${f('look')}.`);if(f('char'))s.push(`It's very ${f('char')}.`);if(f('food'))s.push(`It eats ${f('food')}.`);if(f('like'))s.push(`It likes ${f('like')}.`);if(f('cmp'))s.push(f('cmp').replace(/[.!]?$/,'.'));s.push('I think it is the best pet in the world!');
+ const t=$('w-text');t.value=(t.value.trim()?t.value.trim()+'\n\n':'')+s.join(' ');ws.text=t.value;saveW();wcheck();t.focus()};
+$('w-text').oninput=()=>{ws.text=$('w-text').value;saveW();wcheck()};
+$('phr').innerHTML=PHRASES.map(p=>`<button>${esc(p)}</button>`).join('');
+$('phr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=$('w-text');t.value=(t.value&&!/\s$/.test(t.value)?t.value+' ':t.value)+b.textContent;ws.text=t.value;saveW();wcheck();t.focus()};
+$('model').innerHTML=MODEL.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('');
+function wcheck(){const t=$('w-text').value,lo=' '+t.toLowerCase().replace(/[^a-z' ]/g,' ')+' ',words=t.trim()?t.trim().split(/\s+/).length:0;
+ const adjN=ADJ.filter(a=>lo.includes(' '+a[0]+' ')||alt(a[2]).some(c=>lo.includes(' '+c+' '))).length;
+ const items=[[words>=50,`Długość: ${words} słów (celuj w 50–80)`],[/ name is |called /.test(lo),'Imię zwierzątka (name is / called)'],[/ years old /.test(lo),'Wiek (… years old)'],[/ (has|have|'s) got /.test(lo)||/ got /.test(lo),'Wygląd (has got / ’s got)'],[adjN>=4,`Przymiotniki: ${adjN} (min. 4)`],[/ eats? /.test(lo),'Co je (eats)'],[/ likes? /.test(lo),'Co lubi (likes + -ing)'],[/ than /.test(lo),'Porównanie z than'],[/ as \w+ as /.test(lo),'Porównanie as … as'],[/ the (most \w+|\w+est|best|worst) /.test(lo),'Stopień najwyższy (the …est / the most)'],[/^[A-Z]/.test(t.trim())&&/[.!?]\s*$/.test(t),'Wielka litera na początku, kropka na końcu']];
+ $('wcount').textContent=`${words} słów`;$('wcheck').innerHTML=items.map(([ok,l])=>`<li class="${ok?'done':''}">${l}</li>`).join('')}
+wcheck();
+
+/* ---------- Test próbny ---------- */
+function testQs(){const L=animals();
+ const r1=READ[0];
+ return shuf([...choiceQ(L,'pe',4),...spellQ(L,2),...choiceQ(adjL,'pe',2),...G.cmp().slice(0,2),...G.than().slice(0,2),...G.best().slice(0,2),...G.asas().slice(0,2),...G.mix().slice(0,2),
+  ...pick(DIALOGS,2).map(d=>{const k=1+(Math.random()*(d.l.length-1)|0);const opts=shuf([d.l[k],...pick(DIALOGS.flatMap(x=>x.l).filter(x=>!d.l.includes(x)),2)]);return{q:`Dialog – co pasuje jako odpowiedź?<br>— ${esc(d.l[k-1])}<br>— ____`,c:opts,a:[d.l[k]]}})]).slice(0,20)}
+quiz($('tbox'),testQs,'test:all','Test próbny');
+
+route();
+}
+</script>
+</body>
+</html>
