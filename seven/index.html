@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven tetrahedral numbers</title>
+<meta name="claude:search" content="An interactive course on the proof that every positive integer is a sum of at most seven tetrahedral numbers. You type any number and watch it split into seven pyramid numbers, then work through each idea of the proof with live calculators, plots and flashcards. It looks like a scientific plate, with a stacked-cannonball illustration, red and blue ink on white, and exact big-number arithmetic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ef);--mute:light-dark(#555c6b,#a2a9b8);
+--car:light-dark(#c1121f,#ff6b73);--pru:light-dark(#0b4f8a,#79b8f2);--line:light-dark(#e1e5ee,#283040);
+--soft:light-dark(#f3f6fb,#161b24);--ok:light-dark(#0b4f8a,#79b8f2);--hero:light-dark(#0b4f8a,#0a2440);--heroink:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:21px;margin-top:1.4em}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--pru)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--hero);color:var(--heroink)}
+.hero a{color:#fff}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hero p{color:#e4edf7}
+.lede{font-size:19px}
+.stack-art{width:100%;max-width:420px;display:block;margin:0 auto}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}.stack-art{max-width:260px}}
+label{font-size:15px;display:block;margin-bottom:4px}
+input,select,button{font:inherit;font-size:16px}
+input[type=text],input[type=number],select{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.hero input[type=text]{border:0;color:#10131a;background:#fff}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--pru);background:var(--pru);color:#fff;cursor:pointer}
+.hero button{background:#fff;color:#0b4f8a;border-color:#fff}
+button.ghost{background:transparent;color:var(--pru)}
+.hero button.ghost{background:transparent;color:#fff;border-color:#ffffff88}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--car)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row>*{flex:1 1 140px}
+.row>button{flex:0 0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:36px;padding:4px 12px;font-size:15px}
+.card{background:var(--soft);border-radius:12px;padding:clamp(14px,2.4vw,24px)}
+.hero .card{background:#ffffff14}
+.terms{display:grid;gap:6px;margin-top:12px}
+.term{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.term .bar{height:24px;border-radius:4px;background:var(--car);min-width:3px;position:relative}
+.hero .term .bar{background:#ff8f96}
+.hero .ok{color:#fff}.hero .bad{color:#ffd0d3}
+.term .val{font-size:14px;overflow-wrap:anywhere}
+.big{font-size:clamp(20px,2.6vw,26px);overflow-wrap:anywhere;line-height:1.3}
+.num{overflow-wrap:anywhere}
+.mute{color:var(--mute);font-size:15px}
+.hero .mute{color:#cfe0f2}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(5vw,16px);display:flex;gap:4px;overflow-x:auto;white-space:nowrap;align-items:center}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);padding:8px 10px;border-radius:6px;font-size:15px}
+nav.toc a:hover{background:var(--soft)}
+nav.toc .prog{flex:none;margin-left:auto;font-size:14px;color:var(--mute);padding-left:10px}
+section.band{border-bottom:1px solid var(--line)}
+section.alt{background:var(--soft)}
+section.alt .card{background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.key{border-left:4px solid var(--car);padding:6px 0 6px 16px;margin:16px 0;font-size:18px}
+.steps{display:grid;gap:10px;margin:18px 0}
+.step{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.step b{color:var(--pru)}
+@media(max-width:640px){.step{grid-template-columns:minmax(0,1fr);gap:4px}}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--car);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:15px;width:100%}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+td.r,th.r{text-align:right}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+svg text{font-family:Literata,Georgia,serif}
+.plot{width:100%;display:block}
+.cells{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:2px;font-size:13px}
+.cells div{aspect-ratio:1.4;display:flex;align-items:center;justify-content:center;border-radius:3px;background:var(--line);color:var(--mute)}
+.cells div.y{background:color-mix(in srgb,var(--pru) 22%,transparent);color:var(--ink)}
+.cells div.n{background:var(--car);color:#fff;font-weight:600}
+.cells div.c{outline:2px solid var(--pru);outline-offset:-2px}
+@media(max-width:1100px){.cells{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.mask{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.mask{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mask .g{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+.mask .g div{aspect-ratio:1;border-radius:2px;background:var(--line)}
+.mask .g div.on{background:var(--pru)}
+.seq{display:flex;flex-wrap:wrap;gap:3px}
+.seq span{min-width:2.2em;text-align:center;padding:4px 2px;border-radius:4px;background:var(--line);font-size:14px}
+.seq span.one{background:var(--car);color:#fff}
+.seq span.brk{margin-left:10px}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details>div{padding-top:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.cards details{border:0;background:var(--bg);border-radius:12px;padding:14px 16px}
+section:not(.alt) .cards details{background:var(--soft)}
+.check{display:flex;gap:10px;align-items:center;margin-top:20px;font-size:16px;padding:10px 14px;border:1px dashed var(--pru);border-radius:10px;width:fit-content;max-width:100%}
+.check input{width:22px;height:22px;accent-color:var(--car)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{background:transparent;color:var(--pru)}
+.tabs button[aria-selected=true]{background:var(--pru);color:#fff}
+.script{font-size:18px;line-height:1.65}
+.script ol{padding-left:1.3em}.script li{margin-bottom:.5em}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;overflow-wrap:anywhere}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.note{font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:no-preference){.term .bar{transition:width .4s}}
+</style>
+</head>
+<body>
+
+<header class="hero band" id="theorem">
+ <div class="wrap grid">
+  <div>
+   <p class="mute" style="margin-bottom:6px">An interactive course on Gelebki's proof</p>
+   <h1>Every positive integer is a sum of at most seven tetrahedral numbers</h1>
+   <p class="lede">Tetrahedral numbers count cannonballs in a triangular pyramid: 1, 4, 10, 20, 35, … Type any number. The page splits it the way the proof does, then each section below takes one idea apart, with exact arithmetic you can play with.</p>
+   <div class="card">
+    <div class="row">
+     <div><label for="hn">Your number (expressions like <code>2^78+2^26</code> work)</label><input type="text" id="hn" value="2^78+2^26" inputmode="text" autocomplete="off"></div>
+     <button id="hgo">Split it</button>
+    </div>
+    <div class="chips" id="hchips"></div>
+   </div>
+  </div>
+  <div>
+   <svg class="stack-art" id="art" viewBox="0 0 420 300" role="img" aria-label="A pyramid of 35 cannonballs in five layers, the tetrahedral number Q(6)"></svg>
+   <div id="hout" aria-live="polite"></div>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+ <a href="#map">The plan</a><a href="#pairs">Pairs</a><a href="#forms">Quadratic forms</a><a href="#window">Size window</a><a href="#scale">One grid</a><a href="#residues">Residues</a><a href="#cover">Coverage</a><a href="#small">Small numbers</a><a href="#guards">Guards</a><a href="#lean">Lean</a><a href="#explain">Explain it</a><a href="#quiz">Flashcards</a>
+ <span class="prog" id="prog"></span>
+</nav>
+
+<main>
+
+<section class="band" id="map"><div class="wrap">
+ <h2>The proof on one page</h2>
+ <p>The proof splits into two halves that overlap. <b>Large numbers</b>, from \(2^{78}\approx 3.0\cdot10^{23}\) up, are handled by a construction: one single term and three symmetric pairs, plus a finite grid of cases that a computer certificate covers. <b>Small numbers</b>, up to \(B\approx 6.0\cdot10^{26}\), are handled by a finite computation that a simple interval lemma stretches upward. Since \(2^{78}\lt B\), nothing falls through.</p>
+ <svg class="plot" id="mapsvg" height="150" role="img" aria-label="Number line on a log scale: the finite range reaches 6 times 10 to the 26, the tail starts at 2 to the 78, and they overlap"></svg>
+ <div class="steps">
+  <div class="step"><b>Pairs make squares</b><span>\(Q(h+x)+Q(h-x)=2Q(h)+hx^2\). The cubic cancels. With three pairs, writing \(n\) becomes writing a leftover \(M\) as \(ax^2+by^2+cz^2\).</span></div>
+  <div class="step"><b>Quadratic forms are friendly</b><span>Forms like \(x^2+y^2+2z^2\) represent every number that passes some congruence tests. We also need the solution to be small enough, and that is a separate argument.</span></div>
+  <div class="step"><b>The seventh term steers</b><span>The extra term \(Q(s)\), the pair scale \(g\) and the form are free choices. They are tuned so that \(M\) is a whole number of the right size and the right residue.</span></div>
+  <div class="step"><b>All scales on one grid</b><span>With \(H=2^K\) and \(H^3\le n\lt 8H^3\), the shape of the problem only depends on the ratios \(r/H\) and \(n/H^3\). Infinitely many \(n\) share each grid cell.</span></div>
+  <div class="step"><b>Residues are finite too</b><span>Integrality and the residue of \(M\) depend only on \(r,R\) mod 64, and on \(K,r,R\) modulo powers of 3. So each rectangle has finitely many arithmetic cases.</span></div>
+  <div class="step"><b>A certificate covers the grid</b><span>For every rectangle and every residue case, one and the same candidate passes the size and congruence tests. Lean 4 checks all of it.</span></div>
+  <div class="step"><b>Small numbers by computation</b><span>Bit-set computations show \([0,343867]\subset S_5\) and \([343868,248019763]\subset S_4\). Lemma 5.1 then slides an interval by tetrahedral numbers three times to reach \(B\).</span></div>
+ </div>
+ <label class="check"><input type="checkbox" id="ck-map"> I can sketch this plan from memory</label>
+</div></section>
+
+<section class="band alt" id="pairs"><div class="wrap">
+ <h2>Pairs turn a cubic into a square</h2>
+ <div class="two">
+  <div>
+   <p>Write \(Q(t)=\binom{t+1}{3}=\dfrac{t^3-t}{6}\). Then \(Q(2),Q(3),Q(4),\dots=1,4,10,\dots\) are the tetrahedral numbers, and \(Q(0)=Q(1)=0\). Those free zeros are why the theorem says <i>at most</i> seven: a zero term is simply dropped.</p>
+   <p>Move two indices the same distance \(x\) away from a centre \(h\):</p>
+   \[Q(h+x)+Q(h-x)=2Q(h)+h\,x^2 \qquad (|x|\le h).\]
+   <p class="key">Why: \(Q\) is a cubic. In a symmetric sum the odd powers of \(x\) cancel, so only the \(x^2\) term survives. Its coefficient is the second derivative, and \(Q''(t)=t\). For a cubic there is nothing after the cubic term, so this is exact.</p>
+   <p>Use three pairs centred at \(ag, bg, cg\) and one lone index \(s\). Write \(A=a^3+b^3+c^3\) and \(B_0=a+b+c\). The undisplaced pairs contribute \((Ag^3-B_0g)/3\), and displacing them adds \(g\,(ax^2+by^2+cz^2)\). So we need</p>
+   \[M=\frac{n-Q(s)}{g}-\frac{Ag^2-B_0}{3}=ax^2+by^2+cz^2,\quad |x|\le ag,\ |y|\le bg,\ |z|\le cg.\]
+   <p>The bounds keep all six indices \(\ge 0\). Seven terms \(=1+3\times2\).</p>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">Try the pair identity</h3>
+   <div class="row">
+    <div><label for="ph">Centre h = <b id="phv"></b></label><input type="range" id="ph" min="1" max="30" value="8"></div>
+    <div><label for="px">Displacement x = <b id="pxv"></b></label><input type="range" id="px" min="-8" max="8" value="3"></div>
+   </div>
+   <svg class="plot" id="psvg" height="210" role="img" aria-label="Plot of Q(h+x)+Q(h−x) as a parabola in x"></svg>
+   <div id="pout" class="mute"></div>
+  </div>
+ </div>
+ <h3>Build a representation by hand</h3>
+ <p>This is the paper's Example 1.2 (\(n=258\), \(g=s=4\), form \((1,1,2)\)). Change the knobs and watch what goes wrong: \(M\) stops being whole, turns negative, or gets too big for the bounds.</p>
+ <div class="card">
+  <div class="row">
+   <div><label for="bn">n</label><input type="number" id="bn" value="258" min="1"></div>
+   <div><label for="bg">g (pair scale)</label><input type="number" id="bg" value="4" min="1"></div>
+   <div><label for="bs">s (seventh index)</label><input type="number" id="bs" value="4" min="0"></div>
+   <div><label for="bf">form (a, b, c)</label><select id="bf"><option>1,1,1</option><option selected>1,1,2</option><option>1,2,2</option><option>1,2,3</option><option>1,1,3</option><option>2,2,3</option></select></div>
+  </div>
+  <div id="bout" style="margin-top:14px"></div>
+ </div>
+ <h3>Why a scale is needed</h3>
+ <p>The undisplaced pairs contribute about \(g^3\). The bounded squares can add at most another constant times \(g^3\). If \(g\) is too large the pairs overshoot \(n\). If it is too small, the squares cannot make up the rest. So every choice is made relative to a base scale of size \(n^{1/3}\), which is where the grid comes from.</p>
+ <label class="check"><input type="checkbox" id="ck-pairs"> I can derive the pair identity and the formula for M</label>
+</div></section>
+
+<section class="band" id="forms"><div class="wrap">
+ <h2>Quadratic forms in three variables miss almost nothing</h2>
+ <div class="two">
+  <div>
+   <p>After the pairs, the problem is to write \(M\) as \(ax^2+by^2+cz^2\). That is good news. Legendre's three-square theorem says \(x^2+y^2+z^2\) represents exactly the numbers <b>not</b> of the form \(4^e(8l+7)\). The only obstructions are congruences.</p>
+   <p>Two variables would not do: \(x^2+y^2\) misses most numbers (try it). Three variables are the fewest that give "everything except congruence classes", which is one reason the method uses three pairs.</p>
+   <p class="key">The plan: we cannot control \(M\) exactly, but we can control its residues. A <b>rule</b> says: if \(\tau\lt M\le Cg^2\) and \(M\equiv\rho_2 \pmod{m_2}\), \(M\equiv\rho_3\pmod{m_3}\), then \(M\) has a representation inside the box.</p>
+   <h3>Existence is not enough: the box</h3>
+   <p>We also need \(|x|\le ag\) and so on. Take \(M\equiv 2\pmod 8\). Then \(M/2\equiv1\pmod 4\), so \(M/2=U^2+V^2+W^2\) with \(0\le U\le V\le W\). Now</p>
+   \[M=(U+V)^2+(U-V)^2+2W^2,\qquad (U+V)^2\le 2(U^2+V^2)\le \tfrac{2M}{3}.\]
+   <p>So if \(M\le \tfrac32 g^2\), every coordinate is in the box. The paper's table lists the caps: \(C=a^3\) in general, \(\tfrac32\) for \((1,1,2)\) when \(2\mid M\), and \(3\) for \((1,2,2)\) and \((1,4,4)\) under extra conditions.</p>
+   <p class="mute">Careful: those extra conditions (like \(2\mid M\)) are what make the <i>bounds</i> work, once a representation exists. Existence comes from the residue rule. For example, 14 is even, yet \(x^2+y^2+2z^2\) misses it.</p>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">Which numbers does a form miss?</h3>
+   <div class="row">
+    <div><label for="ff">Form</label><select id="ff">
+     <option value="1,1,1">x² + y² + z²</option><option value="1,1,2" selected>x² + y² + 2z²</option><option value="1,2,2">x² + 2y² + 2z²</option><option value="1,4,4">x² + 4y² + 4z²</option><option value="4,4,5">4x² + 4y² + 5z²</option><option value="1,1,0">x² + y² (only two variables)</option></select></div>
+    <div><label for="fc">Outline numbers that satisfy</label><select id="fc"><option value="none">nothing</option><option value="2m8" selected>M ≡ 2 (mod 8)</option><option value="even">M even</option><option value="1m12">M ≡ 1 (mod 12), M &gt; 1</option></select></div>
+   </div>
+   <p id="fsum" class="mute" style="margin:10px 0"></p>
+   <div class="cells" id="fcells"></div>
+   <p class="mute" style="margin-top:8px">Red: not represented. Outlined: satisfies the chosen condition.</p>
+  </div>
+ </div>
+ <label class="check"><input type="checkbox" id="ck-forms"> I can explain the difference between "represented" and "represented inside the box"</label>
+</div></section>
+
+<section class="band alt" id="window"><div class="wrap">
+ <h2>The size window: slide the seventh term</h2>
+ <p>Divide everything by the scale. With \(u=s/H\), \(v=n/H^3\) and \(\lambda=g/H\), the paper's exact identity (10) reads</p>
+ \[\frac{\lambda M}{H^2}=v-\frac{u^3}{6}-\frac{A\lambda^3}{3}+\underbrace{\frac{1}{H^2}\Big(\frac u6+\frac{B_0\lambda}{3}\Big)}_{\lt\,10^{-12}\text{ when }H\ge 2^{26}}.\]
+ <p>So \(0\lt M\le Cg^2\) means the point \((u,v)\) lies in a <b>curved band</b> between \(v=u^3/6+A\lambda^3/3\) and \(v=u^3/6+(A/3+C)\lambda^3\). Your number gives a point \((r/H,\,v)\). Choosing \(s=r+2pj\) slides it right by \(2j/E\) into the band. The three knobs are the form, the refinement \(i\) (with \(E=2^i,\ p=H/E\)) and \(\alpha\) (with \(g=3^\alpha p\)).</p>
+ <div class="two">
+  <div class="card">
+   <div class="row">
+    <div><label for="wn">n</label><input type="text" id="wn" value="2^78+2^26" autocomplete="off"></div>
+    <button id="wauto" class="ghost">Find a candidate</button>
+   </div>
+   <div class="row" style="margin-top:8px">
+    <div><label for="wf">form</label><select id="wf"><option value="112">x² + y² + 2z²</option><option value="111">x² + y² + z²</option></select></div>
+    <div><label for="wi">i = <b id="wiv"></b>, E = <b id="wEv"></b></label><input type="range" id="wi" min="0" max="12" value="4"></div>
+    <div><label for="wa">α = <b id="wav"></b>, d = <b id="wdv"></b></label><input type="range" id="wa" min="0" max="4" value="2"></div>
+   </div>
+   <div><label for="wj">shift j = <b id="wjv"></b></label><input type="range" id="wj" min="-20" max="60" value="10"></div>
+   <div id="wout" style="margin-top:10px"></div>
+  </div>
+  <div>
+   <svg class="plot" id="wsvg" height="420" role="img" aria-label="The (u, v) plane with the curved band where M has the right size, the input point and the shifted point"></svg>
+   <p class="mute">Hollow dot: \((r/H, v)\). Filled dot: \((s/H, v)\) after the shift. Shaded: the band for the current choice. The grey box is the region every input lands in, \([0,2)\times[1,8)\).</p>
+  </div>
+ </div>
+ <label class="check"><input type="checkbox" id="ck-window"> I can explain why the shift is a horizontal slide and why the band is curved</label>
+</div></section>
+
+<section class="band" id="scale"><div class="wrap">
+ <h2>All scales on one finite grid</h2>
+ <div class="two">
+  <div>
+   <p>For \(n\gt0\) there is a unique \(K\) with \(H=2^K\) and \(H^3\le n\lt 8H^3\). <b>Lemma 2.1</b>: there is exactly one even \(r\in[0,2H)\) with \(Q(r)\equiv n\pmod H\). The proof is one identity:</p>
+   \[3\big(Q(2u)-Q(2v)\big)=(u-v)\big(4(u^2+uv+v^2)-1\big).\]
+   <p>The second factor is odd. Since \(H\) is a power of 2 and 3 is invertible mod \(H\), \(Q(2u)\equiv Q(2v)\) forces \(u\equiv v\). So \(u\mapsto Q(2u)\bmod H\) is a permutation. Check it on the right.</p>
+   <p>Then \(R=(n-Q(r))/H\) is an integer, and the input gets a grid cell with \(G=2^{15}\):</p>
+   \[(X,Y)=\Big(\Big\lfloor \frac{Gr}{H}\Big\rfloor,\Big\lfloor\frac{Gn}{H^3}\Big\rfloor\Big)\in[0,2G)\times[G,8G).\]
+   <p class="key">The grid does not depend on \(K\). Doubling \(H\) multiplies the band \([H^3,8H^3)\) by eight, and the cell only records ratios. Each cell holds inputs from infinitely many scales, so a proof for a cell must work for all of them.</p>
+   <p>The trick that makes this possible: with \(p=2^{K-i}\), \(s=r+2pj\) and \(g=3^\alpha p\), the ratios \(s/H=r/H+2j/E\) and \(g/H=3^\alpha/E\) do not depend on \(K\). One inequality check covers a whole rectangle at every scale.</p>
+   <h3>Why the tail starts at \(2^{78}\)</h3>
+   <p>The grid argument needs \(K\ge 26\), so \(n\ge 2^{78}\). There are two reasons. First, \(i\le20\) with \(p=2^{K-i}\) gives \(64\mid p\), which the mod-64 test needs. Second, \(H^2\ge2^{52}\) makes the correction in identity (10) smaller than \(10^{-12}\).</p>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">The even representative is unique</h3>
+   <label for="sk">K = <b id="skv"></b> (H = <b id="sHv"></b>)</label><input type="range" id="sk" min="1" max="6" value="3">
+   <div class="scroll"><table id="stab"></table></div>
+   <p id="sperm" style="margin-top:8px"></p>
+   <h3>Where does a number land?</h3>
+   <label for="sn">n</label><input type="text" id="sn" value="2^78+2^26" autocomplete="off">
+   <dl class="kv" id="sout" style="margin-top:10px"></dl>
+   <svg class="plot" id="gsvg" height="140" role="img" aria-label="The grid of 32 by 112 squares with the cell of your number marked"></svg>
+   <p class="mute">The grid drawn sideways: \(n/H^3\) runs left to right from 1 to 8 (112 rows of squares), \(r/H\) runs top to bottom from 0 to 2 (32 columns). The red dot is your number's cell.</p>
+  </div>
+ </div>
+ <label class="check"><input type="checkbox" id="ck-scale"> I can explain why the problem becomes finite after scaling</label>
+</div></section>
+
+<section class="band alt" id="residues"><div class="wrap">
+ <h2>Residues are finite too</h2>
+ <p>Substituting \(n=Q(r)+HR\) and \(s=r+2pj\) into the formula for \(M\) and clearing \(p\) gives \(M=N/(3d)\) with</p>
+ \[N=3ER-j(3r^2-1)-6pj^2r-4p^2j^3-d(Ad^2p^2-B_0).\]
+ <p>The divisor \(3d\) belongs to the candidate, not to \(H\). Integrality is \(3d\mid N\), and \(N\equiv 3d\rho \pmod{3dm}\) gives both integrality and \(M\equiv\rho\pmod m\).</p>
+ <div class="two">
+  <div class="card">
+   <h3 style="margin-top:0">Powers of two: a 256-bit mask</h3>
+   <p>Since \(64\mid p\), modulo 64 only \(v_2=r^2\bmod 64\in\{0,4,16,36\}\) and \(w_2=R\bmod 64\) matter:</p>
+   \[N\equiv 3Ew_2-j(3v_2-1)+dB_0\pmod{64}.\]
+   <p>\(3d\) is odd, so \(M\bmod 64\) follows. A candidate's <b>mask</b> is the set of the \(4\cdot64\) pairs \((v_2,w_2)\) where its test holds. These settings are the paper's rectangle candidate.</p>
+   <div class="row">
+    <div><label for="mi">i</label><input type="number" id="mi" value="4" min="0" max="20"></div>
+    <div><label for="ma">α</label><input type="number" id="ma" value="2" min="0" max="6"></div>
+    <div><label for="mj">j</label><input type="number" id="mj" value="10"></div>
+    <div><label for="mf">form</label><select id="mf"><option value="4">(1,1,2), B₀ = 4</option><option value="3">(1,1,1), B₀ = 3</option></select></div>
+    <div><label for="mr">want M ≡ ? (mod 8)</label><input type="number" id="mr" value="2" min="0" max="7"></div>
+   </div>
+   <div class="mask" id="mgrid" style="margin-top:12px"></div>
+   <p id="mout" class="mute" style="margin-top:8px"></p>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">Powers of three: K matters only modulo \(2\cdot3^b\)</h3>
+   <p>Modulo \(3^{b+1}\) the value \(p=2^{K-i}\) matters, and \(K\) is unbounded. But \(2^{2\cdot3^b}\equiv1\pmod{3^{b+1}}\) (cube both sides to go up one level). So \(p\bmod 3^{b+1}\) depends only on \(K\bmod 2\cdot3^b\). Below: \(2^k \bmod 3^{b+1}\), with the 1s marked.</p>
+   <label for="tb">b = <b id="tbv"></b></label><input type="range" id="tb" min="0" max="3" value="1">
+   <div class="seq" id="tseq"></div>
+   <p class="mute" id="tout" style="margin-top:8px"></p>
+   <h3>The exhaustion tree</h3>
+   <p>Start with the two parities of \(K\), each requesting all 256 binary pairs. At a node, take every candidate whose ternary test (13) passes there and remove the union of their masks. If nothing is left, the node closes. Otherwise split \(K, r, R\) by their next ternary digit (27 children) and pass on what is still requested. A non-empty set at the depth limit is a failure, not a certificate.</p>
+   <p class="key"><b>Lemma 4.1</b>: the word <i>same</i> is essential. Each pair is removed by one candidate that passes <i>both</i> the binary and the ternary test. A binary witness from one candidate and a ternary witness from another prove nothing.</p>
+  </div>
+ </div>
+ <label class="check"><input type="checkbox" id="ck-residues"> I can explain why only finitely many residue cases occur</label>
+</div></section>
+
+<section class="band" id="cover"><div class="wrap">
+ <h2>From one candidate to complete coverage</h2>
+ <div class="two">
+  <div>
+   <p><b>Proposition 3.1</b> (rectangle criterion) turns the size window into three rational inequalities for a whole rectangle \(P=[x_0,x_1)\times[y_0,y_1)\). With \(u_0=x_0/G+2j/E\), \(u_1=x_1/G+2j/E\) and \(L=y_0/G-u_1^3/6-A\lambda^3/3\):</p>
+   \[L\ge0,\qquad \frac{y_1}{G}\le\frac{u_0^3}{6}+\Big(\frac A3+C\Big)\lambda^3-10^{-12},\qquad 2^{52}L\gt\lambda\Big(\tau-\frac{B_0}{3}\Big).\]
+   <p>Bound the cubic at opposite corners: smallest \(v\) with largest \(u\) for the lower end, the reverse for the upper end. The \(10^{-12}\) margin absorbs the correction term. Lean checks these with integers after clearing denominators.</p>
+   <h3>The spatial cover</h3>
+   <p>The grid is \(32\times112=3584\) starting squares of side 2048. Each square is certified directly or split into four, recursively. At a leaf, every listed candidate must satisfy Proposition 3.1, and the residue tree must close for both parities of \(K\). <b>Proposition 4.2</b>: every \(n\ge2^{78}\) is in \(S_7\).</p>
+   <p class="key">This is not a computation over a sample of numbers. The certificate is finite because it is about grid positions and residue classes. Each piece is a theorem about every \(K, n, r\) that maps there. The search that found the candidates is not part of the proof. Only the checked certificate is.</p>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">One actual rectangle, run live</h3>
+   <p>\(P=[0,1024)\times[32768,33792)\), first candidate: form \((1,1,2)\), \((i,\alpha,j)=(4,2,10)\), \(\tau=0\), \(C=1\), \(M\equiv2\pmod 8\). Input \(n=H^3+H\) with \(H=2^{26}\).</p>
+   <div id="cout"></div>
+   <button id="cfail" class="ghost" style="margin-top:10px">Now try n = H³ in the same rectangle</button>
+   <div id="cfout" style="margin-top:10px"></div>
+  </div>
+ </div>
+ <label class="check"><input type="checkbox" id="ck-cover"> I can walk through the actual rectangle example</label>
+</div></section>
+
+<section class="band alt" id="small"><div class="wrap">
+ <h2>Small numbers: a computation, stretched by a lemma</h2>
+ <div class="two">
+  <div>
+   <p>Let \(S_k\) be the sums of at most \(k\) tetrahedral numbers. Store covered integers as bits. Start with \(\{0\}\), and at each step OR in copies shifted by every tetrahedral number. A set bit always has a witness: its predecessor plus one summand. A missing bit asserts nothing.</p>
+   <button id="frun">Run the check in your browser (up to 2,000,000)</button>
+   <div id="fout" style="margin-top:12px" aria-live="polite"></div>
+   <p class="mute">The paper's larger certificate, in 3754 blocks of 65536 bits, extends the four-term range to \([343868,\,248019763]\).</p>
+   <h3>Lemma 5.1 (interval extension)</h3>
+   <p>If \([L,U]\subset S_t\), \(a\ge2\) and \(\binom a2\le U+1-L\), then \([L,\,U+\binom{a+1}3]\subset S_{t+1}\). Proof: translate the interval by \(\binom j3\) for \(j=2,\dots,a+1\). Consecutive shifts differ by \(\binom j2\le\binom a2\), so the copies leave no gap. Drag \(a\) past 7 to see a gap open.</p>
+  </div>
+  <div class="card">
+   <label for="la">Toy interval [L, U] = [4, 30], a = <b id="lav"></b></label><input type="range" id="la" min="2" max="10" value="6">
+   <svg class="plot" id="lsvg" height="260" role="img" aria-label="Translated copies of an interval by tetrahedral numbers, stacked, with any gaps in red"></svg>
+   <p id="lout"></p>
+   <h3>The real table, checked live</h3>
+   <div class="scroll"><table id="ltab"></table></div>
+   <p class="mute" style="margin-top:8px">The first step is tight: the gap equals \(U+1-L\) exactly. That is why the lemma says \(U+1-L\), not \(U-L\).</p>
+  </div>
+ </div>
+ <h3>Closing the gap</h3>
+ <p>The finite range reaches \(B=600\,034\,713\,267\,865\,034\,226\,469\,569\). The tail starts at \(2^{78}=302\,231\,454\,903\,657\,293\,676\,544\). The Lean bridge uses the larger cutoff \(D=27\cdot2^{84}=522\,255\,954\,073\,519\,803\,473\,068\,032\), still at most \(B\). The overlap \([D,B]\) contains \(B-D+1=77\,778\,759\,194\,345\,230\,753\,401\,538\) integers. <b>Theorem 1</b>: if \(n\le B\), use the finite part; if \(n\gt B\), then \(n\ge D\ge2^{78}\), so use Proposition 4.2.</p>
+ <label class="check"><input type="checkbox" id="ck-small"> I can explain how three applications of Lemma 5.1 reach B</label>
+</div></section>
+
+<section class="band" id="guards"><div class="wrap">
+ <h2>Why a guard like m &gt; 1 matters</h2>
+ <div class="two">
+  <div>
+   <p>The rule library holds about 1230 distinct rules, used 382,516 times. Rules are moved between forms by <b>transport</b>. If \(M\equiv ks_2\pmod{um}\) and \(M\equiv ks_3\pmod{vt}\) with \(k=uv\), then \(M=kN_0\), and a representation of \(N_0\) by the source form gives one of \(M\) by the target form, with coefficients rescaled. A source guard \(N_0\gt1\) becomes \(M\gt k\).</p>
+   <p>One auxiliary rule is</p>
+   \[m\gt1,\quad m\equiv1\pmod{12}\ \Longrightarrow\ m=4x^2+4y^2+5z^2.\]
+   <p>It fails at \(m=1\). A rule stated by congruence alone would be false, and a certificate using it would be unsound. The paper proves the rule: start from three squares for \(5m\), run a descent modulo \(5\cdot3^h\), and finish with a quaternion argument. This is the difference between a proved progression and a pattern that only looks true in data.</p>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">Test the guarded rule</h3>
+   <label for="gm">Check every m ≡ 1 (mod 12) up to</label>
+   <div class="row"><div><input type="number" id="gm" value="30000" min="13" max="200000"></div><button id="ggo">Check</button></div>
+   <div id="gout" style="margin-top:10px"></div>
+  </div>
+ </div>
+ <label class="check"><input type="checkbox" id="ck-guards"> I can explain why rules need guards and what transport does</label>
+</div></section>
+
+<section class="band alt" id="lean"><div class="wrap">
+ <h2>What Lean checks, and what that means</h2>
+ <div class="two">
+  <div>
+   <p>The formal statement is <code>Tetrahedral.seven_tetrahedral_all (n : ℕ) (hn : 0 &lt; n) : Simplex.SumOfAtMost 3 7 n</code>: a list of length at most seven, with sum \(n\) and entries \(\binom j3\), \(j\ge3\). It depends on the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. These are Lean's standard axioms.</p>
+   <p>Lean checks the arithmetic rules as theorems, the rectangle inequalities with exact rationals, the residue trees, the quadtree cover, the bit-set blocks and the final bridge. No floating-point bound is used as evidence. The 112 row proofs are assembled in <code>SevenTetrahedral.lean</code>.</p>
+   <h3>Be accurate about the status</h3>
+   <p>According to the paper, the archived Linux verification checked the final theorem in a build where some compiled modules had been restored from checkpoints. The revision does not report a fresh uncached rebuild or a macOS result. For independent review, a reader needs the source ZIP or access to the restricted repository.</p>
+  </div>
+  <div class="scroll"><table>
+   <thead><tr><th>Obligation</th><th>Lean declaration</th></tr></thead>
+   <tbody id="leantab"></tbody>
+  </table></div>
+ </div>
+ <label class="check"><input type="checkbox" id="ck-lean"> I can state precisely what is machine-checked</label>
+</div></section>
+
+<section class="band" id="explain"><div class="wrap">
+ <h2>Explain it to someone else</h2>
+ <div class="tabs" role="tablist" id="xtabs"></div>
+ <div class="two">
+  <div class="script" id="xbody"></div>
+  <div>
+   <h3 style="margin-top:0">Questions you will get</h3>
+   <div id="faq"></div>
+   <h3>Easy ways to say it wrong</h3>
+   <div id="pit"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="quiz"><div class="wrap">
+ <h2>Flashcards</h2>
+ <p>Answer out loud before opening each card. If you can do all of them without peeking, you can teach this.</p>
+ <div class="cards" id="cards"></div>
+</div></section>
+
+</main>
+<footer>Built from P. Gelebki, “Every Positive Integer Is a Sum of at Most Seven Tetrahedral Numbers” (revised version). All numbers on this page are computed exactly in your browser with BigInt.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const Bg=BigInt;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tex=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});};
+
+/* ---------- exact arithmetic ---------- */
+const Q=t=>(t*t*t-t)/6n;
+const bitLen=n=>n<=0n?0:n.toString(2).length;
+const fmt=n=>{const s=n.toString();const neg=s[0]==='-';const d=neg?s.slice(1):s;return (neg?'−':'')+d.replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009');};
+function isqrt(n){if(n<2n)return n;let x=1n<<Bg((bitLen(n)>>1)+1);for(;;){const y=(x+n/x)>>1n;if(y>=x)return x;x=y;}}
+function mpow(b,e,m){let r=1n;b%=m;if(b<0n)b+=m;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n;}return r;}
+const SP=[2n,3n,5n,7n,11n,13n,17n,19n,23n,29n,31n,37n];
+function isPrime(n){if(n<2n)return false;for(const p of SP)if(n%p===0n)return n===p;let d=n-1n,s=0;while(!(d&1n)){d>>=1n;s++;}
+ for(const a of SP){let x=mpow(a,d,n);if(x===1n||x===n-1n)continue;let ok=false;for(let i=1;i<s;i++){x=x*x%n;if(x===n-1n){ok=true;break;}}if(!ok)return false;}return true;}
+function twoSqPrime(p){if(p===2n)return[1n,1n];let c=2n;while(mpow(c,(p-1n)/2n,p)!==p-1n)c++;const t=mpow(c,(p-1n)/4n,p);let a=p,b=t;while(b*b>p){const r=a%b;a=b;b=r;}const y=isqrt(p-b*b);return b*b+y*y===p?[b,y]:null;}
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+function randBelow(lim,R){const bl=bitLen(lim)+16;let x=0n;for(let k=0;k<bl;k+=30)x=(x<<30n)|Bg(Math.floor(R()*1073741824));return x%lim;}
+// three squares: returns sorted [U,V,W] with U^2+V^2+W^2=m, or null if m = 4^e(8l+7)
+function threeSq(m){
+ if(m<0n)return null;if(m===0n)return[0n,0n,0n];
+ let f=1n;while(m%4n===0n){m/=4n;f*=2n;}
+ if(m%8n===7n)return null;
+ let res=null;
+ if(m<300000n){const M=Number(m);outer:for(let x=Math.floor(Math.sqrt(M));x>=0;x--){const r=M-x*x;for(let y=Math.floor(Math.sqrt(r));2*y*y>=r;y--){const z2=r-y*y,z=Math.round(Math.sqrt(z2));if(z*z===z2){res=[Bg(x),Bg(y),Bg(z)];break outer;}}}}
+ else{const R=rng(Number(m%4294967291n));const lim=isqrt(m);const mode=m%4n===1n?0:(m%4n===2n?1:2);
+  for(let k=0;k<60000&&!res;k++){let x=randBelow(lim+1n,R);if(((x&1n)===1n)!==(mode!==0))x=x>0n?x-1n:x+1n;if(x>lim)continue;const rest=m-x*x;
+   if(mode<2){if(rest===1n)res=[x,1n,0n];else if(rest%4n===1n&&isPrime(rest)){const t=twoSqPrime(rest);if(t)res=[x,t[0],t[1]];}}
+   else{const h=rest/2n;if(h===1n)res=[x,1n,1n];else if(h%4n===1n&&isPrime(h)){const t=twoSqPrime(h);if(t)res=[x,t[0]+t[1],t[0]>t[1]?t[0]-t[1]:t[1]-t[0]];}}}}
+ if(!res)return null;
+ return res.map(t=>(t<0n?-t:t)*f).sort((a,b)=>a<b?-1:a>b?1:0);}
+const FORMS={'112':{abc:[1,1,2],C:1.5,label:'x² + y² + 2z²'},'111':{abc:[1,1,1],C:1,label:'x² + y² + z²'}};
+function repForm(fk,M){if(fk==='111')return threeSq(M);if(M%2n)return null;const t=threeSq(M/2n);if(!t)return null;const[U,V,W]=t;return[U+V,V-U,W];}
+
+// expression parser: + - * / ^ ( )
+function parseBig(src){const s=String(src).replace(/[\s,_\u2009]/g,'');let i=0;
+ const peek=()=>s[i];
+ function prim(){if(peek()==='('){i++;const v=add();if(s[i++]!==')')throw 'Missing )';return v;}if(peek()==='-'){i++;return -pow();}let j=i;while(i<s.length&&/[0-9]/.test(s[i]))i++;if(j===i)throw 'Expected a number';return Bg(s.slice(j,i));}
+ function pow(){const b=prim();if(peek()==='^'){i++;const e=pow();if(e<0n||e>4000n)throw 'Exponent out of range';return b**e;}return b;}
+ function mul(){let v=pow();while(peek()==='*'||peek()==='/'){const o=s[i++];const w=pow();if(o==='*')v*=w;else{if(w===0n)throw 'Division by zero';v/=w;}}return v;}
+ function add(){let v=mul();while(peek()==='+'||peek()==='-'){const o=s[i++];const w=mul();v=o==='+'?v+w:v-w;}return v;}
+ const v=add();if(i!==s.length)throw 'Unexpected “'+s[i]+'”';return v;}
+
+/* ---------- the construction ---------- */
+function analyze(n){const K=Math.floor((bitLen(n)-1)/3);const H=1n<<Bg(K);
+ let u=0n;const t=3n*n;for(let k=0;k<K;k++){const m=1n<<Bg(k+1);let f=(4n*u*u*u-u-t)%m;if(f<0n)f+=m;if(f!==0n)u+=1n<<Bg(k);}
+ const r=2n*u,R=(n-Q(r))/H,H3=H*H*H;
+ return{n,K,H,r,R,v:Number((n<<40n)/H3)/2**40,rH:Number((r<<40n)/H)/2**40,X:(32768n*r)/H,Y:(32768n*n)/H3};}
+function candidate(an,fk,i,al,j){const F=FORMS[fk];const[a,b,c]=F.abc.map(Bg);const A=a**3n+b**3n+c**3n,B0=a+b+c;
+ if(i>an.K)return{st:'iK'};const E=1n<<Bg(i),p=an.H/E,d=3n**Bg(al),g=d*p,s=an.r+2n*p*Bg(j);
+ const o={fk,i,al,j,E,p,d,g,s,A,B0,a,b,c};
+ if(s<0n){o.st='sneg';return o;}
+ const num=an.n-Q(s)-(A*g*g*g-B0*g)/3n;o.num=num;
+ if(num<0n){o.st='neg';return o;}
+ if(num%g!==0n){o.st='frac';return o;}
+ const M=num/g;o.M=M;o.N=3n*d*M;
+ if(F.C===1?M>g*g:2n*M>3n*g*g){o.st='big';return o;}
+ const rep=repForm(fk,M);if(!rep){o.st='res';return o;}
+ const[x,y,z]=rep;o.rep=rep;
+ if(x>a*g||y>b*g||z>c*g){o.st='bound';return o;}
+ o.terms=[s,a*g+x,a*g-x,b*g+y,b*g-y,c*g+z,c*g-z];o.sum=o.terms.reduce((S,t)=>S+Q(t),0n);o.st=o.sum===an.n?'ok':'bug';return o;}
+function jRange(an,fk,i,al){const F=FORMS[fk];const A=F.abc.reduce((S,t)=>S+t**3,0);const E=2**i,lam=3**al/E;
+ const hi=an.v-A*lam**3/3;if(hi<=0)return null;const lo=an.v-(A/3+F.C)*lam**3;
+ const uLo=lo>0?Math.cbrt(6*lo):0,uHi=Math.cbrt(6*hi);
+ return[Math.max(Math.ceil((uLo-an.rH)*E/2-1e-9),Math.ceil(-an.rH*E/2-1e-9)),Math.floor((uHi-an.rH)*E/2+1e-9),uLo,uHi];}
+function search(an,limit=6000){const st={};let tried=0;
+ for(let i=0;i<=Math.min(an.K,16);i++)for(let al=0;3**al<=2*2**i;al++)for(const fk of['112','111']){
+  const jr=jRange(an,fk,i,al);if(!jr)continue;
+  for(let j=jr[0];j<=jr[1]&&j-jr[0]<300;j++){const c=candidate(an,fk,i,al,j);tried++;if(c.st==='ok')return{c,st,tried};st[c.st]=(st[c.st]||0)+1;if(tried>=limit)return{c:null,st,tried};}}
+ return{c:null,st,tried};}
+const WHY={neg:'pairs overshoot n (M < 0)',frac:'M not a whole number',big:'M too large for the box',res:'M fails the congruence test',bound:'outside the box',sneg:'s would be negative'};
+
+/* ---------- finite bit sets ---------- */
+const FN=2000001,FW=Math.ceil(FN/32);
+const TET=[];for(let t=2;;t++){const q=(t*t*t-t)/6;if(q>=FN)break;TET.push([q,t]);}
+let SK=null;
+function shiftOr(dst,src,t){const ws=t>>>5,bs=t&31;if(bs===0){for(let i=FW-1;i>=ws;i--)dst[i]|=src[i-ws];}else{for(let i=FW-1;i>ws;i--)dst[i]|=(src[i-ws]<<bs)|(src[i-ws-1]>>>(32-bs));dst[ws]|=src[0]<<bs;}}
+async function buildS(onStep){if(SK)return SK;const S=[new Uint32Array(FW)];S[0][0]=1;
+ for(let k=1;k<=5;k++){const src=S[k-1],dst=src.slice();for(const[q]of TET)shiftOr(dst,src,q);const ex=FW*32-FN;if(ex>0)dst[FW-1]&=(0xFFFFFFFF>>>ex);S.push(dst);if(onStep)onStep(k);await new Promise(r=>setTimeout(r,0));}
+ SK=S;return S;}
+const bit=(S,i)=>(S[i>>>5]>>>(i&31))&1;
+function decomposeSmall(S,n){let k=0;while(k<=5&&!bit(S[k],n))k++;if(k>5)return null;const out=[];let m=n;
+ for(let lev=k;lev>=1;lev--){for(let q=TET.length-1;q>=0;q--){const[v,t]=TET[q];if(v<=m&&bit(S[lev-1],m-v)){out.push(t);m-=v;break;}}}return out;}
+
+/* ---------- hero art: cannonball pyramid ---------- */
+(function art(){const L=5,D=40,svg=$('art');const balls=[];
+ for(let m=0;m<L;m++){const sz=L-m;for(let a=0;a<sz;a++)for(let b=0;a+b<sz;b++){const x=(a+b/2+m/2)*D,y=(b*Math.sqrt(3)/2+m*Math.sqrt(3)/6)*D,z=m*Math.sqrt(2/3)*D;balls.push({x,y,z});}}
+ balls.sort((p,q)=>q.y-p.y||p.z-q.z);
+ const sx=b=>40+b.x+b.y*0.35, sy=b=>250-b.z-b.y*0.42;
+ let h='<defs><radialGradient id="ball" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffd0d3"/><stop offset=".45" stop-color="#e2353f"/><stop offset="1" stop-color="#6e0a12"/></radialGradient></defs>';
+ h+='<ellipse cx="'+(40+2.3*D)+'" cy="270" rx="'+(2.9*D)+'" ry="18" fill="#00000040"/>';
+ h+=balls.map(b=>'<circle cx="'+sx(b).toFixed(1)+'" cy="'+sy(b).toFixed(1)+'" r="'+(D/2-1)+'" fill="url(#ball)"/>').join('');
+ h+='<text x="300" y="60" fill="#fff" font-size="22">Q(6) = 35</text><text x="300" y="86" fill="#cfe0f2" font-size="15">1 + 3 + 6 + 10 + 15</text>';
+ svg.innerHTML=h;})();
+
+/* ---------- hero: split a number ---------- */
+const ROLE=['single term s','pair around ag (+x)','pair around ag (−x)','pair around bg (+y)','pair around bg (−y)','pair around cg (+z)','pair around cg (−z)'];
+function termRows(list,n){const mx=list.reduce((m,t)=>{const v=Q(t.t);return v>m?v:m;},1n);
+ return '<div class="terms">'+list.map(t=>{const v=Q(t.t);const w=Number(v*1000n/mx)/10;
+  return '<div class="term"><span>Q('+fmt(t.t)+')</span><div><div class="bar" style="width:'+Math.max(w,0.6)+'%"></div><div class="val">'+fmt(v)+(t.role?' · '+t.role:'')+(v===0n?' (zero, dropped)':'')+'</div></div></div>';}).join('')+'</div>';}
+let heroTok=0;
+async function hero(){const out=$('hout');const tok=++heroTok;let n;
+ try{n=parseBig($('hn').value);}catch(e){out.innerHTML='<p class="bad">'+esc(e)+'</p>';return;}
+ if(n<=0n){out.innerHTML='<p class="bad">Please enter a positive integer.</p>';return;}
+ if(n>10n**60n){out.innerHTML='<p class="bad">Up to 60 digits, please: the demo factors numbers on the fly.</p>';return;}
+ if(n<Bg(FN)){out.innerHTML='<p class="mute">Building S₁…S₅ up to 2,000,000…</p>';const S=await buildS();if(tok!==heroTok)return;
+  const ts=decomposeSmall(S,Number(n));const sum=ts.reduce((S2,t)=>S2+Q(Bg(t)),0n);
+  out.innerHTML='<p class="big">'+fmt(n)+' = '+ts.map(t=>fmt(Q(Bg(t)))).join(' + ')+'</p><p>'+ts.length+' tetrahedral number'+(ts.length>1?'s':'')+' <span class="ok">'+(sum===n?'✓ sum checked':'✗')+'</span>. Numbers this small belong to the <a href="#small">finite part</a> of the proof: a direct bit-set search, not the pairs.</p>'+termRows(ts.map(t=>({t:Bg(t)})),n);return;}
+ out.innerHTML='<p class="mute">Searching for a candidate…</p>';await new Promise(r=>setTimeout(r,20));if(tok!==heroTok)return;
+ const an=analyze(n);const res=search(an);if(tok!==heroTok)return;
+ if(!res.c){out.innerHTML='<p>No candidate found in this demo\'s search window after '+res.tried+' tries. In the proof, numbers below 2<sup>78</sup> are covered by the <a href="#small">finite part</a> anyway.</p>';return;}
+ const c=res.c;const fails=Object.entries(res.st).map(([k,v])=>v+' × '+WHY[k]).join(', ');
+ out.innerHTML='<p class="big">'+fmt(n)+'</p><p>= seven values of \\(Q\\), <span class="ok">✓ sum checked exactly</span>. Form '+FORMS[c.fk].label+', g = '+fmt(c.g)+', s = '+fmt(c.s)+', M = '+fmt(c.M)+'.</p>'+termRows(c.terms.map((t,k)=>({t,role:ROLE[k]})),n)+
+  '<p class="mute" style="margin-top:10px">'+(n<2n**78n?'This n is below 2<sup>78</sup>, where the proof uses the finite part, but the construction often works here too. ':'')+'Candidates tried: '+res.tried+(fails?' (rejected: '+fails+')':'')+'.</p>';
+ tex(out);}
+$('hgo').onclick=hero;$('hn').addEventListener('keydown',e=>{if(e.key==='Enter')hero();});
+const PRE=[['258','258'],['343867','343867 (needs five)'],['2^78+2^26','2⁷⁸ + 2²⁶'],['10^30+7','10³⁰ + 7'],['123456789123456789123456789','27 digits'],['3^100','3¹⁰⁰']];
+$('hchips').innerHTML=PRE.map(p=>'<button class="ghost" data-v="'+p[0]+'">'+p[1]+'</button>').join('');
+$('hchips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('hn').value=b.dataset.v;hero();};
+
+/* ---------- map ---------- */
+function drawMap(){const svg=$('mapsvg'),W=svg.clientWidth||700;const lx=v=>20+(W-40)*v/30;const car=css('--car')||'#c1121f',pru=css('--pru')||'#0b4f8a',ink=css('--ink')||'#111',mute=css('--mute')||'#666';
+ const l78=78*Math.log10(2),lB=Math.log10(6.0003e26),lD=Math.log10(5.2226e26);
+ let h='<line x1="'+lx(0)+'" x2="'+lx(30)+'" y1="110" y2="110" stroke="'+mute+'"/>';
+ for(let k=0;k<=30;k+=5)h+='<line x1="'+lx(k)+'" x2="'+lx(k)+'" y1="105" y2="115" stroke="'+mute+'"/><text x="'+lx(k)+'" y="134" text-anchor="middle" font-size="13" fill="'+mute+'">10^'+k+'</text>';
+ h+='<rect x="'+lx(0)+'" y="30" width="'+(lx(lB)-lx(0))+'" height="22" fill="'+pru+'" rx="4"/><text x="'+lx(0.3)+'" y="46" font-size="14" fill="#fff">finite part: n ≤ B ≈ 6.0·10^26</text>';
+ h+='<rect x="'+lx(l78)+'" y="62" width="'+(lx(30)-lx(l78))+'" height="22" fill="'+car+'" rx="4"/><text x="'+(lx(l78)-6)+'" y="78" font-size="14" fill="'+ink+'" text-anchor="end">tail: n ≥ 2^78</text>';
+ h+='<line x1="'+lx(lD)+'" x2="'+lx(lD)+'" y1="24" y2="92" stroke="'+ink+'" stroke-dasharray="3 3"/>';
+ svg.innerHTML=h;}
+
+/* ---------- pairs ---------- */
+function pairs(){const h=+$('ph').value;const px=$('px');px.min=-h;px.max=h;let x=+px.value;if(x>h)x=h;if(x<-h)x=-h;px.value=x;$('phv').textContent=h;$('pxv').textContent=x;
+ const H=Bg(h),X=Bg(x);const l=Q(H-X),r=Q(H+X),rhs=2n*Q(H)+H*X*X;
+ $('pout').innerHTML='Q('+(h-x)+') + Q('+(h+x)+') = '+fmt(l)+' + '+fmt(r)+' = <b>'+fmt(l+r)+'</b><br>2Q('+h+') + '+h+'·'+x+'² = '+fmt(2n*Q(H))+' + '+fmt(H*X*X)+' = <b>'+fmt(rhs)+'</b> '+(l+r===rhs?'<span class="ok">equal</span>':'');
+ const svg=$('psvg'),W=svg.clientWidth||400,Ht=210;const ymax=Number(2n*Q(H)+H*H*H)||1;const sx=t=>30+(W-50)*(t+h)/(2*h||1),sy=v=>Ht-26-(Ht-46)*v/ymax;
+ const pru=css('--pru'),car=css('--car'),mute=css('--mute');
+ let pts=[];for(let t=-h;t<=h;t++)pts.push(sx(t).toFixed(1)+','+sy(2*Number(Q(H))+h*t*t).toFixed(1));
+ let g='<line x1="30" x2="'+(W-20)+'" y1="'+sy(0)+'" y2="'+sy(0)+'" stroke="'+mute+'"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="'+pru+'" stroke-width="2.5"/>';
+ g+='<line x1="'+sx(-h)+'" x2="'+sx(h)+'" y1="'+sy(2*Number(Q(H)))+'" y2="'+sy(2*Number(Q(H)))+'" stroke="'+mute+'" stroke-dasharray="4 4"/><text x="34" y="'+(sy(2*Number(Q(H)))-6)+'" font-size="13" fill="'+mute+'">2Q(h)</text>';
+ g+='<circle cx="'+sx(x)+'" cy="'+sy(Number(l+r))+'" r="7" fill="'+car+'"/><text x="'+sx(0)+'" y="'+(Ht-6)+'" text-anchor="middle" font-size="13" fill="'+mute+'">x from −h to h</text>';
+ svg.innerHTML=g;}
+['ph','px'].forEach(i=>$(i).addEventListener('input',pairs));
+
+function repBounded(a,b,c,M,ag,bg,cg){let ops=0;for(let x=Math.min(ag,Math.floor(Math.sqrt(M/a)));x>=0;x--){const r1=M-a*x*x;for(let y=Math.min(bg,Math.floor(Math.sqrt(r1/b)));y>=0;y--){if(++ops>3e6)return 'slow';const r2=r1-b*y*y;if(r2%c)continue;const z2=r2/c,z=Math.round(Math.sqrt(z2));if(z*z===z2&&z<=cg)return[x,y,z];}}return null;}
+function build(){const out=$('bout');let n,g,s;try{n=Bg($('bn').value);g=Bg($('bg').value);s=Bg($('bs').value);}catch(e){out.innerHTML='<p class="bad">Enter whole numbers.</p>';return;}
+ if(g<1n||s<0n||n<1n){out.innerHTML='<p class="bad">Need n ≥ 1, g ≥ 1, s ≥ 0.</p>';return;}
+ const[a,b,c]=$('bf').value.split(',').map(Bg);const A=a**3n+b**3n+c**3n,B0=a+b+c;const T=(A*g**3n-B0*g)/3n;const num=n-Q(s)-T;
+ let h='<dl class="kv"><dt>Seventh term Q(s)</dt><dd>'+fmt(Q(s))+'</dd><dt>Undisplaced pairs</dt><dd>2(Q('+fmt(a*g)+') + Q('+fmt(b*g)+') + Q('+fmt(c*g)+')) = '+fmt(T)+'</dd><dt>n − Q(s) − pairs</dt><dd>'+fmt(num)+'</dd></dl>';
+ if(num<0n){out.innerHTML=h+'<p class="bad">The pairs and the seventh term already overshoot n, so M is negative. Make g or s smaller.</p>';return;}
+ if(num%g){out.innerHTML=h+'<p class="bad">'+fmt(num)+' is not divisible by g = '+fmt(g)+', so M is not a whole number. Change s: that is exactly the seventh term\'s job.</p>';return;}
+ const M=num/g;h+='<p>M = '+fmt(num)+' / '+fmt(g)+' = <b>'+fmt(M)+'</b>. Need M = '+a+'x² + '+b+'y² + '+c+'z² with |x| ≤ '+fmt(a*g)+', |y| ≤ '+fmt(b*g)+', |z| ≤ '+fmt(c*g)+'.</p>';
+ if(M>10n**11n){out.innerHTML=h+'<p class="mute">M is large; try the size window section for big numbers.</p>';return;}
+ const r=repBounded(Number(a),Number(b),Number(c),Number(M),Number(a*g),Number(b*g),Number(c*g));
+ if(r==='slow'){out.innerHTML=h+'<p class="mute">Search budget exceeded.</p>';return;}
+ if(!r){out.innerHTML=h+'<p class="bad">No representation inside the box. Either the form misses M (a congruence obstruction) or M is too big for the bounds.</p>';return;}
+ const[x,y,z]=r.map(Bg);const terms=[s,a*g+x,a*g-x,b*g+y,b*g-y,c*g+z,c*g-z];const sum=terms.reduce((S,t)=>S+Q(t),0n);
+ h+='<p>Found x = '+x+', y = '+y+', z = '+z+(n===258n&&g===4n&&s===4n?' (the paper uses (2, 2, 1); any solution inside the box works)':'')+'. The seven indices are '+terms.map(fmt).join(', ')+':</p><p class="big">'+fmt(n)+' = '+terms.map(t=>fmt(Q(t))).join(' + ')+' '+(sum===n?'<span class="ok">✓</span>':'<span class="bad">✗</span>')+'</p>';
+ out.innerHTML=h;}
+['bn','bg','bs','bf'].forEach(i=>$(i).addEventListener('input',build));
+
+/* ---------- forms explorer ---------- */
+function forms(){const[a,b,c]=$('ff').value.split(',').map(Number);const N=400;const rep=new Uint8Array(N+1);
+ for(let x=0;a*x*x<=N;x++)for(let y=0;a*x*x+b*y*y<=N;y++){if(c===0){rep[a*x*x+b*y*y]=1;continue;}for(let z=0;a*x*x+b*y*y+c*z*z<=N;z++)rep[a*x*x+b*y*y+c*z*z]=1;}
+ const cond=$('fc').value;const C=m=>cond==='2m8'?m%8===2:cond==='even'?m%2===0:cond==='1m12'?m%12===1&&m>1:false;
+ let miss=0,cmiss=0,cn=0;let h='';for(let m=1;m<=N;m++){const r=rep[m],cc=C(m);if(!r)miss++;if(cc){cn++;if(!r)cmiss++;}h+='<div class="'+(r?'y':'n')+(cc?' c':'')+'">'+m+'</div>';}
+ $('fcells').innerHTML=h;
+ const known={'1,1,1':'Missed set: exactly 4^e(8l+7) (Legendre).','1,1,2':'Missed set: exactly 4^e(16l+14).','1,2,2':'Missed set: exactly 4^e(8l+7).','1,1,0':'Two squares miss a share of numbers that tends to 100%.'}[$('ff').value]||'';
+ $('fsum').innerHTML='Misses '+miss+' of 1…400. '+known+(cond!=='none'?' Of the '+cn+' outlined numbers, '+(cmiss?'<span class="bad">'+cmiss+' are missed</span>: this condition alone does not guarantee a representation.':'<span class="ok">all are represented</span>.'):'');}
+['ff','fc'].forEach(i=>$(i).addEventListener('input',forms));
+
+/* ---------- size window ---------- */
+let WAN=null,WKEY='';
+function wsync(){const i=+$('wi').value,E=2**i;$('wiv').textContent=i;$('wEv').textContent=E;const amax=Math.floor(Math.log(2*E)/Math.log(3)+1e-9);$('wa').max=amax;if(+$('wa').value>amax)$('wa').value=amax;const al=+$('wa').value;$('wav').textContent=al;$('wdv').textContent=3**al;
+ if(WAN){const jr=jRange(WAN,$('wf').value,i,al);let lo,hi;if(jr){lo=Math.min(jr[0],jr[1])-Math.max(4,E);hi=Math.max(jr[0],jr[1])+Math.max(4,E);}else{lo=-2*E;hi=4*E;}lo=Math.max(lo,Math.ceil(-WAN.rH*E/2));$('wj').min=lo;$('wj').max=hi;}
+ $('wjv').textContent=$('wj').value;}
+function windowUpd(){const out=$('wout');let n;try{n=parseBig($('wn').value);}catch(e){out.innerHTML='<p class="bad">'+esc(e)+'</p>';return;}
+ if(n<8n||n>10n**60n){out.innerHTML='<p class="bad">Use 8 ≤ n ≤ 10⁶⁰.</p>';return;}
+ if($('wn').value!==WKEY){WAN=analyze(n);WKEY=$('wn').value;$('wi').max=Math.min(12,WAN.K);}
+ wsync();const an=WAN,fk=$('wf').value,i=+$('wi').value,al=+$('wa').value,j=+$('wj').value;
+ const c=candidate(an,fk,i,al,j);
+ const F=FORMS[fk];const A=F.abc.reduce((S,t)=>S+t**3,0),lam=3**al/2**i,u=an.rH+2*j/2**i;
+ const line=(ok,t)=>'<div>'+(ok?'<span class="ok">✓</span> ':'<span class="bad">✗</span> ')+t+'</div>';
+ let h='<dl class="kv"><dt>K, H</dt><dd>'+an.K+', 2^'+an.K+'</dd><dt>r/H, v</dt><dd>'+an.rH.toFixed(5)+', '+an.v.toFixed(5)+'</dd><dt>u = s/H, λ = g/H</dt><dd>'+u.toFixed(5)+', '+lam.toFixed(5)+'</dd></dl><div style="margin-top:8px">';
+ if(c.st==='iK')h+=line(false,'i exceeds K');
+ else{h+=line(c.st!=='sneg','s = r + 2pj ≥ 0');
+  if(c.st!=='sneg'){h+=line(c.st!=='neg','M ≥ 0 (point above the lower curve)');
+   if(c.st!=='neg'){h+=line(c.st!=='frac','M is a whole number (3d | N)');
+    if(c.M!==undefined){h+=line(c.st!=='big','M ≤ Cg² with C = '+F.C+' (point below the upper curve)');
+     if(c.st!=='big'){h+=line(c.st!=='res','M passes the congruence test for '+F.label);
+      if(c.rep)h+=line(c.st==='ok','representation inside the box: (x, y, z) = ('+c.rep.map(fmt).join(', ')+')');}}}}}
+ h+='</div>';if(c.M!==undefined)h+='<p class="num" style="margin-top:8px">M = '+fmt(c.M)+(c.M>0n?' &nbsp;(M/g² ≈ '+(Number(c.M*10000n/(c.g*c.g))/10000)+')':'')+'</p>';
+ if(c.st==='ok')h+='<p class="ok">This candidate works: seven terms, sum checked exactly.</p>';
+ out.innerHTML=h;drawWindow(an,A,F.C,lam,u);}
+function drawWindow(an,A,C,lam,u){const svg=$('wsvg'),W=svg.clientWidth||500,Ht=420;const U0=0,U1=4,V0=0,V1=8.5;const sx=x=>44+(W-60)*(x-U0)/(U1-U0),sy=y=>Ht-34-(Ht-50)*(y-V0)/(V1-V0);
+ const pru=css('--pru'),car=css('--car'),mute=css('--mute'),line=css('--line'),ink=css('--ink');
+ let h='<defs><clipPath id="wclip"><rect x="40" y="8" width="'+(W-48)+'" height="'+(Ht-40)+'"/></clipPath></defs><rect x="'+sx(0)+'" y="'+sy(8)+'" width="'+(sx(2)-sx(0))+'" height="'+(sy(1)-sy(8))+'" fill="'+line+'" opacity=".7"/>';
+ for(let x=0;x<=4;x++)h+='<text x="'+sx(x)+'" y="'+(Ht-14)+'" text-anchor="middle" font-size="13" fill="'+mute+'">'+x+'</text>';
+ for(let y=0;y<=8;y+=2)h+='<text x="36" y="'+(sy(y)+4)+'" text-anchor="end" font-size="13" fill="'+mute+'">'+y+'</text>';
+ h+='<text x="'+(W-16)+'" y="'+(Ht-40)+'" text-anchor="end" font-size="13" fill="'+mute+'">u = s/H</text><text x="48" y="16" font-size="13" fill="'+mute+'">v = n/H³</text>';
+ const lo=x=>x**3/6+A*lam**3/3,hi=x=>x**3/6+(A/3+C)*lam**3;const up=[],dn=[];
+ for(let k=0;k<=200;k++){const x=U0+(U1-U0)*k/200;up.push(sx(x).toFixed(1)+','+sy(hi(x)).toFixed(1));dn.push(sx(x).toFixed(1)+','+sy(lo(x)).toFixed(1));}
+ h+='<g clip-path="url(#wclip)"><polygon points="'+up.join(' ')+' '+dn.slice().reverse().join(' ')+'" fill="'+car+'" opacity=".18"/><polyline points="'+dn.join(' ')+'" fill="none" stroke="'+car+'" stroke-width="1.5"/><polyline points="'+up.join(' ')+'" fill="none" stroke="'+car+'" stroke-width="1.5"/></g>';
+ const v=an.v;h+='<line x1="'+sx(an.rH)+'" x2="'+sx(Math.min(Math.max(u,0),4))+'" y1="'+sy(v)+'" y2="'+sy(v)+'" stroke="'+ink+'" stroke-width="1.5" stroke-dasharray="4 3"/>';
+ h+='<circle cx="'+sx(an.rH)+'" cy="'+sy(v)+'" r="6" fill="none" stroke="'+pru+'" stroke-width="2.5"/>';
+ if(u>=0&&u<=4)h+='<circle cx="'+sx(u)+'" cy="'+sy(v)+'" r="7" fill="'+pru+'"/>';
+ svg.innerHTML=h;}
+['wn','wf','wi','wa','wj'].forEach(i=>$(i).addEventListener('input',windowUpd));
+$('wauto').onclick=()=>{if(!WAN)return;const r=search(WAN);if(!r.c){$('wout').insertAdjacentHTML('afterbegin','<p class="bad">No candidate found in the demo search.</p>');return;}
+ $('wf').value=r.c.fk;$('wi').value=r.c.i;wsync();$('wa').value=r.c.al;wsync();$('wj').value=r.c.j;windowUpd();};
+
+/* ---------- scale ---------- */
+function perm(){const K=+$('sk').value,H=2**K;$('skv').textContent=K;$('sHv').textContent=H;const seen=new Set();let r1='<tr><th>u</th>',r2='<tr><th>Q(2u) mod H</th>';
+ for(let u=0;u<H;u++){const q=Number(Q(Bg(2*u))%Bg(H));seen.add(q);r1+='<td class="r">'+u+'</td>';r2+='<td class="r">'+q+'</td>';}
+ $('stab').innerHTML=r1+'</tr>'+r2+'</tr>';$('sperm').innerHTML=seen.size===H?'<span class="ok">Every residue 0…'+(H-1)+' appears exactly once.</span>':'<span class="bad">Not a permutation?</span>';}
+$('sk').addEventListener('input',perm);
+function scaleUpd(){const out=$('sout');let n;try{n=parseBig($('sn').value);}catch(e){out.innerHTML='<dd class="bad">'+esc(e)+'</dd>';return;}
+ if(n<1n||n>10n**80n){out.innerHTML='<dd class="bad">Use 1 ≤ n ≤ 10⁸⁰.</dd>';return;}
+ const an=analyze(n);const ok=(Q(an.r)-n)%an.H===0n;
+ out.innerHTML='<dt>K</dt><dd>'+an.K+(an.K>=26?' (≥ 26: in the tail)':' (&lt; 26: finite part)')+'</dd><dt>H = 2^K</dt><dd>'+fmt(an.H)+'</dd><dt>even r</dt><dd>'+fmt(an.r)+(ok?' <span class="ok">Q(r) ≡ n mod H ✓</span>':'')+'</dd><dt>R</dt><dd>'+fmt(an.R)+'</dd><dt>(r/H, n/H³)</dt><dd>('+an.rH.toFixed(6)+', '+an.v.toFixed(6)+')</dd><dt>cell (X, Y)</dt><dd>('+fmt(an.X)+', '+fmt(an.Y)+')</dd><dt>starting square</dt><dd>a = '+(an.X/2048n)+', row b = '+(an.Y/2048n-16n)+'</dd>';
+ drawGrid(an);}
+function drawGrid(an){const svg=$('gsvg'),W=svg.clientWidth||400;const cw=(W-8)/112,Ht=Math.round(cw*32)+8;svg.setAttribute('height',Ht);const line=css('--line'),car=css('--car'),pru=css('--pru');
+ let h='';for(let b=0;b<=112;b++)h+='<line x1="'+(4+b*cw)+'" x2="'+(4+b*cw)+'" y1="4" y2="'+(4+32*cw)+'" stroke="'+line+'" stroke-width="'+(b%16?0.5:1.5)+'"/>';
+ for(let a=0;a<=32;a++)h+='<line x1="4" x2="'+(4+112*cw)+'" y1="'+(4+a*cw)+'" y2="'+(4+a*cw)+'" stroke="'+line+'" stroke-width="'+(a%16?0.5:1.5)+'"/>';
+ h+='<rect x="4" y="4" width="'+(cw/2)+'" height="'+(cw/2)+'" fill="'+pru+'"/>';
+ if(an){const bx=Number(an.Y)/2048-16,ay=Number(an.X)/2048;h+='<circle cx="'+(4+bx*cw)+'" cy="'+(4+ay*cw)+'" r="'+Math.max(3,cw*0.9)+'" fill="'+car+'"/>';}
+ svg.innerHTML=h;}
+$('sn').addEventListener('input',scaleUpd);
+
+/* ---------- residues ---------- */
+function inv64(a){for(let x=1;x<64;x+=2)if((a*x)%64===1)return x;return 0;}
+function mask(){const i=+$('mi').value||0,al=+$('ma').value||0,j=+$('mj').value||0,B0=+$('mf').value,want=((+$('mr').value%8)+8)%8;
+ const E=2**i,d=3**al,iv=inv64((3*d)%64);let on=0,h='';
+ for(const v of[0,4,16,36]){h+='<div><div class="mute" style="margin-bottom:4px">v₂ = '+v+'</div><div class="g">';for(let w=0;w<64;w++){let N=(3*E*w-j*(3*v-1)+d*B0)%64;N=((N%64)+64)%64;const M=(N*iv)%64;const b=M%8===want;if(b)on++;h+='<div class="'+(b?'on':'')+'" title="w₂='+w+', M≡'+M+' mod 64"></div>';}h+='</div></div>';}
+ $('mgrid').innerHTML=h;$('mout').textContent=on+' of 256 pairs (v₂, w₂) give M ≡ '+want+' (mod 8)'+(on===256?': the binary test passes automatically, as in the paper\'s rectangle.':'.')+' Integrality (3d | N) is checked separately by the ternary test.';}
+['mi','ma','mj','mf','mr'].forEach(i=>$(i).addEventListener('input',mask));
+function tern(){const b=+$('tb').value;$('tbv').textContent=b;const m=3**(b+1),per=2*3**b;let h='',x=1;
+ for(let k=0;k<2*per+2;k++){h+='<span class="'+(x===1?'one':'')+(k%per===0&&k?' brk':'')+'" title="k='+k+'">'+x+'</span>';x=(x*2)%m;}
+ $('tseq').innerHTML=h;$('tout').textContent='Modulus 3^'+(b+1)+' = '+m+'. The pattern repeats every '+per+' = 2·3^'+b+' steps, so recording K mod '+per+' is enough.';}
+$('tb').addEventListener('input',tern);
+
+/* ---------- certificate example ---------- */
+function certEx(){const K=26,H=1n<<26n;const n=H**3n+H;const an=analyze(n);const c=candidate(an,'112',4,2,10);
+ const ok=c.st==='ok';const pass=c.M===650259321197306n;
+ let h='<dl class="kv"><dt>n</dt><dd>'+fmt(n)+'</dd><dt>r, R</dt><dd>'+fmt(an.r)+', '+fmt(an.R)+' (= H² + 1)</dd><dt>(X, Y)</dt><dd>('+fmt(an.X)+', '+fmt(an.Y)+')</dd>'+
+ '<dt>E, d, λ</dt><dd>16, 9, 9/16</dd><dt>u₀, u₁</dt><dd>5/4, 41/32</dd><dt>lower cubic</dt><dd>u₁³/6 + Aλ³/3 = 185561/196608 ≈ 0.9438 &lt; 1 ≤ v</dd><dt>upper cubic</dt><dd>u₀³/6 + (A/3 + C)λ³ = 13477/12288 ≈ 1.0968 &gt; 33/32</dd>'+
+ '<dt>N mod 8</dt><dd>'+(c.N%8n)+' → M ≡ '+(c.M%8n)+' (mod 8)</dd><dt>N / 27</dt><dd>M = '+fmt(c.M)+(pass?' <span class="ok">matches the paper</span>':'')+'</dd><dt>g, s</dt><dd>'+fmt(c.g)+', '+fmt(c.s)+'</dd>'+
+ (c.rep?'<dt>(x, y, z)</dt><dd>('+c.rep.map(fmt).join(', ')+')</dd>':'')+'</dl>';
+ if(ok)h+='<p style="margin-top:10px">The seven terms:</p>'+termRows(c.terms.map((t,k)=>({t,role:ROLE[k]})),n)+'<p class="ok" style="margin-top:8px">Sum equals n exactly.</p>';
+ $('cout').innerHTML=h;}
+$('cfail').onclick=()=>{const H=1n<<26n,n=H**3n,an=analyze(n),c=candidate(an,'112',4,2,10);
+ $('cfout').innerHTML='<p>Same rectangle, since r = '+fmt(an.r)+' and (X, Y) = ('+fmt(an.X)+', '+fmt(an.Y)+'). But R = H² drops by one, so N drops by 3E = 48 and 27 ∤ N: <span class="bad">'+(c.st==='frac'?'M is not a whole number':c.st)+'</span>. The size checks and the binary test still pass, yet this candidate fails. The certificate supplies <b>a different candidate</b> for this residue case, not a finer rectangle.</p>';};
+
+/* ---------- small numbers ---------- */
+$('frun').onclick=async()=>{const out=$('fout');const t0=performance.now();out.innerHTML='<p class="mute">Starting…</p>';
+ const S=await buildS(k=>{out.innerHTML='<p class="mute">Computed S'+k+' of S5…</p>';});
+ let ok5=true;for(let i=0;i<=343867;i++)if(!bit(S[5],i)){ok5=false;break;}
+ let ok4=true;for(let i=343868;i<FN;i++)if(!bit(S[4],i)){ok4=false;break;}
+ const need5=[];for(let i=0;i<=343867;i++)if(!bit(S[4],i))need5.push(i);
+ const d=decomposeSmall(S,343867);
+ out.innerHTML='<p>'+(ok5?'<span class="ok">✓</span>':'<span class="bad">✗</span>')+' [0, 343867] ⊂ S₅<br>'+(ok4?'<span class="ok">✓</span>':'<span class="bad">✗</span>')+' [343868, 2000000] ⊂ S₄<br>Below 343868 exactly '+need5.length+' numbers need five terms; the largest is '+fmt(Bg(need5[need5.length-1]))+' = '+d.map(t=>fmt(Q(Bg(t)))).join(' + ')+'.</p><p class="mute">'+TET.length+' tetrahedral shifts × 5 rounds over 2 million bits, in '+Math.round(performance.now()-t0)+' ms.</p>';};
+function lemma(){const a=+$('la').value;$('lav').textContent=a;const L=4,U=30;const C3=j=>j*(j-1)*(j-2)/6,C2=j=>j*(j-1)/2;
+ const svg=$('lsvg'),W=svg.clientWidth||400;const top=U+C3(a+1);const sx=x=>10+(W-20)*x/Math.max(top,60);const rows=a;const rh=Math.min(22,(240-30)/rows);svg.setAttribute('height',30+rows*rh+30);
+ const pru=css('--pru'),car=css('--car'),mute=css('--mute');let h='',gap=null;
+ for(let j=2;j<=a+1;j++){const y=10+(j-2)*rh;const s=C3(j);h+='<rect x="'+sx(L+s)+'" y="'+y+'" width="'+(sx(U+s)-sx(L+s))+'" height="'+(rh-4)+'" fill="'+pru+'" rx="2"/><text x="'+(sx(U+s)+4)+'" y="'+(y+rh-7)+'" font-size="12" fill="'+mute+'">+'+s+'</text>';
+  if(j<=a&&C2(j)>U+1-L){gap=gap||j;const g0=U+s+1,g1=L+C3(j+1)-1;h+='<rect x="'+sx(g0)+'" y="'+(10+rows*rh+4)+'" width="'+Math.max(3,sx(g1+1)-sx(g0))+'" height="10" fill="'+car+'"/>';}}
+ const yb=10+rows*rh+4;h+='<rect x="'+sx(L)+'" y="'+yb+'" width="'+(sx(top)-sx(L))+'" height="10" fill="'+pru+'" opacity=".35"/>';
+ if(gap)for(let j=2;j<=a;j++)if(C2(j)>U+1-L){const g0=U+C3(j)+1,g1=L+C3(j+1)-1;h+='<rect x="'+sx(g0)+'" y="'+yb+'" width="'+Math.max(3,sx(g1+1)-sx(g0))+'" height="10" fill="'+car+'"/>';}
+ h+='<text x="'+sx(L)+'" y="'+(yb+26)+'" font-size="12" fill="'+mute+'">union: '+L+' … '+top+'</text>';svg.innerHTML=h;
+ $('lout').innerHTML='C(a,2) = '+C2(a)+' vs U + 1 − L = '+(U+1-L)+': '+(C2(a)<=U+1-L?'<span class="ok">no gaps, so ['+L+', '+top+'] ⊂ S(t+1)</span>':'<span class="bad">the shifts jump too far and gaps open (red)</span>');}
+$('la').addEventListener('input',lemma);
+function ltab(){let U=248019763n;const rows=[[5,343868n,22257n],[6,0n,1917205n],[7,0n,1532648420n]];let h='<thead><tr><th>budget</th><th class="r">L</th><th class="r">a</th><th class="r">C(a,2) ≤ U+1−L?</th><th class="r">new U</th></tr></thead><tbody>';
+ for(const[t,L,a]of rows){const c2=a*(a-1n)/2n,ok=c2<=U+1n-L;const nu=U+(a+1n)*a*(a-1n)/6n;h+='<tr><td>'+t+'</td><td class="r">'+fmt(L)+'</td><td class="r">'+fmt(a)+'</td><td class="r">'+fmt(c2)+' ≤ '+fmt(U+1n-L)+' '+(ok?'<span class="ok">✓</span>':'<span class="bad">✗</span>')+'</td><td class="r">'+fmt(nu)+'</td></tr>';U=nu;}
+ h+='</tbody>';$('ltab').innerHTML=h;}
+
+/* ---------- guards ---------- */
+$('ggo').onclick=()=>{const N=Math.min(200000,Math.max(13,+$('gm').value||0));const fails=[];let cnt=0;
+ for(let m=1;m<=N;m+=12){cnt++;let ok=false;for(let z=0;5*z*z<=m&&!ok;z++){const r=m-5*z*z;if(r%4)continue;const q=r/4;for(let x=0;x*x<=q;x++){const y=Math.round(Math.sqrt(q-x*x));if(y*y===q-x*x){ok=true;break;}}}if(!ok)fails.push(m);}
+ $('gout').innerHTML='<p>Checked '+fmt(Bg(cnt))+' values of m ≡ 1 (mod 12) up to '+fmt(Bg(N))+'. Failures: <b>'+(fails.length?fails.join(', '):'none')+'</b>.</p>'+(fails.length===1&&fails[0]===1?'<p>Only m = 1 fails, which is exactly what the guard m &gt; 1 excludes. A finite check like this is evidence, not proof. The paper proves the rule for all m.</p>':'');};
+
+/* ---------- Lean table ---------- */
+const LEAN=[['Meaning of a representation','Proofs.SimplexCore, Simplex.SumOfAtMost'],['Pair identity and bounded reconstruction','Proofs.Uniform.HarmonicBox; ReplayGeometry'],['Even representative','Proofs.Uniform.CoveragePilot.canonical_even'],['Integer numerator and endpoint tests','ReplayGeometry.numerator; wideScale_guarded_route_sound'],['Arithmetic rule and bounds','SourceRules.Rep, BRep; wideMode_sound'],['Progression transport','LeanUniformTransferLedgerV3; TransferRow.check_sound'],['Special guarded rule','LeanMinimalRep445; transferred445_guarded'],['Residue refinement','BranchTree; ResiduePhase.matches, ResiduePhase.child'],['Spatial cover','LeanUniformGridQuadtree; GridQuad.check_sound'],['Finite block induction','Proofs.BlockCert; cert_lift, BT.cert_get'],['Finite seed and extension','Proofs.Cert4.Four_full; NaturalBoxFiniteSeed.extend'],['Finite endpoint','NaturalBoxWithFinite.seven_upto_B'],['Full tail and bridge','AstraReduction.astra_tail; AstraLinkedStage4.seven_of_grid_covers'],['All rows and final application','AstraLinkedRows; SevenTetrahedral.lean']];
+$('leantab').innerHTML=LEAN.map(r=>'<tr><td>'+r[0]+'</td><td><code>'+r[1]+'</code></td></tr>').join('');
+
+/* ---------- explain ---------- */
+const SCRIPTS={
+'30 seconds':'<p>Tetrahedral numbers come from a cubic, \\(Q(t)=(t^3-t)/6\\). Take two of them symmetric about a centre \\(h\\): \\(Q(h+x)+Q(h-x)=2Q(h)+hx^2\\). The cubes cancel and a square appears.</p><p>Three such pairs plus one extra term turn "write \\(n\\) as seven tetrahedral numbers" into "write a leftover \\(M\\) as \\(ax^2+by^2+cz^2\\)". Forms like that represent everything that passes congruence tests.</p><p>The extra term and the pair scale are tuned so \\(M\\) is whole, the right size and the right residue. Scaling by powers of two puts all large \\(n\\) on one finite grid, which a certificate covers. Small \\(n\\) are done by computation. Lean checks all of it.</p>',
+'3 minutes':'<ol><li><b>Goal.</b> Every \\(n\\ge1\\) is a sum of at most seven numbers \\(\\binom j3\\). Watson (1952) proved eight. Pollock conjectured five, which is still open.</li><li><b>Pairs.</b> \\(Q(h+x)+Q(h-x)=2Q(h)+hx^2\\), because odd powers cancel and \\(Q″(t)=t\\).</li><li><b>Reduction.</b> Pairs at \\(ag,bg,cg\\) plus a lone \\(Q(s)\\): we need \\(M=\\frac{n-Q(s)}{g}-\\frac{Ag^2-B_0}{3}=ax^2+by^2+cz^2\\), with \\(|x|\\le ag\\) etc. so the indices stay non-negative.</li><li><b>Rules.</b> Proved statements: if \\(M\\) is in a size window and in certain residue classes, a bounded representation exists. Example: \\(M\\equiv2\\pmod 8\\) and \\(M\\le\\frac32g^2\\) works for \\(x^2+y^2+2z^2\\) by Legendre.</li><li><b>Scale.</b> \\(H=2^K\\), \\(H^3\\le n\\lt8H^3\\), with the unique even \\(r\\) such that \\(Q(r)\\equiv n\\pmod H\\). Only \\(r/H\\) and \\(n/H^3\\) matter for size, so there is one grid for all \\(K\\).</li><li><b>Steering.</b> \\(s=r+2pj\\), \\(g=3^\\alpha p\\) with \\(p=H/2^i\\). The shift slides the point into a curved band where \\(M\\) has the right size.</li><li><b>Finite residues.</b> Integrality and residues depend on \\(r,R\\bmod 64\\), and on \\(K\\bmod 2\\cdot3^b\\) and \\(r,R\\bmod 3^b\\).</li><li><b>Certificate.</b> 3584 squares, subdivided. In each rectangle, every residue case has one candidate passing both tests. This gives every \\(n\\ge2^{78}\\).</li><li><b>Small n.</b> Bit sets give \\([0,343867]\\subset S_5\\) and \\([343868,248019763]\\subset S_4\\). Sliding intervals three times reaches \\(B\\approx6\\cdot10^{26}\\gt2^{78}\\). Done, and checked in Lean 4.</li></ol>',
+'15-minute talk':'<ol><li><b>(1 min) Hook.</b> Show the cannonball pyramid, then 258 = 10 + 2(1+35) + 56 + 120. State Watson’s 8, the conjectured 5, and the new 7.</li><li><b>(3 min) The pair identity</b> on the board. Ask the audience why the odd powers cancel. Derive \\(M\\). Run the 258 example with \\(g=s=4\\).</li><li><b>(2 min) Quadratic forms.</b> Legendre. Draw the "misses" grid for \\(x^2+y^2\\) next to \\(x^2+y^2+2z^2\\). Stress that the bounds need a separate argument, using the \\((U+V,U-V,W)\\) trick.</li><li><b>(3 min) Why a scale, and the grid.</b> The \\(g^3\\) balance. \\(H=2^K\\), the unique even \\(r\\), the cell \\((X,Y)\\). Show the curved band and the horizontal slide by \\(2j/E\\).</li><li><b>(2 min) Residues.</b> \\(N\\) formula, the mod-64 mask, and \\(2^{2\\cdot3^b}\\equiv1\\). The exhaustion tree, and why it must be the <i>same</i> candidate.</li><li><b>(2 min) The real rectangle.</b> \\(n=H^3+H\\) works with \\(M=650\\,259\\,321\\,197\\,306\\). Then \\(n=H^3\\) fails in the same rectangle, so the certificate switches candidate.</li><li><b>(1.5 min) Small numbers.</b> Bit sets, Lemma 5.1 with a drawing of sliding intervals, the table, and the overlap \\([D,B]\\).</li><li><b>(0.5 min) Trust.</b> What Lean checks, the axioms, and what has not been independently rebuilt yet.</li></ol>'};
+let xcur='30 seconds';
+function xrender(){$('xtabs').innerHTML=Object.keys(SCRIPTS).map(k=>'<button role="tab" aria-selected="'+(k===xcur)+'" data-k="'+k+'">'+k+'</button>').join('');$('xbody').innerHTML=SCRIPTS[xcur];tex($('xbody'));}
+$('xtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;xcur=b.dataset.k;xrender();save();};
+const FAQ=[
+['Is this a computer proof?','Partly. A human argument reduces everything to finitely many checks: grid rectangles, residue classes and a finite range of small numbers. A certificate supplies the data, and Lean 4 checks both the certificate and the deductions. The search that produced the data is not trusted. Only the checked certificate counts.'],
+['Why seven and not five?','The method spends six terms on three pairs, to get a three-variable quadratic form (two variables miss almost everything), and one term on steering congruences. Five would need different ideas. Pollock\'s conjecture of five remains open. Lin et al. verified five up to 4.71·10²⁰, but that says nothing beyond its endpoint.'],
+['Wasn\'t seven already known for large n?','Yes. Brady\'s theorem on odd cubic polynomials implies seven for all sufficiently large n. The point here is an explicit tail start (2⁷⁸) and a finite argument that reaches it, so the result holds for every n, unconditionally.'],
+['Why powers of 2 for the scale?','With H = 2^K, the map u ↦ Q(2u) mod H is a bijection (the factor 4(u²+uv+v²)−1 is odd, and 3 is invertible mod H). That gives the unique even reference index r. Also p = 2^(K−i) is divisible by 64, which makes the mod-64 test depend only on r and R mod 64.'],
+['How can a finite check cover infinitely many n?','Every quantity that decides success depends only on (a) the ratios r/H and n/H³, up to a 10⁻¹² margin, and (b) finitely many residues. A rectangle check is a theorem about all K ≥ 26 at once.'],
+['Why does the tail start at 2⁷⁸?','The grid argument needs K ≥ 26: i ≤ 20 makes 64 | p, and H² ≥ 2⁵² makes the correction term below 10⁻¹².'],
+['What exactly does Lean say?','seven_tetrahedral_all: for n > 0 there is a list of at most seven numbers C(j,3) with j ≥ 3 summing to n. It depends only on propext, Classical.choice and Quot.sound.'],
+['Has it been independently rebuilt?','Not yet, according to the paper. The archived Linux run used some modules restored from checkpoints, and the revision reports no fresh uncached rebuild or macOS run. Say this plainly if asked.']];
+const PIT=[
+['“Three-variable forms represent every number.”','They miss congruence classes, such as 4^e(8l+7) for three squares. The proof only uses proved rules with residue conditions, and sometimes guards like m > 1.'],
+['“The computer checked all numbers up to 2⁷⁸.”','No. Below the tail, it checked up to about 2.5·10⁸ directly, then Lemma 5.1 slides intervals. Above, it checked grid rectangles and residue classes, not numbers.'],
+['“Any representation of M will do.”','The coordinates must satisfy |x| ≤ ag and so on, or some indices go negative. The size cap M ≤ Cg² and the ordering trick handle this.'],
+['“Mix and match witnesses.”','In a residue case, the binary and the ternary tests must be passed by the same candidate.'],
+['Indexing slips','Q(t) = C(t+1,3), so Q(m+1) is the m-th tetrahedral number, and Q(0) = Q(1) = 0 are dropped.']];
+$('faq').innerHTML=FAQ.map(f=>'<details><summary>'+esc(f[0])+'</summary><div>'+esc(f[1])+'</div></details>').join('');
+$('pit').innerHTML=PIT.map(f=>'<details><summary>'+esc(f[0])+'</summary><div>'+esc(f[1])+'</div></details>').join('');
+
+/* ---------- flashcards ---------- */
+const CARDS=[
+['State the pair identity and explain it in one sentence.','Q(h+x)+Q(h−x) = 2Q(h)+hx². Q is cubic, so odd powers cancel in a symmetric sum, and the x² coefficient is Q″(h)/2·2 = h.'],
+['What is M, and what must it satisfy?','M = (n−Q(s))/g − (Ag²−B₀)/3. It must equal ax²+by²+cz² with |x| ≤ ag, |y| ≤ bg, |z| ≤ cg.'],
+['Do Example 1.2 in your head.','n = 258, g = s = 4, (1,1,2): Q(4) = 10, pairs give 208, M = 40/4 = 10 = 2²+2²+2·1². Indices (2,6),(2,6),(7,9). So 258 = 10+2(1+35)+56+120.'],
+['Why is the even representative r unique?','3(Q(2u)−Q(2v)) = (u−v)(4(u²+uv+v²)−1), and the second factor is odd. Mod a power of 2, equal Q-values force u ≡ v.'],
+['What does s = r + 2pj do geometrically?','It slides the point horizontally: s/H = r/H + 2j/E, which is independent of K. It keeps Q(s) ≡ n (mod p).'],
+['What is the size window?','0 < M ≤ Cg² ⟺ (u,v) lies between v = u³/6 + Aλ³/3 and v = u³/6 + (A/3+C)λ³, up to a 10⁻¹² correction.'],
+['Why does the mod-64 test only need r², R mod 64?','64 | p, so in N every term with p vanishes mod 64, leaving 3E·R − j(3r²−1) + dB₀.'],
+['Why does K only matter mod 2·3^b for the ternary test?','2^(2·3^b) ≡ 1 (mod 3^(b+1)), so p = 2^(K−i) mod 3^(b+1) depends only on K mod 2·3^b.'],
+['Why must it be the same candidate?','A representation needs one candidate whose M is integral, has the right residues, and fits the size window. Tests passed by different candidates prove nothing together.'],
+['How big is the grid, and what is a leaf?','[0,2G)×[G,8G) with G = 2¹⁵: 32 × 112 squares of side 2048, split into quadrants as needed. A leaf is a rectangle with a candidate list passing Proposition 3.1, with the residue tree closed for both parities of K.'],
+['State Lemma 5.1 and why U+1−L.','If [L,U] ⊂ S_t and C(a,2) ≤ U+1−L, then [L, U+C(a+1,3)] ⊂ S_(t+1). Consecutive shifts differ by C(j,2). Equality still leaves the translates adjacent, and the first application is exactly tight.'],
+['How do the two halves meet?','The finite part reaches B ≈ 6.0·10²⁶. The tail starts at 2⁷⁸ ≈ 3.0·10²³, and Lean uses D = 27·2⁸⁴ ≤ B. If n ≤ B use the finite part, else n ≥ D, so use the tail.'],
+['Why does the rule m ≡ 1 (mod 12) ⇒ m = 4x²+4y²+5z² need m > 1?','It is false at m = 1. Without the guard, a certificate using it would be unsound. Transport turns N₀ > 1 into M > k.'],
+['What is (and is not) claimed?','Claimed: an unconditional seven-term theorem, Lean-checked. Not claimed: that seven is optimal, that five suffice, or an efficient algorithm.']];
+$('cards').innerHTML=CARDS.map((c,k)=>'<details id="fc'+k+'"><summary>'+esc(c[0])+'</summary><div>'+esc(c[1])+'</div></details>').join('');
+
+/* ---------- progress ---------- */
+const CKS=['map','pairs','forms','window','scale','residues','cover','small','guards','lean'];
+function prog(){const n=CKS.filter(k=>$('ck-'+k).checked).length;$('prog').textContent=n+' / '+CKS.length+' parts mastered';}
+function save(){try{localStorage.setItem('seven-progress',JSON.stringify({ck:CKS.filter(k=>$('ck-'+k).checked),x:xcur}));}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('seven-progress')||'{}');(s.ck||[]).forEach(k=>{const e=$('ck-'+k);if(e)e.checked=true;});if(s.x&&SCRIPTS[s.x])xcur=s.x;}catch(e){}
+CKS.forEach(k=>$('ck-'+k).addEventListener('change',()=>{prog();save();}));
+
+/* ---------- boot ---------- */
+function redraw(){drawMap();pairs();windowUpd();scaleUpd();lemma();}
+let lastW=0;const ro=new ResizeObserver(()=>{const w=document.body.clientWidth;if(w!==lastW){lastW=w;redraw();}});ro.observe(document.body);
+pairs();build();forms();perm();scaleUpd();mask();tern();ltab();lemma();xrender();prog();windowUpd();drawMap();certEx();hero();
+tex(document.body);
+}
+</script>
+</body>
+</html>
