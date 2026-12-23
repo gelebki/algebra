@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Undo</title>
+<meta name="claude:search" content="An interactive essay in six rooms about one question: what can be undone? You press unlabelled marks to discover space from flickering lights, see a shape that exists only in motion, carry an arrow round a planet, run a gas backwards, and explore worlds that forget. Full-screen fields of colour and moving dots. An explorable explanation, playable science and philosophy piece.">
+<meta name="description" content="An interactive essay in six rooms about one question: what can be undone?">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header>
+  <button id="mark" type="button" aria-label="Undo, back to the first room">Undo</button>
+  <nav id="rooms" aria-label="Rooms"></nav>
+  <div id="tools">
+    <button id="sound" type="button" aria-pressed="true">Sound</button>
+    <button id="notes" type="button" aria-haspopup="dialog">Notes</button>
+  </div>
+</header>
+
+<main>
+  <div id="stage" tabindex="0" role="application" aria-label="The room"></div>
+  <div id="dock">
+    <div id="hand"></div>
+    <button id="undo" type="button" hidden><span>Undo</span></button>
+    <div id="hand2"></div>
+  </div>
+  <section id="text" aria-live="polite">
+    <p id="room"></p>
+    <div id="say"></div>
+    <div id="extra"></div>
+    <div id="go"></div>
+  </section>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <form method="dialog"><button id="shut">Close</button></form>
+  <div id="sheet-body"></div>
+</dialog>
+
+<noscript><p style="padding:24px">These rooms are made of moving things, so they need JavaScript.</p></noscript>
+
+<script src="js/laws.js"></script>
+<script src="js/core.js"></script>
+<script src="js/room1.js"></script>
+<script src="js/room2.js"></script>
+<script src="js/room3.js"></script>
+<script src="js/room4.js"></script>
+<script src="js/room5.js"></script>
+<script src="js/room6.js"></script>
+<script src="js/notes.js"></script>
+<script>U.start();</script>
+</body>
+</html>
